@@ -89,7 +89,7 @@ public class CombatUI: MonoBehaviour{
         }
 
         // Loop through each party member in the party
-        foreach (PartyMember partyMember in PartyManagerReference.InPartyMembers)
+        foreach (NPC partyMember in PartyManagerReference.InPartyMembers)
         {
             // Instantiate a new button for the party member: store PartyMember object in the button
             GameObject partyMemberButton = Instantiate(ButtonPrefab, scrollViewContent);
@@ -100,7 +100,7 @@ public class CombatUI: MonoBehaviour{
 
             // Assign the party member to this button's PartyMember property
             if (buttonPartyMember == null){Debug.LogError("Button Party Member is not null");}
-            buttonPartyMember.PartyMember = partyMember.gameObject;  // Assign the party member GameObject
+            buttonPartyMember.NPC = partyMember.gameObject;  // Assign the party member GameObject
 
             partyMemberButton.GetComponent<Button>().onClick.AddListener(() => OnPartyMemberButtonClick(partyMemberButton.GetComponent<Button>()));
             //SelectedPartyMemberButton.onClick.AddListener(() => OnSelectedPartyMemberButtonClick());
@@ -113,7 +113,7 @@ public class CombatUI: MonoBehaviour{
     void OnPartyMemberButtonClick(Button PartyMemberButton)
     {
         SelectedPartyMember_Image = PartyMemberButton.GetComponent<Image>();
-        SelectedPartyMember_PartyMember = PartyMemberButton.GetComponent<PartyMemberButton>().PartyMember;
+        SelectedPartyMember_PartyMember = PartyMemberButton.GetComponent<PartyMemberButton>().NPC;
         SelectedPartyMember_HealthSlider = PartyMemberButton.GetComponentInChildren<Slider>();
         // Show and hide the relevant UI panels
         Panel_PartyMemberChoices.SetActive(true);

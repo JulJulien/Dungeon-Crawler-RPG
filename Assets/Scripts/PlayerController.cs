@@ -50,7 +50,7 @@ public class PlayerController : MonoBehaviour
         {
             Debug.Log("Collided with " + other.name);
             // Add the party member to the party
-            PartyManagerReference.AddSpecificPartyMember(other.GetComponent<PartyMember>());
+            PartyManagerReference.AddSpecificPartyMember(other.GetComponent<NPC>());
             
         }
     }

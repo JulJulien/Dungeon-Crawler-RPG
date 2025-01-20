@@ -6,9 +6,9 @@ using UnityEngine;
 public class PartyManager : MonoBehaviour
 {
     public static PartyManager PartyManagerReference;
-    public List<PartyMember> InPartyMembers;
+    public List<NPC> InPartyMembers;
     [SerializeField]public int PartySize;
-    public List<PartyMember> AllPartyMembers;
+    public List<NPC> AllPartyMembers;
     [ReadOnly] public int AvailablePartyIndex;
     void Awake(){DontDestroyOnLoad(this.gameObject);}
 
@@ -17,7 +17,7 @@ public class PartyManager : MonoBehaviour
         PartySize = InPartyMembers.Count;
     }
 
-    public void AddSpecificPartyMember(PartyMember PartyMemberParameter){
+    public void AddSpecificPartyMember(NPC PartyMemberParameter){
         if (!InPartyMembers.Contains(PartyMemberParameter))
         {
             // Add the party member first to the list, and then use its index in the list
@@ -46,9 +46,9 @@ public class PartyManager : MonoBehaviour
     }
 
     public void DeactivePartyMemberObjects(){
-        foreach (PartyMember PartyMember in InPartyMembers)
+        foreach (NPC NPC in InPartyMembers)
         {
-            PartyMember.gameObject.SetActive(false);
+            NPC.gameObject.SetActive(false);
         }
     }
 }

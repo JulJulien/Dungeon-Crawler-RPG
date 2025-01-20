@@ -4,7 +4,7 @@ using System.ComponentModel;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class PartyMember: MonoBehaviour
+public class NPC: MonoBehaviour
 {
     public string Name;
     [ReadOnly] public int PartyMemberIndex;

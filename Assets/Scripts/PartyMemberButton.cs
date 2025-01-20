@@ -7,7 +7,7 @@ using UnityEngine;
 
 public class PartyMemberButton : MonoBehaviour
 {
-    [ReadOnly] public GameObject PartyMember;
+    [ReadOnly] public GameObject NPC;
     [SerializeField] public GameObject PartyMemberNameText;
 
     void Start(){

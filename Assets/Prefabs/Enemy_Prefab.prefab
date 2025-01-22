@@ -50,7 +50,7 @@ GameObject:
   - component: {fileID: 265921242710849466}
   - component: {fileID: 3859202512256217299}
   m_Layer: 5
-  m_Name: Enemy_Template
+  m_Name: Enemy_Prefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

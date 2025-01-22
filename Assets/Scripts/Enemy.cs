@@ -5,8 +5,9 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public string Name;
-    public int EnemyConsequtiveTurns;
-    public int MaxPartyConsequtiveTurns;
+     public GameObject EnemyCombatPrefab;
+    public int MaxTurns;
+    public int MinTurns;
     public List<EnemyComponent> Components;
     public List<EnemyComponent> InactiveComponents;
     public List<AttackSO> AvailableAttacks;

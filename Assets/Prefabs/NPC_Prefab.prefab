@@ -9,11 +9,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8454701548455349076}
+  - component: {fileID: -2819057453227148269}
   - component: {fileID: 4426836986204442222}
+  - component: {fileID: 6310863747025767029}
   - component: {fileID: 6068947977338642778}
   - component: {fileID: 2781127341620240009}
   m_Layer: 0
-  m_Name: PartyMemberPrefab
+  m_Name: NPC_Prefab
   m_TagString: PartyMember
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34,6 +36,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-2819057453227148269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7410349076785095895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acdd80a610c8ea143b1c307d8d89dfde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isEnemy: 0
 --- !u!114 &4426836986204442222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59,6 +74,25 @@ MonoBehaviour:
   PortaitHurt2: {fileID: 0}
   PortaitHurt3: {fileID: 0}
   PortaitDead4: {fileID: 0}
+--- !u!114 &6310863747025767029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7410349076785095895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9809b64b0473a1a4688f3ab41fd06e4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Name: 
+  EnemyCombatPrefab: {fileID: 0}
+  MaxTurns: 0
+  MinTurns: 0
+  Components: []
+  InactiveComponents: []
+  AvailableAttacks: []
 --- !u!212 &6068947977338642778
 SpriteRenderer:
   m_ObjectHideFlags: 0

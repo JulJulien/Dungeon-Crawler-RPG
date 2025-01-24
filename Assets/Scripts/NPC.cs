@@ -20,6 +20,8 @@ public class NPC: MonoBehaviour
     public Sprite PortaitHurt2;
     public Sprite PortaitHurt3;
     public Sprite PortaitDead4;
+   
+
 
     void Awake(){
         DontDestroyOnLoad(this);

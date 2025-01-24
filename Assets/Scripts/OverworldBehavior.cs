@@ -1,0 +1,27 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class OverworldBehavior : MonoBehaviour
+{
+
+    // An NPC will only enter combat if there is an EnemyPrefab attatched in the Enemy.cs file. 
+    // and if the NPC's isEnemy checkbox is set to true in the inspector.
+    public bool isEnemy;
+
+    
+    private void OnTriggerEnter2D(Collider2D collider){
+        // Check if the collider belongs to the player
+        if (isEnemy == true){
+            if (collider.CompareTag("Player")){
+                GameObject enemyPrefab = this.GetComponent<Enemy>().EnemyCombatPrefab;
+                GameManager.GameManagerReference.SetEnemyPrefab(enemyPrefab);
+                Debug.Log("Player has entered " + enemyPrefab.name + " trigger... Loading CombatUI");
+                SceneManager.LoadScene("CombatUI");
+            }
+        }
+    }
+}
+        
+

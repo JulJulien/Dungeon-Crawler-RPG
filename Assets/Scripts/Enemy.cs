@@ -5,7 +5,7 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public string Name;
-     public GameObject EnemyCombatPrefab;
+    public GameObject EnemyCombatPrefab;
     public int MaxTurns;
     public int MinTurns;
     public List<EnemyComponent> Components;

@@ -31,12 +31,24 @@ public class BattleSystem : MonoBehaviour
         if (EnemyPrefab != null)
         {
             // Instantiate the enemy in the battle scene
-            EnemyPrefab = Instantiate(EnemyPrefab);
-            EnemyPrefab.transform.SetParent(EnemyPanel.transform, false);
-            Debug.Log(EnemyPrefab.name + " instantiated.");
-        }
+            GameObject instantiatedEnemy = Instantiate(EnemyPrefab); // Create an instance of the prefab
+            instantiatedEnemy.transform.SetParent(EnemyPanel.transform, false); // Set the parent to EnemyPanel
 
-        EnemyPrefab.GetComponent<Enemy>().HideComponents();
+            // Center-middle the prefab
+            RectTransform rectTransform = instantiatedEnemy.GetComponent<RectTransform>();
+            
+            rectTransform.anchorMin = new Vector2(0.5f, 0.5f); // Set anchor point to center
+            rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            rectTransform.pivot = new Vector2(0.5f, 0.5f);     // Set pivot to center
+            rectTransform.anchoredPosition = Vector2.zero;     // Position it at the center
+
+
+            Debug.Log(instantiatedEnemy.name + " instantiated and centered.");
+        }
+        else
+        {
+            Debug.LogError("EnemyPrefab is not assigned in the GameManager.");
+        }
     }
 
 

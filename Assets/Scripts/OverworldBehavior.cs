@@ -14,10 +14,13 @@ public class OverworldBehavior : MonoBehaviour
         // Check if the collider belongs to the player
         if (isEnemy == true){
             if (collider.CompareTag("Player")){
-                GameObject enemyPrefab = this.GetComponent<Enemy>().EnemyCombatPrefab;
-                GameManager.GameManagerReference.SetEnemyPrefab(enemyPrefab);
-                Debug.Log("Player has entered " + enemyPrefab.name + " trigger... Loading CombatUI");
-                SceneManager.LoadScene("CombatUI");
+                if (this.GetComponent<Enemy>().EnemyCombatPrefab != null){
+                    GameObject enemyPrefab = this.GetComponent<Enemy>().EnemyCombatPrefab;
+                    GameManager.GameManagerReference.SetEnemyPrefab(enemyPrefab);
+                    Debug.Log("Player has entered " + enemyPrefab.name + " trigger... Loading CombatUI");
+                    SceneManager.LoadScene("CombatUI");
+                }
+                else {Debug.LogWarning("Missing Enemy Prefab");};
             }
         }
     }

@@ -6,25 +6,24 @@ using UnityEngine;
 public class PartyManager : MonoBehaviour
 {
     public static PartyManager PartyManagerReference;
-    public List<NPC> InPartyMembers;
+    public List<NPC> PartyMemberList;
     [SerializeField]public int PartySize;
-    public List<NPC> AllPartyMembers;
-    [ReadOnly] public int AvailablePartyIndex;
+
     void Awake(){DontDestroyOnLoad(this.gameObject);}
 
     public void UpdatePartyCount()
     {
-        PartySize = InPartyMembers.Count;
+        PartySize = PartyMemberList.Count;
     }
 
     public void AddSpecificPartyMember(NPC PartyMemberParameter){
-        if (!InPartyMembers.Contains(PartyMemberParameter))
+        if (!PartyMemberList.Contains(PartyMemberParameter))
         {
             // Add the party member first to the list, and then use its index in the list
-            InPartyMembers.Add(PartyMemberParameter);
+            PartyMemberList.Add(PartyMemberParameter);
             
             // Assign the index based on the actual position in the list (use Count - 1)
-            PartyMemberParameter.PartyMemberIndex = InPartyMembers.Count - 1;
+            PartyMemberParameter.PartyMemberIndex = PartyMemberList.Count - 1;
             
             // Update the party count
             UpdatePartyCount();
@@ -41,12 +40,12 @@ public class PartyManager : MonoBehaviour
         for (int i = 0; i < PartySize; i++)
         {
              // Display the party member's name and its assigned index
-            Debug.Log("Party Member: " + InPartyMembers[i].name + " Index: " + InPartyMembers[i].PartyMemberIndex);       
+            Debug.Log("Party Member: " + PartyMemberList[i].name + " Index: " + PartyMemberList[i].PartyMemberIndex);       
         }
     }
 
     public void DeactivePartyMemberObjects(){
-        foreach (NPC NPC in InPartyMembers)
+        foreach (NPC NPC in PartyMemberList)
         {
             NPC.gameObject.SetActive(false);
         }

@@ -10,7 +10,8 @@ public class NPC: MonoBehaviour
     [ReadOnly] public int PartyMemberIndex;
     public int Health;
     public int MaxHealth;
-    List<AttackSO> AvailableAttacks;
+    public int Initiative;
+    public List<AttackSO> AvailableAttacks;
     public List<DamageTypeSO> Weaknesses_SO;
     public List<DamageTypeSO> Resistances_SO;
     public Sprite currentSpritePortait;

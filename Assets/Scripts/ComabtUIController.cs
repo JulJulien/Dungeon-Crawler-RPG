@@ -89,7 +89,7 @@ public class CombatUI: MonoBehaviour{
         }
 
         // Loop through each party member in the party
-        foreach (NPC partyMember in PartyManagerReference.InPartyMembers)
+        foreach (NPC partyMember in PartyManagerReference.PartyMemberList)
         {
             // Instantiate a new button for the party member: store PartyMember object in the button
             GameObject partyMemberButton = Instantiate(ButtonPrefab, scrollViewContent);

@@ -155,15 +155,8 @@ MonoBehaviour:
   EnemyCombatPrefab: {fileID: 0}
   MaxTurns: 0
   MinTurns: 0
-  Components:
-  - {fileID: 6272756542666676140}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  InactiveComponents:
-  - {fileID: 0}
-  - {fileID: 0}
-  AvailableAttacks: []
+  Components: []
+  InactiveComponents: []
 --- !u!1 &9183382848202590354
 GameObject:
   m_ObjectHideFlags: 0
@@ -249,6 +242,9 @@ MonoBehaviour:
   Name: 
   MaxHealth: 0
   CurrentHealth: 0
+  HasTurn: 0
+  isHead: 0
+  isCore: 0
   AttackList_SO: []
   Weaknesses_SO: []
   Resistances_SO: []
@@ -264,8 +260,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ComponentImage: {fileID: 6208434208523706668}
-  ComponentButton: {fileID: 7482582942274600862}
+  BodyPartImage: {fileID: 0}
+  BodyPartButton: {fileID: 0}
 --- !u!114 &7482582942274600862
 MonoBehaviour:
   m_ObjectHideFlags: 0

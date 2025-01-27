@@ -4,17 +4,19 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using Unity.VisualScripting;
 
+
+// This file is attatched to each enemy component as a Component.
 public class ButtonEnemyComponent : MonoBehaviour
 {
-    public Image ComponentImage;
-    public Button ComponentButton;
+    public Image BodyPartImage;
+    public Button BodyPartButton;
     private Color defaultColor;
 
     // Start is called before the first frame update
     void Start()
     {
-        ComponentImage = GetComponent<Image>();
-        defaultColor = ComponentImage.color;  // Store the default color
+        BodyPartImage = GetComponent<Image>();
+        defaultColor = BodyPartImage.color;  // Store the default color
     }
 
     void Update()
@@ -23,11 +25,11 @@ public class ButtonEnemyComponent : MonoBehaviour
         if (EventSystem.current.currentSelectedGameObject == gameObject)
         {
             // Apply highlight effects here (e.g., darken the button sprite)
-            ComponentImage.color = new Color(0.5f, 0.5f, 0.5f, 1);
+            BodyPartImage.color = new Color(0.5f, 0.5f, 0.5f, 1);
         }
         else{
             // Reset the button sprite color
-            ComponentImage.color = defaultColor;
+            BodyPartImage.color = defaultColor;
         }
     }
 }

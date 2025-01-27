@@ -28,11 +28,11 @@ public class DialogueDot : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // This is just an example approach — you can do it via collisions or triggers
+        // This is just an example approach ï¿½ you can do it via collisions or triggers
         if (Input.GetKeyDown(KeyCode.E))
         {
             ToggleDialogue();
-        }
+            Debug.Log("ToggleDialouge()");        }
     }
     void ToggleDialogue()
     {

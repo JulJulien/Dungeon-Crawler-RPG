@@ -11,14 +11,9 @@ public class BattleSystem : MonoBehaviour
     public CombatUI CombatUIControllerReference;
     public PartyManager PartyManagerReference;
     public Enemy EnemyReference;
-    public EnemyComponentManager EnemyComponentManagerReference;
+    public EnemyComponentManager EnemyComponentManager;
 
-    public List<NPC> PartyMemberList;
-    public List<EnemyComponent> EnemyComponents;
-    public Enemy EnemyReference;
-
-    public List<NPC> PartyMemberList;
-    public List<EnemyComponent> EnemyComponents;
+    public List<NPC> PartyMemberList = new List<NPC>();  // Initialize the list
     public BattleState currentState;
     
     private List<object> TurnOrderList = new List<object>();
@@ -29,14 +24,7 @@ public class BattleSystem : MonoBehaviour
         // Get the list of party members
         PartyManagerReference = FindObjectOfType<PartyManager>();
         PartyMemberList = PartyManagerReference.PartyMemberList;
-        PartyMemberList = PartyManagerReference.PartyMemberList;
 
-        // Get the list of enemy components
-        EnemyReference = FindObjectOfType<Enemy>();
-        EnemyComponents = EnemyReference.Components;
-
-        PartyMemberList = PartyManagerReference.PartyMemberList;
-    
         InstantiateEnemyPrefab();   // Instantiate the enemy prefab into the battle
         CombatUIControllerReference.SetUpPartyMemberButtons();   // Set up party member buttons
         DescribeParty();  // Log party members & party size
@@ -57,9 +45,9 @@ public class BattleSystem : MonoBehaviour
 
             // Get references after instantiation
             EnemyReference = instantiatedEnemy.GetComponent<Enemy>();
-            EnemyComponentManagerReference = instantiatedEnemy.GetComponent<EnemyComponentManager>();
+            EnemyComponentManager = instantiatedEnemy.GetComponent<EnemyComponentManager>();
 
-            if (EnemyComponentManagerReference == null)
+            if (EnemyComponentManager == null)
             {
                 Debug.LogError("EnemyComponentManager not found on instantiated enemy!");
             }
@@ -107,7 +95,6 @@ public class BattleSystem : MonoBehaviour
                 ReadTurnList(Enemy);
                 break;
             case BattleState.PARTYTURN:
-                // Party's turn logic
                 PartyTurn();
                 break;
             case BattleState.ENEMYTURN:
@@ -126,30 +113,53 @@ public class BattleSystem : MonoBehaviour
     {
         Debug.Log("Battle Start");
     }
-    void CreateTurnList(GameObject Enemy)
+
+    private List<EnemyComponent> GetEnemyCombatants()
     {
-        TurnOrderList.Clear();
-
-        // Add all party members and enemy components to the turn order list
-        foreach (var partyMember in PartyMemberList)
+        List<EnemyComponent> combatants = new List<EnemyComponent>();
+        
+        if (EnemyComponentManager != null)
         {
-            TurnOrderList.Add(partyMember);
-        }
-
-        // Get active components directly from EnemyComponentManager
-        if (EnemyComponentManagerReference != null)
-        {
-            foreach (var component in EnemyComponentManagerReference.ActiveComponents)
+            Debug.Log($"Found {EnemyComponentManager.ActiveComponents.Count} active components");
+            
+            foreach (var component in EnemyComponentManager.ActiveComponents)
             {
+                Debug.Log($"Checking component: {component.Name}, HasTurn: {component.HasTurn}");
+                
                 if (component.HasTurn)
                 {
-                    TurnOrderList.Add(component);
+                    combatants.Add(component);
+                    Debug.Log($"Added combatant: {component.Name} with initiative: {component.Initiative}");
+                }
+                else
+                {
+                    Debug.Log($"Skipped {component.Name} because HasTurn is false");
                 }
             }
         }
         else
         {
-            Debug.LogError("EnemyComponentManager is null when creating turn list!");
+            Debug.LogError("EnemyComponentManager is null when getting combatants!");
+        }
+
+        Debug.Log($"Total combatants found: {combatants.Count}");
+        return combatants;
+    }
+
+    void CreateTurnList(GameObject Enemy)
+    {
+        TurnOrderList.Clear();
+
+        // Add all party members
+        foreach (var partyMember in PartyMemberList)
+        {
+            TurnOrderList.Add(partyMember);
+        }
+
+        // Add enemy combatants using the new method
+        foreach (var component in GetEnemyCombatants())
+        {
+            TurnOrderList.Add(component);
         }
 
         // Sort the turn order list by initiative value (descending)
@@ -174,14 +184,14 @@ public class BattleSystem : MonoBehaviour
     }
 
     // Helper method to get initiative value
-    int GetInitiativeValue(object entity){
-        // Check if the entity is a party member
-        if (entity is NPC){
+    int GetInitiativeValue(object entity)
+    {
+        if (entity is NPC)
+        {
             return ((NPC)entity).Initiative;
         }
-
-        // Check if the entity is an enemy component
-        if (entity is EnemyComponent){
+        if (entity is EnemyComponent)
+        {
             return ((EnemyComponent)entity).Initiative;
         }
         return 0; // Default if entity type is unrecognized
@@ -199,58 +209,16 @@ public class BattleSystem : MonoBehaviour
         SetState(currentEntity is NPC ? BattleState.PARTYTURN : BattleState.ENEMYTURN, Enemy);
     }
 
-    void CreateTurnList(GameObject Enemy)
+    void PartyTurn()
     {
-        // Combined turn list
-        List<object> TurnOrderList = new List<object>();
-        Debug.Log("penis");
-
-        // Add all party members to the turn order list
-        foreach (var partyMember in PartyMemberList){
-            TurnOrderList.Add(partyMember);
-        }
-
-        // Add all enemy components to the turn order list
-        foreach (var enemyComponent in EnemyComponents){
-            TurnOrderList.Add(enemyComponent);
-        }
-
-        // Sort the turn order list by initiative value (descending)
-        TurnOrderList.Sort((a, b) =>{
-            int initiativeA = GetInitiativeValue(a);
-            int initiativeB = GetInitiativeValue(b);
-
-            // Descending order (higher initiative acts first)
-            return initiativeB.CompareTo(initiativeA);
-        });
-
-        // Debug: Display the turn order
-        foreach (var entity in TurnOrderList){
-            Debug.Log(entity + " Initiative: " + GetInitiativeValue(entity));
-        }
-    }
-
-    // Helper method to get initiative value
-    int GetInitiativeValue(object entity){
-        // Check if the entity is a party member
-        if (entity is NPC){
-            return ((NPC)entity).Initiative;
-        }
-
-        // Check if the entity is an enemy component
-        if (entity is EnemyComponent){
-            return ((EnemyComponent)entity).Initiative;
-        }
-        return 0; // Default if entity type is unrecognized
-    }
-
-    void ReadTurnList(GameObject Enemy){}
-    void PartyTurn(){
-        foreach(var partyMemberButton in CombatUIControllerReference.partyMemberButtons){
+        foreach(var partyMemberButton in CombatUIControllerReference.partyMemberButtons)
+        {
             partyMemberButton.interactable = true;     
         }  
     }
-    void EnemyTurn(){
+
+    void EnemyTurn()
+    {
         
     }
 }

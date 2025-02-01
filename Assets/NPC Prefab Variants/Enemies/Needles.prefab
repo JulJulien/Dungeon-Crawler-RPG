@@ -243,7 +243,7 @@ MonoBehaviour:
   Name: Left Arm
   MaxHealth: 0
   CurrentHealth: 0
-  HasTurn: 0
+  HasTurn: 1
   Initiative: 7
   isHead: 0
   isCore: 0
@@ -401,7 +401,7 @@ MonoBehaviour:
   Name: Right Arm
   MaxHealth: 0
   CurrentHealth: 0
-  HasTurn: 0
+  HasTurn: 1
   Initiative: 8
   isHead: 0
   isCore: 0
@@ -717,7 +717,7 @@ MonoBehaviour:
   Name: Left Arm
   MaxHealth: 0
   CurrentHealth: 0
-  HasTurn: 0
+  HasTurn: 1
   Initiative: 9
   isHead: 0
   isCore: 0
@@ -875,7 +875,7 @@ MonoBehaviour:
   Name: Right Arm
   MaxHealth: 0
   CurrentHealth: 0
-  HasTurn: 0
+  HasTurn: 1
   Initiative: 6
   isHead: 0
   isCore: 0
@@ -993,6 +993,34 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -0.00033569336
       objectReference: {fileID: 0}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.data[0]
+      value: 
+      objectReference: {fileID: 759292152657294432}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.data[1]
+      value: 
+      objectReference: {fileID: 5982206358795011661}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.data[2]
+      value: 
+      objectReference: {fileID: 5100522761834449428}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.data[3]
+      value: 
+      objectReference: {fileID: 9194640043962378391}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.data[4]
+      value: 
+      objectReference: {fileID: 7892777892063464664}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.data[5]
+      value: 
+      objectReference: {fileID: 4695683494623678616}
     - target: {fileID: 3859202512256217299, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: EnemyCombatPrefab
       value: 

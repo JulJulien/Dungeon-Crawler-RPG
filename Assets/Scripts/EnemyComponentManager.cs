@@ -12,18 +12,18 @@ public class EnemyComponentManager : MonoBehaviour
     
     private Enemy enemyReference;
 
-    private void Start()
+    private void Awake()
     {
         // Get the Enemy component reference
         enemyReference = GetComponent<Enemy>();
         if (enemyReference == null)
         {
-              Debug.LogError($"Enemy component not found on {gameObject.name}!");
+            Debug.LogError($"Enemy component not found on {gameObject.name}!");
             return;
         }
 
         // Get the ComponentContainer from the instantiated prefab
-        Transform componentContainer = transform.Find("Component Container");
+        Transform componentContainer = transform.Find("ComponentContainer");
         if (componentContainer == null)
         {
             Debug.LogError($"ComponentContainer not found in {gameObject.name}! Make sure your enemy prefab has a child GameObject named 'ComponentContainer'");
@@ -40,16 +40,20 @@ public class EnemyComponentManager : MonoBehaviour
         if (components.Length == 0)
         {
             Debug.LogWarning($"No EnemyComponents found in {gameObject.name}'s ComponentContainer!");
+            return;
         }
 
         Debug.Log($"Found {components.Length} components in {gameObject.name}");
 
+        // Add all components to their respective lists
         foreach (EnemyComponent component in components)
         {
             if (component == null) continue;
 
+            // Add to AllComponents list
             AllComponents.Add(component);
             
+            // Add to either Active or Inactive list based on hierarchy state
             if (component.gameObject.activeInHierarchy)
             {
                 ActiveComponents.Add(component);
@@ -61,6 +65,10 @@ public class EnemyComponentManager : MonoBehaviour
                 Debug.Log($"Added inactive component: {component.Name} (disabled in scene)");
             }
         }
+
+        Debug.Log($"Initialized with: {AllComponents.Count} total components");
+        Debug.Log($"Active Components: {ActiveComponents.Count}");
+        Debug.Log($"Inactive Components: {InactiveComponents.Count}");
     }
 
     // Call this when you want to activate a new component (like growing a new arm)

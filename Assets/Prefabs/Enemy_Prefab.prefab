@@ -49,6 +49,7 @@ GameObject:
   - component: {fileID: 7810994005077930525}
   - component: {fileID: 265921242710849466}
   - component: {fileID: 3859202512256217299}
+  - component: {fileID: 590935742378342319}
   m_Layer: 5
   m_Name: Enemy_Prefab
   m_TagString: Untagged
@@ -155,15 +156,24 @@ MonoBehaviour:
   EnemyCombatPrefab: {fileID: 0}
   MaxTurns: 0
   MinTurns: 0
-  Components:
-  - {fileID: 6272756542666676140}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  InactiveComponents:
-  - {fileID: 0}
-  - {fileID: 0}
-  AvailableAttacks: []
+  TurnedComponents: []
+  Components: []
+  InactiveComponents: []
+--- !u!114 &590935742378342319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8355570274963751692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9b213096ea1c8e48ba07794486cda29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AllComponents: []
+  ActiveComponents: []
+  InactiveComponents: []
 --- !u!1 &9183382848202590354
 GameObject:
   m_ObjectHideFlags: 0
@@ -249,6 +259,9 @@ MonoBehaviour:
   Name: 
   MaxHealth: 0
   CurrentHealth: 0
+  HasTurn: 0
+  isHead: 0
+  isCore: 0
   AttackList_SO: []
   Weaknesses_SO: []
   Resistances_SO: []
@@ -264,8 +277,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ComponentImage: {fileID: 6208434208523706668}
-  ComponentButton: {fileID: 7482582942274600862}
+  BodyPartImage: {fileID: 0}
+  BodyPartButton: {fileID: 0}
 --- !u!114 &7482582942274600862
 MonoBehaviour:
   m_ObjectHideFlags: 0

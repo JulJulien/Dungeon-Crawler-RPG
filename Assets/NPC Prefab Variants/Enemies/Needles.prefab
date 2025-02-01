@@ -85,6 +85,10 @@ MonoBehaviour:
   Name: Body
   MaxHealth: 0
   CurrentHealth: 0
+  HasTurn: 0
+  Initiative: 5
+  isHead: 0
+  isCore: 0
   AttackList_SO: []
   Weaknesses_SO: []
   Resistances_SO: []
@@ -152,8 +156,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ComponentImage: {fileID: 0}
-  ComponentButton: {fileID: 0}
+  BodyPartImage: {fileID: 0}
+  BodyPartButton: {fileID: 0}
 --- !u!1 &1566005905989509367
 GameObject:
   m_ObjectHideFlags: 0
@@ -239,6 +243,10 @@ MonoBehaviour:
   Name: Left Arm
   MaxHealth: 0
   CurrentHealth: 0
+  HasTurn: 1
+  Initiative: 7
+  isHead: 0
+  isCore: 0
   AttackList_SO: []
   Weaknesses_SO: []
   Resistances_SO: []
@@ -306,8 +314,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ComponentImage: {fileID: 0}
-  ComponentButton: {fileID: 0}
+  BodyPartImage: {fileID: 0}
+  BodyPartButton: {fileID: 0}
 --- !u!1 &2726327609649639070
 GameObject:
   m_ObjectHideFlags: 0
@@ -393,6 +401,10 @@ MonoBehaviour:
   Name: Right Arm
   MaxHealth: 0
   CurrentHealth: 0
+  HasTurn: 1
+  Initiative: 8
+  isHead: 0
+  isCore: 0
   AttackList_SO: []
   Weaknesses_SO: []
   Resistances_SO: []
@@ -460,8 +472,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ComponentImage: {fileID: 0}
-  ComponentButton: {fileID: 0}
+  BodyPartImage: {fileID: 0}
+  BodyPartButton: {fileID: 0}
 --- !u!1 &4518632942235178935
 GameObject:
   m_ObjectHideFlags: 0
@@ -547,6 +559,10 @@ MonoBehaviour:
   Name: Head
   MaxHealth: 0
   CurrentHealth: 0
+  HasTurn: 0
+  Initiative: 4
+  isHead: 0
+  isCore: 0
   AttackList_SO: []
   Weaknesses_SO: []
   Resistances_SO: []
@@ -562,8 +578,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ComponentImage: {fileID: 0}
-  ComponentButton: {fileID: 0}
+  BodyPartImage: {fileID: 0}
+  BodyPartButton: {fileID: 0}
 --- !u!114 &3845295659840394943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -701,6 +717,10 @@ MonoBehaviour:
   Name: Left Arm
   MaxHealth: 0
   CurrentHealth: 0
+  HasTurn: 1
+  Initiative: 9
+  isHead: 0
+  isCore: 0
   AttackList_SO: []
   Weaknesses_SO: []
   Resistances_SO: []
@@ -768,8 +788,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ComponentImage: {fileID: 0}
-  ComponentButton: {fileID: 0}
+  BodyPartImage: {fileID: 0}
+  BodyPartButton: {fileID: 0}
 --- !u!1 &8234625774201644077
 GameObject:
   m_ObjectHideFlags: 0
@@ -855,6 +875,10 @@ MonoBehaviour:
   Name: Right Arm
   MaxHealth: 0
   CurrentHealth: 0
+  HasTurn: 1
+  Initiative: 6
+  isHead: 0
+  isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: 94c16589730137741b7c95ded1c2d830, type: 2}
   Weaknesses_SO: []
@@ -923,8 +947,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ComponentImage: {fileID: 0}
-  ComponentButton: {fileID: 0}
+  BodyPartImage: {fileID: 0}
+  BodyPartButton: {fileID: 0}
 --- !u!1001 &8775681211959966468
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -969,6 +993,38 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -0.00033569336
       objectReference: {fileID: 0}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.data[0]
+      value: 
+      objectReference: {fileID: 759292152657294432}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.data[1]
+      value: 
+      objectReference: {fileID: 5982206358795011661}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.data[2]
+      value: 
+      objectReference: {fileID: 5100522761834449428}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.data[3]
+      value: 
+      objectReference: {fileID: 9194640043962378391}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.data[4]
+      value: 
+      objectReference: {fileID: 7892777892063464664}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: AllComponents.Array.data[5]
+      value: 
+      objectReference: {fileID: 4695683494623678616}
+    - target: {fileID: 3859202512256217299, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: EnemyCombatPrefab
+      value: 
+      objectReference: {fileID: 737897045871196168}
     - target: {fileID: 3859202512256217299, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: Components.Array.size
       value: 6
@@ -1111,7 +1167,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_PresetInfoIsWorld
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_ReferenceResolution.y
@@ -1121,8 +1177,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: Needles
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 3859202512256217299, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 9183382848202590354, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
     m_AddedGameObjects:
@@ -1146,6 +1201,11 @@ PrefabInstance:
       addedObject: {fileID: 7596718447334314434}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+--- !u!1 &737897045871196168 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8355570274963751692, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+  m_PrefabInstance: {fileID: 8775681211959966468}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &8927266103961054662 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 156920822467565250, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}

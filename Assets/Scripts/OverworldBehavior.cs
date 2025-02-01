@@ -10,20 +10,29 @@ public class OverworldBehavior : MonoBehaviour
     // and if the NPC's isEnemy checkbox is set to true in the inspector.
     public bool isEnemy;
     
-    private void OnTriggerEnter2D(Collider2D collider){
+    private void OnTriggerEnter2D(Collider2D collider)
+    {
         // Check if the collider belongs to the player
-        if (isEnemy == true){
-            if (collider.CompareTag("Player")){
-                if (this.GetComponent<Enemy>().EnemyCombatPrefab != null){
-                    GameObject enemyPrefab = this.GetComponent<Enemy>().EnemyCombatPrefab;
+        if (isEnemy)
+        {
+            if (collider.CompareTag("Player"))
+            {
+                Enemy enemy = GetComponent<Enemy>();
+                if (enemy.EnemyCombatPrefab != null)
+                {
+                    GameObject enemyPrefab = enemy.EnemyCombatPrefab;
                     GameManager.GameManagerReference.SetEnemyPrefab(enemyPrefab);
                     Debug.Log("Player has entered " + enemyPrefab.name + " trigger... Loading CombatUI");
                     SceneManager.LoadScene("CombatUI");
                 }
-                else {Debug.LogWarning("Missing Enemy Prefab");};
+                else
+                {
+                    Debug.LogWarning("Missing Enemy Prefab");
+                }
             }
         }
     }
 }
         
 
+        

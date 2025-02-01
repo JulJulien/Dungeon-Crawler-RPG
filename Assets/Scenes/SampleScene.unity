@@ -1208,6 +1208,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 348508462128181982, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: TurnedComponents.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 539213397508151793, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: m_Color.b
       value: 0

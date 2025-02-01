@@ -994,6 +994,10 @@ PrefabInstance:
       value: -0.00033569336
       objectReference: {fileID: 0}
     - target: {fileID: 3859202512256217299, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: EnemyCombatPrefab
+      value: 
+      objectReference: {fileID: 737897045871196168}
+    - target: {fileID: 3859202512256217299, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: Components.Array.size
       value: 6
       objectReference: {fileID: 0}
@@ -1135,7 +1139,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_PresetInfoIsWorld
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_ReferenceResolution.y
@@ -1145,8 +1149,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: Needles
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 3859202512256217299, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 9183382848202590354, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
     m_AddedGameObjects:
@@ -1170,6 +1173,11 @@ PrefabInstance:
       addedObject: {fileID: 7596718447334314434}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+--- !u!1 &737897045871196168 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8355570274963751692, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+  m_PrefabInstance: {fileID: 8775681211959966468}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &8927266103961054662 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 156920822467565250, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}

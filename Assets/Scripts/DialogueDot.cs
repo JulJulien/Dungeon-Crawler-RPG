@@ -1,3 +1,4 @@
+using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,7 +8,7 @@ public class DialogueDot : MonoBehaviour
 {
     public GameObject dialoguePanel;
 
-    public TextMeshProUGUI dialogueText;
+    public Text dialogueText;
 
     // The text that will appear in dialogue box
     [TextArea]

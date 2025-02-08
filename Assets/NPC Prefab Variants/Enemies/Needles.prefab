@@ -998,6 +998,10 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: ActiveComponents.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: AllComponents.Array.data[0]
       value: 
       objectReference: {fileID: 759292152657294432}
@@ -1019,6 +1023,22 @@ PrefabInstance:
       objectReference: {fileID: 7892777892063464664}
     - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: AllComponents.Array.data[5]
+      value: 
+      objectReference: {fileID: 4695683494623678616}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: ActiveComponents.Array.data[0]
+      value: 
+      objectReference: {fileID: 5100522761834449428}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: ActiveComponents.Array.data[1]
+      value: 
+      objectReference: {fileID: 9194640043962378391}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: ActiveComponents.Array.data[2]
+      value: 
+      objectReference: {fileID: 7892777892063464664}
+    - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: ActiveComponents.Array.data[3]
       value: 
       objectReference: {fileID: 4695683494623678616}
     - target: {fileID: 3859202512256217299, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}

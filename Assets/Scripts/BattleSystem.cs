@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public enum BattleState { START, TURNLIST, PARTYTURN, ENEMYTURN, WON, LOST }
+public enum BattleState { START, CREATETURNLIST, READTURNLIST, PARTYTURN, ENEMYTURN, WON, LOST }
 
 public class BattleSystem : MonoBehaviour
 {
@@ -24,7 +24,6 @@ public class BattleSystem : MonoBehaviour
         // Get the list of party members
         PartyManagerReference = FindObjectOfType<PartyManager>();
         PartyMemberList = PartyManagerReference.PartyMemberList;
-
         InstantiateEnemyPrefab();   // Instantiate the enemy prefab into the battle
         CombatUIControllerReference.SetUpPartyMemberButtons();   // Set up party member buttons
         DescribeParty();  // Log party members & party size
@@ -81,24 +80,27 @@ public class BattleSystem : MonoBehaviour
 
     public void SetState(BattleState currentState, GameObject Enemy)
     {
-        Debug.Log("StateSet");
         switch (currentState)
         {
             case BattleState.START:
                 Debug.Log("BattleState.START");
                 StartCombat(Enemy);
-                CreateTurnList(Enemy);
-                SetState(BattleState.TURNLIST, Enemy);
+                SetState(BattleState.CREATETURNLIST, Enemy);
                 break;
-            case BattleState.TURNLIST:
-                Debug.Log("BattleState.TURNLIST");
+            case BattleState.CREATETURNLIST:
+                Debug.Log("BattleState.CREATETURNLIST");
+                CreateTurnList(Enemy);
+                SetState(BattleState.READTURNLIST,Enemy);
+                break;
+            case BattleState.READTURNLIST:
+                Debug.Log("BattleState.READTURNLIST");
                 ReadTurnList(Enemy);
                 break;
             case BattleState.PARTYTURN:
                 PartyTurn();
                 break;
             case BattleState.ENEMYTURN:
-                // Enemy's turn logic
+                EnemyTurn();
                 break;
             case BattleState.WON:
                 // Won logic
@@ -122,25 +124,17 @@ public class BattleSystem : MonoBehaviour
         {
             Debug.Log($"Found {EnemyComponentManager.ActiveComponents.Count} active components");
             
-            foreach (var component in EnemyComponentManager.ActiveComponents)
-            {
+            foreach (var component in EnemyComponentManager.ActiveComponents){
                 Debug.Log($"Checking component: {component.Name}, HasTurn: {component.HasTurn}");
                 
-                if (component.HasTurn)
-                {
+                if (component.HasTurn){
                     combatants.Add(component);
-                    Debug.Log($"Added combatant: {component.Name} with initiative: {component.Initiative}");
-                }
-                else
-                {
-                    Debug.Log($"Skipped {component.Name} because HasTurn is false");
-                }
+                    Debug.Log($"Added combatant: {component.Name} with initiative: {component.Initiative}");}
+                else{
+                    Debug.Log($"Skipped {component.Name} because HasTurn is false");}
             }
         }
-        else
-        {
-            Debug.LogError("EnemyComponentManager is null when getting combatants!");
-        }
+        else{Debug.LogError("EnemyComponentManager is null when getting combatants!");}
 
         Debug.Log($"Total combatants found: {combatants.Count}");
         return combatants;
@@ -151,14 +145,12 @@ public class BattleSystem : MonoBehaviour
         TurnOrderList.Clear();
 
         // Add all party members
-        foreach (var partyMember in PartyMemberList)
-        {
+        foreach (var partyMember in PartyMemberList){
             TurnOrderList.Add(partyMember);
         }
 
         // Add enemy combatants using the new method
-        foreach (var component in GetEnemyCombatants())
-        {
+        foreach (var component in GetEnemyCombatants()){
             TurnOrderList.Add(component);
         }
 
@@ -171,8 +163,7 @@ public class BattleSystem : MonoBehaviour
 
         // Display the complete turn order
         Debug.Log("Turn Order:");
-        for (int i = 0; i < TurnOrderList.Count; i++)
-        {
+        for (int i = 0; i < TurnOrderList.Count; i++){
             var entity = TurnOrderList[i];
             string entityName = entity is NPC ? ((NPC)entity).Name : ((EnemyComponent)entity).Name;
             int initiative = GetInitiativeValue(entity);
@@ -180,27 +171,21 @@ public class BattleSystem : MonoBehaviour
         }
 
         currentTurnIndex = 0;
-        ReadTurnList(Enemy);
     }
 
     // Helper method to get initiative value
-    int GetInitiativeValue(object entity)
-    {
-        if (entity is NPC)
-        {
+    int GetInitiativeValue(object entity){
+        if (entity is NPC){
             return ((NPC)entity).Initiative;
         }
-        if (entity is EnemyComponent)
-        {
+        if (entity is EnemyComponent){
             return ((EnemyComponent)entity).Initiative;
         }
         return 0; // Default if entity type is unrecognized
     }
 
-    void ReadTurnList(GameObject Enemy)
-    {
-        if (TurnOrderList.Count == 0)
-        {
+    void ReadTurnList(GameObject Enemy){
+        if (TurnOrderList.Count == 0){
             Debug.LogError("Turn order list is empty!");
             return;
         }
@@ -209,16 +194,14 @@ public class BattleSystem : MonoBehaviour
         SetState(currentEntity is NPC ? BattleState.PARTYTURN : BattleState.ENEMYTURN, Enemy);
     }
 
-    void PartyTurn()
-    {
-        foreach(var partyMemberButton in CombatUIControllerReference.partyMemberButtons)
-        {
+    void PartyTurn(){
+        Debug.Log("PartyTurn");
+        foreach(var partyMemberButton in CombatUIControllerReference.partyMemberButtons){
             partyMemberButton.interactable = true;     
         }  
     }
 
-    void EnemyTurn()
-    {
-        
+    void EnemyTurn(){
+        Debug.Log("EnemyTurn");
     }
 }

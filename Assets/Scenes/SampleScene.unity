@@ -1221,6 +1221,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Needles
       objectReference: {fileID: 0}
+    - target: {fileID: 3860797111728200828, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 7939247413544646341, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: Name
       value: Enemy

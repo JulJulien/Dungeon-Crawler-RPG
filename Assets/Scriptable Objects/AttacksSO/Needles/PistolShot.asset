@@ -9,14 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13966, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: New SceneTemplate
+  m_Script: {fileID: 11500000, guid: faf6803da3ef57a4cb2f8234d62f5c38, type: 3}
+  m_Name: PistolShot
   m_EditorClassIdentifier: 
-  templateScene: {fileID: 0}
-  templateName: 
-  description: 
-  preview: {fileID: 0}
-  dependencies: []
-  templatePipeline: {fileID: 0}
-  badge: {fileID: 0}
-  addToDefaults: 0
+  attackName: Pistol Shot
+  damageType: 
+  baseDamage: 70
+  additionalDamage: 0
+  attackDescription: A party member has been shot
+  attackCondition: {fileID: 0}

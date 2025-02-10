@@ -1,7 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UI; 
 
 public enum BattleState { START, CREATETURNLIST, READTURNLIST, PARTYTURN, ENEMYTURN, WON, LOST }
 
@@ -12,12 +13,14 @@ public class BattleSystem : MonoBehaviour
     public PartyManager PartyManagerReference;
     public Enemy EnemyReference;
     public EnemyComponentManager EnemyComponentManager;
-
+    public NPC currentPartyMemebrsTurn;
     public List<NPC> PartyMemberList = new List<NPC>();  // Initialize the list
     public BattleState currentState;
-    
     private List<object> TurnOrderList = new List<object>();
     private int currentTurnIndex = 0;
+    public NPC SelectedPartyMember;   
+    public static AttackSO SelectedAttack;
+    public static EnemyComponent SelectedEnemyComponent;
 
     public void Start()
     {
@@ -29,10 +32,10 @@ public class BattleSystem : MonoBehaviour
         DescribeParty();  // Log party members & party size
         PartyManagerReference.DeactivePartyMemberObjects(); // Deactivate party members objects in overworld
 
-        SetState(BattleState.START, EnemyPrefab);
+        SetState(BattleState.START);
     }
 
-    public void InstantiateEnemyPrefab()
+    public void InstantiateEnemyPrefab()    
     {
         GameObject EnemyPanel = GameObject.Find("EnemyPanel");
         EnemyPrefab = GameManager.GameManagerReference.EnemyPrefabToLoad;
@@ -78,26 +81,29 @@ public class BattleSystem : MonoBehaviour
         }
     }
 
-    public void SetState(BattleState currentState, GameObject Enemy)
+    public void SetState(BattleState currentState)
     {
         switch (currentState)
         {
             case BattleState.START:
                 Debug.Log("BattleState.START");
-                StartCombat(Enemy);
-                SetState(BattleState.CREATETURNLIST, Enemy);
+                StartCombat();
+                SetState(BattleState.CREATETURNLIST);
                 break;
             case BattleState.CREATETURNLIST:
                 Debug.Log("BattleState.CREATETURNLIST");
-                CreateTurnList(Enemy);
-                SetState(BattleState.READTURNLIST,Enemy);
+                CreateTurnList();
+                SetState(BattleState.READTURNLIST);
                 break;
             case BattleState.READTURNLIST:
                 Debug.Log("BattleState.READTURNLIST");
-                ReadTurnList(Enemy);
+                ReadTurnList();
                 break;
             case BattleState.PARTYTURN:
-                PartyTurn();
+                PartyTurn(currentPartyMemebrsTurn);
+                DamagePartyMember(SelectedAttack, SelectedEnemyComponent);
+                SelectedAttack = null;
+                SelectedEnemyComponent = null;
                 break;
             case BattleState.ENEMYTURN:
                 EnemyTurn();
@@ -111,7 +117,7 @@ public class BattleSystem : MonoBehaviour
         }
     }
 
-    void StartCombat(GameObject Enemy)
+    void StartCombat()
     {
         Debug.Log("Battle Start");
     }
@@ -140,7 +146,7 @@ public class BattleSystem : MonoBehaviour
         return combatants;
     }
 
-    void CreateTurnList(GameObject Enemy)
+    void CreateTurnList()
     {
         TurnOrderList.Clear();
 
@@ -161,14 +167,16 @@ public class BattleSystem : MonoBehaviour
             return initiativeB.CompareTo(initiativeA);
         });
 
-        // Display the complete turn order
-        Debug.Log("Turn Order:");
-        for (int i = 0; i < TurnOrderList.Count; i++){
+        // Combine debug logs into one line for turn order
+        var turnOrderNames = new List<string>();
+        for (int i = 0; i < TurnOrderList.Count; i++)
+        {
             var entity = TurnOrderList[i];
             string entityName = entity is NPC ? ((NPC)entity).Name : ((EnemyComponent)entity).Name;
             int initiative = GetInitiativeValue(entity);
-            Debug.Log($"{i + 1}. {entityName} (Initiative: {initiative})");
+            turnOrderNames.Add($"{i + 1}. {entityName} (Initiative: {initiative})");
         }
+        Debug.Log("Turn Order: " + string.Join(", ", turnOrderNames));
 
         currentTurnIndex = 0;
     }
@@ -184,24 +192,143 @@ public class BattleSystem : MonoBehaviour
         return 0; // Default if entity type is unrecognized
     }
 
-    void ReadTurnList(GameObject Enemy){
-        if (TurnOrderList.Count == 0){
+    void ReadTurnList()
+    {
+        Debug.Log("ReadTurnList");
+        if (TurnOrderList.Count == 0)
+        {
             Debug.LogError("Turn order list is empty!");
             return;
         }
 
         var currentEntity = TurnOrderList[currentTurnIndex];
-        SetState(currentEntity is NPC ? BattleState.PARTYTURN : BattleState.ENEMYTURN, Enemy);
+        if (currentEntity is NPC)
+        {
+            currentPartyMemebrsTurn = (NPC)currentEntity;
+            SetState(BattleState.PARTYTURN);  
+        }
+        if(currentEntity is EnemyComponent)
+        {
+            SetState(BattleState.ENEMYTURN);
+        }
+    }
+    
+    void PartyTurn(NPC PartyMember)
+    {
+        Debug.Log("PartyTurn: " + PartyMember);
+
+        CombatUI combatUI = FindObjectOfType<CombatUI>();
+        
+        int attackCount = Mathf.Min(combatUI.attackButtons.Length, PartyMember.AvailableAttacks.Count); 
+
+        // Assign PartyMembers Attack SOs to the Attack Buttons
+        for (int i = 0; i < attackCount; i++)
+        {
+            if (PartyMember.AvailableAttacks[i] == null)
+            {
+                combatUI.attackButtons[i].GetComponentInChildren<Text>().text = "";
+            }
+            else
+            {
+                combatUI.attackButtons[i].GetComponent<AttackButton>().attack = PartyMember.AvailableAttacks[i];
+                combatUI.attackButtons[i].GetComponentInChildren<Text>().text = PartyMember.AvailableAttacks[i].attackName;
+            }
+        }
+
+        // Clear any remaining buttons that are not assigned an attack
+        for (int i = attackCount; i < combatUI.attackButtons.Length; i++)
+        {
+            combatUI.attackButtons[i].GetComponentInChildren<Text>().text = "";
+            combatUI.attackButtons[i].GetComponent<AttackButton>().attack = null; // Optional: prevent outdated attacks
+        }
+
+        combatUI.Panel_PartyMemberChoices.SetActive(true);
+        combatUI.Panel_PartySelect.SetActive(false);
+        combatUI.Panel_AttackSelect.SetActive(false);
+
+        
     }
 
-    void PartyTurn(){
-        Debug.Log("PartyTurn");
-        foreach(var partyMemberButton in CombatUIControllerReference.partyMemberButtons){
-            partyMemberButton.interactable = true;     
-        }  
+     private void DamagePartyMember(AttackSO attack, EnemyComponent enemyComponent){
+        enemyComponent.MaxHealth -= attack.baseDamage;
+        Debug.Log($"{enemyComponent} took {attack.baseDamage} damage from {attack.name}. {enemyComponent} has {enemyComponent.MaxHealth} left.");
     }
 
-    void EnemyTurn(){
+    private NPC SelectPartyMemberTarget()
+    {
+        // Filter party members with health > 0
+        var validTargets = PartyMemberList.FindAll(member => member.MaxHealth > 0);
+        
+        if (validTargets.Count == 0)
+        {
+            Debug.LogError("No valid targets found - all party members are defeated!");
+            return null;
+        }
+
+        // Select random valid target
+        int randomIndex = Random.Range(0, validTargets.Count);
+        return validTargets[randomIndex];
+    }
+    private AttackSO GetComponentAttack()
+    {
+        var currentEntity = TurnOrderList[currentTurnIndex] as EnemyComponent;
+        if (currentEntity == null || currentEntity.AttackList_SO == null || currentEntity.AttackList_SO.Count == 0)
+        {
+            Debug.LogError("Current entity has no attacks available!");
+            return null;
+        }
+
+        // Select random attack from component's attack list
+        int randomIndex = Random.Range(0, currentEntity.AttackList_SO.Count);
+        return currentEntity.AttackList_SO[randomIndex];
+    }
+    private void DamagePartyMember(NPC target, AttackSO attack)
+    {
+        if (target == null || attack == null) return;
+
+        target.MaxHealth -= attack.baseDamage;
+        Debug.Log($"{target.Name} took {attack.baseDamage} damage from {attack.attackName}!");
+        
+        // Ensure health doesn't go below 0
+        target.MaxHealth = Mathf.Max(0, target.MaxHealth);
+        
+        if (target.MaxHealth <= 0)
+        {
+            Debug.Log($"{target.Name} has been defeated!");
+            PartyMemberList.Remove(target);
+            
+            // Check if party is completely defeated
+            if (PartyMemberList.Count == 0)
+            {
+                SetState(BattleState.LOST);
+            }
+        }
+    }
+    void EnemyTurn()
+    {
         Debug.Log("EnemyTurn");
+
+        NPC target = SelectPartyMemberTarget();
+        AttackSO attack = GetComponentAttack();
+
+        if (target != null && attack != null)
+        {
+            DamagePartyMember(target, attack);
+            
+            // Check if all party members are defeated
+            if (PartyMemberList.All(member => member.MaxHealth <= 0))
+            {
+                Debug.Log("All party members defeated, setting state to LOST.");
+                SetState(BattleState.LOST);
+                return;
+            }
+        }
+        
+        // Increment turn index and wrap around if needed
+        currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
+        Debug.Log($"Setting state to READTURNLIST, currentTurnIndex: {currentTurnIndex}");
+        SetState(BattleState.READTURNLIST);
     }
+    
 }
+   

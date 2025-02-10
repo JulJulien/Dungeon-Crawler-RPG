@@ -12,6 +12,7 @@ using EventSystem = UnityEngine.EventSystems.EventSystem;
 
 public class CombatUI: MonoBehaviour{
 
+    public BattleSystem BattleSystemReference;
     public PartyManager PartyManagerReference;
     [SerializeField] private Transform scrollViewContent;  // Scroll view content where buttons will be instantiated
 
@@ -36,21 +37,19 @@ public class CombatUI: MonoBehaviour{
     public Slider SelectedPartyMember_HealthSlider;
     public GameObject Panel_PartySelect;
     public GameObject Panel_PartyMemberChoices;
-    public GameObject Panel_AttackAblitySelect;
+    public GameObject Panel_AttackSelect;
+
+    public object SelectedPartyMemberButton { get; internal set; }
 
     #endregion
 
-  
-     void Start(){
-        #region Button Listeners
 
+    void Start(){
         BattleSystem = GameObject.Find("BattleSystem");
         
         ChooseAttack.onClick.AddListener(() => OnChooseAttackButtonClick());
         ChooseAbility.onClick.AddListener(() => OnChooseAbilityButtonClick());
         ChooseOther.onClick.AddListener(() => OnChooseOtherButtonClick());
-
-        #endregion
     }
 
     public void Update(){OnSelectEnemyComponent();}
@@ -100,7 +99,7 @@ public class CombatUI: MonoBehaviour{
 
             // Assign the party member to this button's PartyMember property
             if (buttonPartyMember == null){Debug.LogError("Button Party Member is not null");}
-            buttonPartyMember.NPC = partyMember.gameObject;  // Assign the party member GameObject
+            buttonPartyMember.NPC_PartyMemberStored = partyMember.gameObject;  // Assign the party member GameObject
 
             partyMemberButton.GetComponent<Button>().onClick.AddListener(() => OnPartyMemberButtonClick(partyMemberButton.GetComponent<Button>()));
             //SelectedPartyMemberButton.onClick.AddListener(() => OnSelectedPartyMemberButtonClick());
@@ -112,24 +111,22 @@ public class CombatUI: MonoBehaviour{
     // Player selected a party member in Character list
     void OnPartyMemberButtonClick(Button PartyMemberButton)
     {
+        SelectedPartyMember_PartyMember = PartyMemberButton.GetComponent<PartyMemberButton>().NPC_PartyMemberStored;
         SelectedPartyMember_Image = PartyMemberButton.GetComponent<Image>();
-        SelectedPartyMember_PartyMember = PartyMemberButton.GetComponent<PartyMemberButton>().NPC;
         SelectedPartyMember_HealthSlider = PartyMemberButton.GetComponentInChildren<Slider>();
         // Show and hide the relevant UI panels
         Panel_PartyMemberChoices.SetActive(true);
         Panel_PartySelect.SetActive(false);
-        Panel_AttackAblitySelect.SetActive(false);
+        Panel_AttackSelect.SetActive(false);
     }
 
     // Character selects Attack and Attacks are presented
     void OnChooseAttackButtonClick()
     {
-        Debug.Log("Attack Button Clicked: ");
+        Debug.Log("Choose Attack: ");
         Panel_PartySelect.SetActive(false);
         Panel_PartyMemberChoices.SetActive(true);
-        Panel_AttackAblitySelect.SetActive(true);
-        CreateAttackList();
-        DeleteAbilityList();
+        Panel_AttackSelect.SetActive(true);
     }
     // Character selects Abilities and Abilities are presented
     void OnChooseAbilityButtonClick()
@@ -137,9 +134,8 @@ public class CombatUI: MonoBehaviour{
         Debug.Log("Ability Button Clicked: ");
         Panel_PartySelect.SetActive(false);
         Panel_PartyMemberChoices.SetActive(true);
-        Panel_AttackAblitySelect.SetActive(true);
+        Panel_AttackSelect.SetActive(false);
         CreateAbilityList();
-        DeleteAttackList();
     }
     // Character selects Other and Other options are presented
     void OnChooseOtherButtonClick()
@@ -147,28 +143,17 @@ public class CombatUI: MonoBehaviour{
         Debug.Log("Other Button Clicked: ");
         Panel_PartySelect.SetActive(false);
         Panel_PartyMemberChoices.SetActive(true);
-        Panel_AttackAblitySelect.SetActive(true);
+        Panel_AttackSelect.SetActive(false);
     }
-    void OnAttackButtonClick(Button clickedButton)
-    {
-        Debug.Log("Attack Button Clicked: " + clickedButton.name);
-        // Implement your logic here
-    }
+
     void OnAbilityButtonClick(Button clickedButton)
     {
         Debug.Log("Ability Button Clicked: " + clickedButton.name);
         // Implement your logic here
     }
-    void CreateAttackList(){
-        
-    }
+    
     void CreateAbilityList(){
         
     }
-    void DeleteAttackList(){
-       
-    }
-    void DeleteAbilityList(){
-        
-    }
+
 }

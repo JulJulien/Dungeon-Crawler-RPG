@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using Unity.VisualScripting;
+using UnityEditor;
 
 
 // This file is attatched to each enemy component as a Component.
@@ -15,9 +16,11 @@ public class ButtonEnemyComponent : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        BodyPartButton.onClick.AddListener(OnComponentSelect);
         BodyPartImage = GetComponent<Image>();
         defaultColor = BodyPartImage.color;  // Store the default color
     }
+
 
     void Update()
     {
@@ -32,4 +35,12 @@ public class ButtonEnemyComponent : MonoBehaviour
             BodyPartImage.color = defaultColor;
         }
     }
+
+    
+    public void OnComponentSelect(){
+        Debug.Log($"Attack Button Clicked");
+        BattleSystem.SelectedEnemyComponent = GetComponentInParent<EnemyComponent>();
+        Debug.Log($"SelectedEnemyComponent= {BattleSystem.SelectedEnemyComponent}");       
+    }
+    
 }

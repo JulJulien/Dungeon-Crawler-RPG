@@ -10,17 +10,23 @@ public class BattleSystem : MonoBehaviour
 {
     public GameObject EnemyPrefab;   // Object that will be filled with the Enemy Prefab
     public CombatUI CombatUIControllerReference;
+
+    public CombatUI combatUI;
     public PartyManager PartyManagerReference;
     public Enemy EnemyReference;
     public EnemyComponentManager EnemyComponentManager;
     public NPC currentPartyMemebrsTurn;
+    public EnemyComponent currentEnemyComponentTurn;
     public List<NPC> PartyMemberList = new List<NPC>();  // Initialize the list
     public BattleState currentState;
     private List<object> TurnOrderList = new List<object>();
     private int currentTurnIndex = 0;
-    public NPC SelectedPartyMember;   
+    public static NPC SelectedPartyMember;   
     public static AttackSO SelectedAttack;
     public static EnemyComponent SelectedEnemyComponent;
+
+    public Text SelectedPartyMember_Name;
+    public Image SelectedPartyMember_Image;
 
     public void Start()
     {
@@ -101,12 +107,10 @@ public class BattleSystem : MonoBehaviour
                 break;
             case BattleState.PARTYTURN:
                 PartyTurn(currentPartyMemebrsTurn);
-                DamagePartyMember(SelectedAttack, SelectedEnemyComponent);
-                SelectedAttack = null;
-                SelectedEnemyComponent = null;
                 break;
             case BattleState.ENEMYTURN:
-                EnemyTurn();
+                CombatUIControllerReference.ShowPartyMemberButtons();
+                StartCoroutine(WaitForSeconds(2f)); // Starts Enemies turn after 2 seconds of looking at the Party Members
                 break;
             case BattleState.WON:
                 // Won logic
@@ -150,13 +154,19 @@ public class BattleSystem : MonoBehaviour
     {
         TurnOrderList.Clear();
 
-        // Add all party members
-        foreach (var partyMember in PartyMemberList){
+        // Add all party members with random initiative
+        foreach (var partyMember in PartyMemberList)
+        {
+            int randomInitiative = Random.Range(1, 21); // Random number between 1 and 20
+            partyMember.Initiative = randomInitiative; // Assign random initiative to the party member
             TurnOrderList.Add(partyMember);
         }
 
-        // Add enemy combatants using the new method
-        foreach (var component in GetEnemyCombatants()){
+        // Add enemy combatants with random initiative using the new method
+        foreach (var component in GetEnemyCombatants())
+        {
+            int randomInitiative = Random.Range(1, 21); // Random number between 1 and 20
+            component.Initiative = randomInitiative; // Assign random initiative to the enemy component
             TurnOrderList.Add(component);
         }
 
@@ -194,14 +204,36 @@ public class BattleSystem : MonoBehaviour
 
     void ReadTurnList()
     {
+        
+        var currentEntity = TurnOrderList[currentTurnIndex];
+
+        if(currentEntity is NPC){
+            currentPartyMemebrsTurn = (NPC)currentEntity;
+            if (currentPartyMemebrsTurn.MaxHealth <= 0)
+            {
+                currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
+                ReadTurnList();
+            }
+        }
+        
+        if(currentEntity is EnemyComponent){
+            currentEnemyComponentTurn = (EnemyComponent)currentEntity;
+            if (currentEnemyComponentTurn.MaxHealth <= 0)
+            {
+                currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
+                ReadTurnList();
+            }
+        }
+
         Debug.Log("ReadTurnList");
+
         if (TurnOrderList.Count == 0)
         {
             Debug.LogError("Turn order list is empty!");
             return;
         }
 
-        var currentEntity = TurnOrderList[currentTurnIndex];
+        //var currentEntity = TurnOrderList[currentTurnIndex];
         if (currentEntity is NPC)
         {
             currentPartyMemebrsTurn = (NPC)currentEntity;
@@ -217,7 +249,11 @@ public class BattleSystem : MonoBehaviour
     {
         Debug.Log("PartyTurn: " + PartyMember);
 
-        CombatUI combatUI = FindObjectOfType<CombatUI>();
+        CombatUIControllerReference.DontShowPartyMemberButtons();
+
+        SelectedPartyMember_Name.text = PartyMember.Name;
+        SelectedPartyMember_Image.sprite = PartyMember.currentSpritePortait;
+
         
         int attackCount = Mathf.Min(combatUI.attackButtons.Length, PartyMember.AvailableAttacks.Count); 
 
@@ -226,6 +262,7 @@ public class BattleSystem : MonoBehaviour
         {
             if (PartyMember.AvailableAttacks[i] == null)
             {
+                Debug.Log("Attack is null");
                 combatUI.attackButtons[i].GetComponentInChildren<Text>().text = "";
             }
             else
@@ -246,12 +283,19 @@ public class BattleSystem : MonoBehaviour
         combatUI.Panel_PartySelect.SetActive(false);
         combatUI.Panel_AttackSelect.SetActive(false);
 
+        // Increment turn index and wrap around if needed
+        currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
         
     }
 
-     private void DamagePartyMember(AttackSO attack, EnemyComponent enemyComponent){
+    public void DamageEnemyComponent(AttackSO attack, EnemyComponent enemyComponent){
         enemyComponent.MaxHealth -= attack.baseDamage;
-        Debug.Log($"{enemyComponent} took {attack.baseDamage} damage from {attack.name}. {enemyComponent} has {enemyComponent.MaxHealth} left.");
+        CombatUIControllerReference.DescriptionText.text = $"{enemyComponent} took {attack.baseDamage} damage from {SelectedAttack.attackName}. {enemyComponent} has {enemyComponent.MaxHealth} left.";
+        Debug.Log($"{SelectedEnemyComponent.Name} took {attack.baseDamage} damage from {attack.name}. {enemyComponent} has {enemyComponent.MaxHealth} left.");
+        if (enemyComponent.MaxHealth <= 0){
+            DeactivateEnemyComponents();
+        }
+        SetState(BattleState.READTURNLIST);
     }
 
     private NPC SelectPartyMemberTarget()
@@ -287,6 +331,7 @@ public class BattleSystem : MonoBehaviour
         if (target == null || attack == null) return;
 
         target.MaxHealth -= attack.baseDamage;
+        CombatUIControllerReference.DescriptionText.text = $"{target.Name} took {attack.baseDamage} damage from {attack.attackName}!";
         Debug.Log($"{target.Name} took {attack.baseDamage} damage from {attack.attackName}!");
         
         // Ensure health doesn't go below 0
@@ -306,10 +351,12 @@ public class BattleSystem : MonoBehaviour
     }
     void EnemyTurn()
     {
+
         Debug.Log("EnemyTurn");
 
         NPC target = SelectPartyMemberTarget();
         AttackSO attack = GetComponentAttack();
+        Debug.Log($"Selected target: {target}, selected attack: {attack}");
 
         if (target != null && attack != null)
         {
@@ -318,7 +365,8 @@ public class BattleSystem : MonoBehaviour
             // Check if all party members are defeated
             if (PartyMemberList.All(member => member.MaxHealth <= 0))
             {
-                Debug.Log("All party members defeated, setting state to LOST.");
+                CombatUIControllerReference.DescriptionText.text = "All party members defeated.";
+                Debug.Log("All party members defeated.");
                 SetState(BattleState.LOST);
                 return;
             }
@@ -329,6 +377,19 @@ public class BattleSystem : MonoBehaviour
         Debug.Log($"Setting state to READTURNLIST, currentTurnIndex: {currentTurnIndex}");
         SetState(BattleState.READTURNLIST);
     }
+
+    void DeactivateEnemyComponents(){
+        foreach (var component in EnemyComponentManager.AllComponents){
+            if(component.MaxHealth <= 0){
+                component.gameObject.SetActive(false);
+            }
+        }
+    }
     
+    IEnumerator WaitForSeconds(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+        EnemyTurn();
+    }
 }
    

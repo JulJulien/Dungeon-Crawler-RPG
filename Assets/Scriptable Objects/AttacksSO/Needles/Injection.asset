@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faf6803da3ef57a4cb2f8234d62f5c38, type: 3}
   m_Name: Injection
   m_EditorClassIdentifier: 
-  attackName: 
+  attackName: Injection
   damageType: 
   baseDamage: 20
   additionalDamage: 0

@@ -24,6 +24,7 @@ public class CombatUI: MonoBehaviour{
     #region Declare UI Components
 
     public Text ComponentNameText;
+    public Text DescriptionText;
     public List<Button> partyMemberButtons;
     public Button[] attackButtons;
     public Button[] abilityButtons;
@@ -107,6 +108,18 @@ public class CombatUI: MonoBehaviour{
             // Add the button to the partyMemberButtons list
             partyMemberButtons.Add(partyMemberButton.GetComponent<Button>());
         }
+    }
+
+    public void ShowPartyMemberButtons(){
+        Panel_PartySelect.SetActive(true);
+        Panel_PartyMemberChoices.SetActive(false);
+        Panel_AttackSelect.SetActive(false);
+    }
+
+    public void DontShowPartyMemberButtons(){
+        Panel_PartySelect.SetActive(false);
+        Panel_PartyMemberChoices.SetActive(true);
+        Panel_AttackSelect.SetActive(true);
     }
     // Player selected a party member in Character list
     void OnPartyMemberButtonClick(Button PartyMemberButton)

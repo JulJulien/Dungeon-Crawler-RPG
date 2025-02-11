@@ -708,6 +708,7 @@ RectTransform:
   - {fileID: 373642814}
   - {fileID: 1513415713}
   - {fileID: 1465640175}
+  - {fileID: 1905701661}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -812,7 +813,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -612, y: -146}
+  m_AnchoredPosition: {x: -612, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &648415232
@@ -1040,10 +1041,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 14
+    m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 3
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -1051,7 +1052,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Button
+  m_Text: 
 --- !u!222 &740353227
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1463,6 +1464,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SelectedPartyMemberButton
       objectReference: {fileID: 0}
+    - target: {fileID: 4579041821534614504, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1543,10 +1548,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7359649608274820840, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1375262715120306279, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 1099051650}
+    - targetCorrespondingSourceObject: {fileID: 1375262715120306279, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1099051649}
   m_SourcePrefab: {fileID: 100100000, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
 --- !u!224 &1099051645 stripped
 RectTransform:
@@ -1558,6 +1570,64 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4579041821534614504, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
   m_PrefabInstance: {fileID: 1099051644}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1099051647 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1375262715120306279, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+  m_PrefabInstance: {fileID: 1099051644}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1099051648 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8028922977936905143, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+  m_PrefabInstance: {fileID: 1099051644}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!222 &1099051649
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1099051647}
+  m_CullTransparentMesh: 1
+--- !u!114 &1099051650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1099051647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 30
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 3
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: 
 --- !u!1 &1110438562
 GameObject:
   m_ObjectHideFlags: 0
@@ -2210,10 +2280,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 14
+    m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 3
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -2221,7 +2291,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Button
+  m_Text: 
 --- !u!222 &1476708317
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2368,10 +2438,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 14
+    m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 3
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -2379,7 +2449,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Button
+  m_Text: 
 --- !u!222 &1523708671
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2420,15 +2490,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyPrefab: {fileID: 0}
   CombatUIControllerReference: {fileID: 1562188397}
+  combatUI: {fileID: 1562188397}
   PartyManagerReference: {fileID: 0}
   EnemyReference: {fileID: 0}
   EnemyComponentManager: {fileID: 0}
   currentPartyMemebrsTurn: {fileID: 0}
   PartyMemberList: []
   currentState: 0
-  SelectedPartyMember: {fileID: 0}
-  SelectedAttack: {fileID: 0}
-  SelectedEnemyComponent: {fileID: 0}
+  SelectedPartyMember_Name: {fileID: 1099051650}
+  SelectedPartyMember_Image: {fileID: 1099051648}
 --- !u!4 &1562188396
 Transform:
   m_ObjectHideFlags: 0
@@ -2462,6 +2532,7 @@ MonoBehaviour:
   ButtonPrefab: {fileID: 4579041821534614504, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
   BattleSystem: {fileID: 1562188394}
   ComponentNameText: {fileID: 1465640176}
+  DescriptionText: {fileID: 1905701663}
   partyMemberButtons: []
   attackButtons:
   - {fileID: 1008047662}
@@ -2693,10 +2764,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 14
+    m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 3
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -2704,7 +2775,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Button
+  m_Text: 
 --- !u!222 &1760886188
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2996,6 +3067,87 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1865411223}
   m_CullTransparentMesh: 1
+--- !u!1 &1905701660
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1905701661}
+  - component: {fileID: 1905701662}
+  - component: {fileID: 1905701663}
+  m_Layer: 5
+  m_Name: Description Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1905701661
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905701660}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 628606373}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -120}
+  m_SizeDelta: {x: 1220, y: 70}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1905701662
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905701660}
+  m_CullTransparentMesh: 1
+--- !u!114 &1905701663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905701660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 40
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 0
+    m_MaxSize: 200
+    m_Alignment: 3
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: '
+
+'
 --- !u!1 &1915284885
 GameObject:
   m_ObjectHideFlags: 0

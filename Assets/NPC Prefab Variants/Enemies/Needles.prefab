@@ -83,7 +83,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Name: Body
-  MaxHealth: 0
+  MaxHealth: 100
   CurrentHealth: 0
   HasTurn: 0
   Initiative: 5
@@ -253,7 +253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Name: Left Arm
-  MaxHealth: 0
+  MaxHealth: 100
   CurrentHealth: 0
   HasTurn: 1
   Initiative: 7
@@ -361,7 +361,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7084943125232570160
 RectTransform:
   m_ObjectHideFlags: 0
@@ -424,10 +424,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Name: Right Arm
-  MaxHealth: 0
+  MaxHealth: 100
   CurrentHealth: 0
   HasTurn: 1
-  Initiative: 8
+  Initiative: 6
   isHead: 0
   isCore: 0
   AttackList_SO:
@@ -595,7 +595,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Name: Head
-  MaxHealth: 0
+  MaxHealth: 100
   CurrentHealth: 0
   HasTurn: 0
   Initiative: 4
@@ -702,7 +702,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7596718447334314434
 RectTransform:
   m_ObjectHideFlags: 0
@@ -765,10 +765,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Name: Left Arm
-  MaxHealth: 0
+  MaxHealth: 100
   CurrentHealth: 0
   HasTurn: 1
-  Initiative: 9
+  Initiative: 6
   isHead: 0
   isCore: 0
   AttackList_SO:
@@ -936,7 +936,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Name: Right Arm
-  MaxHealth: 0
+  MaxHealth: 100
   CurrentHealth: 0
   HasTurn: 1
   Initiative: 6
@@ -1070,11 +1070,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: AllComponents.Array.size
-      value: 6
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: ActiveComponents.Array.size
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: AllComponents.Array.data[0]
@@ -1091,11 +1091,11 @@ PrefabInstance:
     - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: AllComponents.Array.data[3]
       value: 
-      objectReference: {fileID: 9194640043962378391}
+      objectReference: {fileID: 7892777892063464664}
     - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: AllComponents.Array.data[4]
       value: 
-      objectReference: {fileID: 7892777892063464664}
+      objectReference: {fileID: 4695683494623678616}
     - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: AllComponents.Array.data[5]
       value: 
@@ -1107,11 +1107,11 @@ PrefabInstance:
     - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: ActiveComponents.Array.data[1]
       value: 
-      objectReference: {fileID: 9194640043962378391}
+      objectReference: {fileID: 7892777892063464664}
     - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: ActiveComponents.Array.data[2]
       value: 
-      objectReference: {fileID: 7892777892063464664}
+      objectReference: {fileID: 4695683494623678616}
     - target: {fileID: 590935742378342319, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: ActiveComponents.Array.data[3]
       value: 

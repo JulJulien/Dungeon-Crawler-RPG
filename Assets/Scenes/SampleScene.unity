@@ -399,7 +399,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8016664151062234830, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
       propertyPath: Initiative
-      value: 2
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8016664151062234830, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
       propertyPath: AvailableAttacks.Array.size
@@ -603,7 +603,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2658633069092062933, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
       propertyPath: Initiative
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2658633069092062933, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
       propertyPath: AvailableAttacks.Array.size
@@ -816,7 +816,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5668211612015094507, guid: 827480b99e073d946b591e97b34f2461, type: 3}
       propertyPath: Initiative
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5668211612015094507, guid: 827480b99e073d946b591e97b34f2461, type: 3}
       propertyPath: AvailableAttacks.Array.size

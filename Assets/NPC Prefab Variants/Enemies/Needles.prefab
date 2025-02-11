@@ -83,7 +83,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Name: Body
-  MaxHealth: 100
+  MaxHealth: 500
   CurrentHealth: 0
   HasTurn: 0
   Initiative: 5
@@ -599,7 +599,7 @@ MonoBehaviour:
   CurrentHealth: 0
   HasTurn: 0
   Initiative: 4
-  isHead: 0
+  isHead: 1
   isCore: 0
   AttackList_SO: []
   Weaknesses_SO: []

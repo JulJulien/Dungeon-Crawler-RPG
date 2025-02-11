@@ -14,6 +14,7 @@ public class CombatUI: MonoBehaviour{
 
     public BattleSystem BattleSystemReference;
     public PartyManager PartyManagerReference;
+    public PartyMemberButton PartyMemberButtonReference;
     [SerializeField] private Transform scrollViewContent;  // Scroll view content where buttons will be instantiated
 
     [SerializeField] private GameObject ButtonPrefab;  // Prefab of the button to instantiate for each party member

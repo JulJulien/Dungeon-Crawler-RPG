@@ -9,8 +9,4 @@ public class PartyMemberButton : MonoBehaviour
 {
     public GameObject NPC_PartyMemberStored;
     [SerializeField] public GameObject PartyMemberNameText;
-
-    void Start(){
-    //    PartyMemberNameText.GetComponent<TextMeshProUGUI>().text = PartyMember.name;
-    }
 }

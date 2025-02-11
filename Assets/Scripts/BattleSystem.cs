@@ -110,13 +110,15 @@ public class BattleSystem : MonoBehaviour
                 break;
             case BattleState.ENEMYTURN:
                 CombatUIControllerReference.ShowPartyMemberButtons();
-                StartCoroutine(WaitForSeconds(2f)); // Starts Enemies turn after 2 seconds of looking at the Party Members
+                StartCoroutine(WaitForSeconds(6)); // Starts Enemies turn after 2 seconds of looking at the Party Members
                 break;
             case BattleState.WON:
                 // Won logic
+                Debug.Log("VICTORY");
                 break;
             case BattleState.LOST:
                 // Lost logic
+                Debug.Log("YOU LOOSE");
                 break;
         }
     }
@@ -204,42 +206,47 @@ public class BattleSystem : MonoBehaviour
 
     void ReadTurnList()
     {
-        
-        var currentEntity = TurnOrderList[currentTurnIndex];
-
-        if(currentEntity is NPC){
-            currentPartyMemebrsTurn = (NPC)currentEntity;
-            if (currentPartyMemebrsTurn.MaxHealth <= 0)
-            {
-                currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
-                ReadTurnList();
-            }
-        }
-        
-        if(currentEntity is EnemyComponent){
-            currentEnemyComponentTurn = (EnemyComponent)currentEntity;
-            if (currentEnemyComponentTurn.MaxHealth <= 0)
-            {
-                currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
-                ReadTurnList();
-            }
-        }
-
-        Debug.Log("ReadTurnList");
-
         if (TurnOrderList.Count == 0)
         {
             Debug.LogError("Turn order list is empty!");
             return;
         }
 
-        //var currentEntity = TurnOrderList[currentTurnIndex];
+        var currentEntity = TurnOrderList[currentTurnIndex];
+
+        // Check if currentEntity is NPC or EnemyComponent and access MaxHealth accordingly
+        if (currentEntity is NPC npc && npc.MaxHealth <= 0)
+        {
+            Debug.Log($"{npc.Name} is already defeated! Removing from turn order.");
+            TurnOrderList.RemoveAt(currentTurnIndex); // Remove defeated NPC
+        }
+        else if (currentEntity is EnemyComponent enemyComponent && enemyComponent.MaxHealth <= 0)
+        {
+            Debug.Log($"{enemyComponent.Name} is already defeated! Removing from turn order.");
+            TurnOrderList.RemoveAt(currentTurnIndex); // Remove defeated EnemyComponent
+        }
+
+        // If the current entity was removed, adjust the turn index
+        if (TurnOrderList.Count == 0)
+        {
+            Debug.LogError("Turn order list is empty after removal!");
+            return;
+        }
+
+        // Wrap around if the current index exceeds the list count
+        currentTurnIndex %= TurnOrderList.Count;
+
+        // Proceed with the turn for the current entity
+        currentEntity = TurnOrderList[currentTurnIndex];
+
+        Debug.Log("ReadTurnList");
+
         if (currentEntity is NPC)
         {
             currentPartyMemebrsTurn = (NPC)currentEntity;
-            SetState(BattleState.PARTYTURN);  
+            SetState(BattleState.PARTYTURN);
         }
-        if(currentEntity is EnemyComponent)
+        else if (currentEntity is EnemyComponent)
         {
             SetState(BattleState.ENEMYTURN);
         }
@@ -296,6 +303,15 @@ public class BattleSystem : MonoBehaviour
             DeactivateEnemyComponents();
         }
         SetState(BattleState.READTURNLIST);
+
+        if (EnemyComponentManager.AllComponents.Count == 0){
+            SetState(BattleState.WON);
+        }
+
+        if(enemyComponent.isHead == true && enemyComponent.MaxHealth <= 0){
+            Debug.Log("Head is defeated");
+            SetState(BattleState.WON);
+        }
     }
 
     private NPC SelectPartyMemberTarget()
@@ -351,7 +367,6 @@ public class BattleSystem : MonoBehaviour
     }
     void EnemyTurn()
     {
-
         Debug.Log("EnemyTurn");
 
         NPC target = SelectPartyMemberTarget();
@@ -385,6 +400,7 @@ public class BattleSystem : MonoBehaviour
             }
         }
     }
+
     
     IEnumerator WaitForSeconds(float seconds)
     {

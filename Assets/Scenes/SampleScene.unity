@@ -394,9 +394,25 @@ PrefabInstance:
       value: Hunter Variant
       objectReference: {fileID: 0}
     - target: {fileID: 8016664151062234830, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: MaxHealth
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 8016664151062234830, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
       propertyPath: Initiative
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8016664151062234830, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: AvailableAttacks.Array.size
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 8016664151062234830, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: AvailableAttacks.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: e953e1ca42c41054daf4ca8363135ffd, type: 2}
+    - target: {fileID: 8016664151062234830, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: AvailableAttacks.Array.data[1]
+      value: 
+      objectReference: {fileID: 11400000, guid: 94c16589730137741b7c95ded1c2d830, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -582,13 +598,25 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2658633069092062933, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
+      propertyPath: MaxHealth
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 2658633069092062933, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
       propertyPath: Initiative
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2658633069092062933, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
       propertyPath: AvailableAttacks.Array.size
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2658633069092062933, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
+      propertyPath: AvailableAttacks.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: d78d729185e01d043958d06fd7f70344, type: 2}
+    - target: {fileID: 2658633069092062933, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
+      propertyPath: AvailableAttacks.Array.data[1]
+      value: 
+      objectReference: {fileID: 11400000, guid: bf494f877b4dba141847fdb2181b678c, type: 2}
     - target: {fileID: 5598863290689677793, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -783,9 +811,25 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5668211612015094507, guid: 827480b99e073d946b591e97b34f2461, type: 3}
-      propertyPath: Initiative
-      value: 3
+      propertyPath: MaxHealth
+      value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 5668211612015094507, guid: 827480b99e073d946b591e97b34f2461, type: 3}
+      propertyPath: Initiative
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5668211612015094507, guid: 827480b99e073d946b591e97b34f2461, type: 3}
+      propertyPath: AvailableAttacks.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5668211612015094507, guid: 827480b99e073d946b591e97b34f2461, type: 3}
+      propertyPath: AvailableAttacks.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 47973e7cd19be9243b20e830245331d5, type: 2}
+    - target: {fileID: 5668211612015094507, guid: 827480b99e073d946b591e97b34f2461, type: 3}
+      propertyPath: AvailableAttacks.Array.data[1]
+      value: 
+      objectReference: {fileID: 11400000, guid: 94c16589730137741b7c95ded1c2d830, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

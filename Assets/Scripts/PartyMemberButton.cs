@@ -7,10 +7,6 @@ using UnityEngine;
 
 public class PartyMemberButton : MonoBehaviour
 {
-    [ReadOnly] public GameObject NPC;
+    public GameObject NPC_PartyMemberStored;
     [SerializeField] public GameObject PartyMemberNameText;
-
-    void Start(){
-    //    PartyMemberNameText.GetComponent<TextMeshProUGUI>().text = PartyMember.name;
-    }
 }

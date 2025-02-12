@@ -7,7 +7,7 @@ public class AttackSO : ScriptableObject
 {
     public string attackName;
     public string damageType;
-    public float baseDamage;
+    public int baseDamage;
     public float additionalDamage;
     public string attackDescription;
     public ConditionSO attackCondition;

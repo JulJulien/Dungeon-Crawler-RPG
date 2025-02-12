@@ -1,0 +1,46 @@
+    void PartyTurn(NPC PartyMember)
+    {
+        Debug.Log("PartyTurn: " + PartyMember);
+
+        int attackCount = Mathf.Min(combatUI.attackButtons.Length, PartyMember.AvailableAttacks.Count); 
+
+        // Assign PartyMembers Attack SOs to the Attack Buttons
+        for (int i = 0; i < attackCount; i++)
+        {
+            if (PartyMember.AvailableAttacks[i] == null)
+            {
+                combatUI.attackButtons[i].GetComponentInChildren<Text>().text = "";
+            }
+            else
+            {
+                combatUI.attackButtons[i].GetComponent<AttackButton>().attack = PartyMember.AvailableAttacks[i];
+                combatUI.attackButtons[i].GetComponentInChildren<Text>().text = PartyMember.AvailableAttacks[i].attackName;
+            }
+        }
+
+        // Clear any remaining buttons that are not assigned an attack
+        for (int i = attackCount; i < combatUI.attackButtons.Length; i++)
+        {
+            combatUI.attackButtons[i].GetComponentInChildren<Text>().text = "";
+            combatUI.attackButtons[i].GetComponent<AttackButton>().attack = null; // Optional: prevent outdated attacks
+        }
+
+        combatUI.Panel_PartyMemberChoices.SetActive(true);
+        combatUI.Panel_PartySelect.SetActive(false);
+        combatUI.Panel_AttackSelect.SetActive(false);
+
+        /*
+        if( SelectedAttack != null && SelectedEnemyComponent != null){
+            DamagePartyMember(SelectedAttack, SelectedEnemyComponent);
+            SelectedAttack = null;
+            SelectedEnemyComponent = null;
+        }
+        ReadTurnList();
+        */
+    }
+    /*
+    private void DamagePartyMember(AttackSO attack, EnemyComponent enemyComponent){
+        enemyComponent.MaxHealth -= attack.baseDamage;
+        Debug.Log($"{enemyComponent} took {attack.baseDamage} damage from {attack.name}. {enemyComponent} has {enemyComponent.MaxHealth} left.");
+    }
+    */

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faf6803da3ef57a4cb2f8234d62f5c38, type: 3}
   m_Name: MagicDance
   m_EditorClassIdentifier: 
-  attackName: MagicDance
+  attackName: Magic Dance
   damageType: Arcane
   baseDamage: 40
   additionalDamage: 20

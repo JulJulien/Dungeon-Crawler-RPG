@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UI;
+using Unity.VisualScripting;
 
 public class EnemyComponent : MonoBehaviour
 {
@@ -14,8 +16,6 @@ public class EnemyComponent : MonoBehaviour
     public List<DamageTypeSO> Weaknesses_SO;
     public List<DamageTypeSO> Resistances_SO;
 
-    public void OnSelect(){
-    
-    }
+
 
 }  

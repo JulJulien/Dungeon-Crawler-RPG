@@ -6,6 +6,8 @@ using TMPro;
 
 public class DialogueDot : MonoBehaviour
 {
+    // Dialouge Dot will be accessible during Combat and all other scenes.
+    void Awake(){DontDestroyOnLoad(this.gameObject);}
     public GameObject dialoguePanel;
 
     public Text dialogueText;

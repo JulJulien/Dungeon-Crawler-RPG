@@ -42,7 +42,7 @@ public class PlayerController : MonoBehaviour
 
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    /*private void OnTriggerEnter2D(Collider2D other)
     {
         PartyManager PartyManagerReference = FindObjectOfType<PartyManager>();
         // Check if the object we collided with has the "PartyMember" tag
@@ -53,5 +53,5 @@ public class PlayerController : MonoBehaviour
             PartyManagerReference.AddSpecificPartyMember(other.GetComponent<NPC>());
             
         }
-    }
+    }*/
 }

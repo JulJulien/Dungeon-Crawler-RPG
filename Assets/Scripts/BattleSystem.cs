@@ -10,6 +10,7 @@ public class BattleSystem : MonoBehaviour
 {
     public GameObject EnemyPrefab;   // Object that will be filled with the Enemy Prefab
     public CombatUI CombatUIControllerReference;
+    public Button TalkButton;
 
     public CombatUI combatUI;
     public PartyManager PartyManagerReference;
@@ -407,5 +408,7 @@ public class BattleSystem : MonoBehaviour
         yield return new WaitForSeconds(seconds);
         EnemyTurn();
     }
+
+    public void Talk(){Debug.Log("Dialouge Button pressed");}
 }
    

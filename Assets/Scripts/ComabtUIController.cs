@@ -40,6 +40,7 @@ public class CombatUI: MonoBehaviour{
     public GameObject Panel_PartySelect;
     public GameObject Panel_PartyMemberChoices;
     public GameObject Panel_AttackSelect;
+    public GameObject Panel_OtherSelect;
 
     public object SelectedPartyMemberButton { get; internal set; }
 
@@ -141,6 +142,8 @@ public class CombatUI: MonoBehaviour{
         Panel_PartySelect.SetActive(false);
         Panel_PartyMemberChoices.SetActive(true);
         Panel_AttackSelect.SetActive(true);
+        Panel_OtherSelect.SetActive(false);
+
     }
     // Character selects Abilities and Abilities are presented
     void OnChooseAbilityButtonClick()
@@ -149,15 +152,17 @@ public class CombatUI: MonoBehaviour{
         Panel_PartySelect.SetActive(false);
         Panel_PartyMemberChoices.SetActive(true);
         Panel_AttackSelect.SetActive(false);
+        Panel_OtherSelect.SetActive(false);
         CreateAbilityList();
     }
     // Character selects Other and Other options are presented
-    void OnChooseOtherButtonClick()
+    public void OnChooseOtherButtonClick()
     {
         Debug.Log("Other Button Clicked: ");
         Panel_PartySelect.SetActive(false);
         Panel_PartyMemberChoices.SetActive(true);
         Panel_AttackSelect.SetActive(false);
+        Panel_OtherSelect.SetActive(true);
     }
 
     void OnAbilityButtonClick(Button clickedButton)

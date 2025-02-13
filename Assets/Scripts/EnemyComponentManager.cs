@@ -12,6 +12,20 @@ public class EnemyComponentManager : MonoBehaviour
     
     private Enemy enemyReference;
 
+
+    // Honestly AI wrote all of this stuff in the Awake() function and None of it works and im probably not even gonna use any of it.
+    // The goal is to automatically fill out the Lists but instead ive been filling them out in the inspector manually.
+    // It doesnt really make sense to do it automatically now that I think about it. Theres no way of knowing which body parts should be active or inactive.
+    // Only I could know.
+    // Still I will leave this all here anyway because it looks important even tho none of it works or is used.
+    // :P
+
+
+
+
+
+
+   /*
     private void Awake()
     {
         // Get the Enemy component reference
@@ -23,10 +37,10 @@ public class EnemyComponentManager : MonoBehaviour
         }
 
         // Get the ComponentContainer from the instantiated prefab
-        Transform componentContainer = transform.Find("ComponentContainer");
+        Transform componentContainer = transform.Find("Component Container");
         if (componentContainer == null)
         {
-            Debug.LogError($"ComponentContainer not found in {gameObject.name}! Make sure your enemy prefab has a child GameObject named 'ComponentContainer'");
+            Debug.LogError($"Component Container not found in {gameObject.name}! Make sure your enemy prefab has a child GameObject named 'ComponentContainer'");
             return;
         }
 
@@ -112,4 +126,6 @@ public class EnemyComponentManager : MonoBehaviour
     {
         return ActiveComponents;
     }
+
+    */
 }

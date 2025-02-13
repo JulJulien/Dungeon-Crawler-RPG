@@ -5,6 +5,16 @@ using Unity.VisualScripting;
 
 public class EnemyComponent : MonoBehaviour
 {
+    private Image buttonImage;
+    public Color highlightColor = Color.yellow;
+    private Color originalColor;
+
+    void Start()
+    {
+        buttonImage = GetComponent<Image>();
+        originalColor = buttonImage.color;
+    }
+
     public string Name;
     public float MaxHealth;
     public float CurrentHealth;

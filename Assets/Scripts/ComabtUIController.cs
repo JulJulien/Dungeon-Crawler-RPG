@@ -12,18 +12,19 @@ using EventSystem = UnityEngine.EventSystems.EventSystem;
 
 public class CombatUI: MonoBehaviour{
 
+    #region Declarations and References
     public BattleSystem BattleSystemReference;
+    public CombatUI ComabtUIReference;
     public PartyManager PartyManagerReference;
+    public GameManager GameManagerReference;
+    public EnemyComponentManager EnemyComponentManagerReference;
     public PartyMemberButton PartyMemberButtonReference;
     [SerializeField] private Transform scrollViewContent;  // Scroll view content where buttons will be instantiated
 
     [SerializeField] private GameObject ButtonPrefab;  // Prefab of the button to instantiate for each party member
 
-    public GameObject BattleSystem;
     // Initialize UI components
     // Buttons in the array are in specified in the Canvas Inspector
-    #region Declare UI Components
-
     public Text ComponentNameText;
     public Text DescriptionText;
     public List<Button> partyMemberButtons;
@@ -46,17 +47,16 @@ public class CombatUI: MonoBehaviour{
 
     #endregion
 
-
     void Start(){
-        BattleSystem = GameObject.Find("BattleSystem");
-        
+        BattleSystemReference = FindObjectOfType<BattleSystem>();
+        ComabtUIReference = FindObjectOfType<CombatUI>();
+        GameManagerReference = FindObjectOfType<GameManager>();
+        EnemyComponentManagerReference = FindObjectOfType<EnemyComponentManager>();
         ChooseAttack.onClick.AddListener(() => OnChooseAttackButtonClick());
         ChooseAbility.onClick.AddListener(() => OnChooseAbilityButtonClick());
         ChooseOther.onClick.AddListener(() => OnChooseOtherButtonClick());
     }
-
     public void Update(){OnSelectEnemyComponent();}
-
     public void OnSelectEnemyComponent()
     {
         if (EventSystem.current.currentSelectedGameObject != null)
@@ -77,8 +77,6 @@ public class CombatUI: MonoBehaviour{
             }
         }
     }
-
-
     // Create the party member buttons in the ScrollView
     public void SetUpPartyMemberButtons()
     {
@@ -103,16 +101,13 @@ public class CombatUI: MonoBehaviour{
             // Assign the party member to this button's PartyMember property
             if (buttonPartyMember == null){Debug.LogError("Button Party Member is not null");}
             buttonPartyMember.NPC_PartyMemberStored = partyMember.gameObject;  // Assign the party member GameObject
-
-            partyMemberButton.GetComponent<Button>().onClick.AddListener(() => OnPartyMemberButtonClick(partyMemberButton.GetComponent<Button>()));
-            //SelectedPartyMemberButton.onClick.AddListener(() => OnSelectedPartyMemberButtonClick());
-
+            
             // Add the button to the partyMemberButtons list
             partyMemberButtons.Add(partyMemberButton.GetComponent<Button>());
         }
     }
 
-    public void ShowPartyMemberButtons(){
+    public void ShowPartyMembers(){
         Panel_PartySelect.SetActive(true);
         Panel_PartyMemberChoices.SetActive(false);
         Panel_AttackSelect.SetActive(false);
@@ -124,21 +119,16 @@ public class CombatUI: MonoBehaviour{
         Panel_AttackSelect.SetActive(true);
     }
     // Player selected a party member in Character list
-    void OnPartyMemberButtonClick(Button PartyMemberButton)
+    public void SelectAttackAbilityOther()
     {
-        SelectedPartyMember_PartyMember = PartyMemberButton.GetComponent<PartyMemberButton>().NPC_PartyMemberStored;
-        SelectedPartyMember_Image = PartyMemberButton.GetComponent<Image>();
-        SelectedPartyMember_HealthSlider = PartyMemberButton.GetComponentInChildren<Slider>();
-        // Show and hide the relevant UI panels
         Panel_PartyMemberChoices.SetActive(true);
         Panel_PartySelect.SetActive(false);
         Panel_AttackSelect.SetActive(false);
     }
 
     // Character selects Attack and Attacks are presented
-    void OnChooseAttackButtonClick()
+    void OnChooseAttackButtonClick()  
     {
-        Debug.Log("Choose Attack: ");
         Panel_PartySelect.SetActive(false);
         Panel_PartyMemberChoices.SetActive(true);
         Panel_AttackSelect.SetActive(true);
@@ -148,7 +138,6 @@ public class CombatUI: MonoBehaviour{
     // Character selects Abilities and Abilities are presented
     void OnChooseAbilityButtonClick()
     {
-        Debug.Log("Ability Button Clicked: ");
         Panel_PartySelect.SetActive(false);
         Panel_PartyMemberChoices.SetActive(true);
         Panel_AttackSelect.SetActive(false);
@@ -158,7 +147,6 @@ public class CombatUI: MonoBehaviour{
     // Character selects Other and Other options are presented
     public void OnChooseOtherButtonClick()
     {
-        Debug.Log("Other Button Clicked: ");
         Panel_PartySelect.SetActive(false);
         Panel_PartyMemberChoices.SetActive(true);
         Panel_AttackSelect.SetActive(false);
@@ -167,7 +155,6 @@ public class CombatUI: MonoBehaviour{
 
     void OnAbilityButtonClick(Button clickedButton)
     {
-        Debug.Log("Ability Button Clicked: " + clickedButton.name);
         // Implement your logic here
     }
     
@@ -175,4 +162,5 @@ public class CombatUI: MonoBehaviour{
         
     }
 
+    
 }

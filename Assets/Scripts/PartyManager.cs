@@ -44,11 +44,12 @@ public class PartyManager : MonoBehaviour
         }
     }
 
-    public void DeactivePartyMemberObjects(){
+    /* public void DeactivePartyMemberObjects(){
         foreach (NPC NPC in PartyMemberList)
         {
             NPC.gameObject.SetActive(false);
         }
     }
+    */
 }
 

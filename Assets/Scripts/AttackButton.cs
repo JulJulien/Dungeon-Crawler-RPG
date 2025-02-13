@@ -7,11 +7,17 @@ using System.Runtime.InteropServices.WindowsRuntime;
 public class AttackButton: MonoBehaviour{
 
     public AttackSO attack;
+    public BattleSystem BattleSystemReference;
 
+    void Awake()
+    {
+        BattleSystemReference = FindObjectOfType<BattleSystem>();
+    }
     public void OnAttackButtonClick(){
-        Debug.Log($"Attack Button Clicked");
         BattleSystem.SelectedAttack = attack;
         Debug.Log($"SelectedAttack = {attack}");
+
+        BattleSystemReference.SelectEnemyComponent();
     }
 
 }

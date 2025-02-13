@@ -8,8 +8,8 @@ public enum BattleState { START, CREATETURNLIST, READTURNLIST, PARTYTURN, ENEMYT
 
 public class BattleSystem : MonoBehaviour
 {
+    #region Declarations and References
     public GameObject EnemyPrefab;   // Object that will be filled with the Enemy Prefab
-    public CombatUI CombatUIControllerReference;
     public Button TalkButton;
 
     public CombatUI combatUI;
@@ -28,20 +28,57 @@ public class BattleSystem : MonoBehaviour
 
     public Text SelectedPartyMember_Name;
     public Image SelectedPartyMember_Image;
+    #endregion
 
-    public void Start()
+    public void Awake()
     {
         // Get the list of party members
         PartyManagerReference = FindObjectOfType<PartyManager>();
         PartyMemberList = PartyManagerReference.PartyMemberList;
-        InstantiateEnemyPrefab();   // Instantiate the enemy prefab into the battle
-        CombatUIControllerReference.SetUpPartyMemberButtons();   // Set up party member buttons
-        DescribeParty();  // Log party members & party size
-        PartyManagerReference.DeactivePartyMemberObjects(); // Deactivate party members objects in overworld
+    }
+    public void Start(){SetState(BattleState.START);}
 
-        SetState(BattleState.START);
+    public void SetState(BattleState currentState)
+    {
+        switch (currentState)
+        {
+            case BattleState.START:
+                Debug.Log("BattleState.START");
+                InstantiateEnemyPrefab();                       // Instantiate the enemy prefab into the battle
+                combatUI.SetUpPartyMemberButtons();            // Set up party member buttons dynamically
+                PartyManagerReference.PartyDescription();     // DebugLog party members & party size
+                Not_SelectableEnemyComponents();             // Make the enemy buttons not pressable yet.
+                SetState(BattleState.CREATETURNLIST);
+                break;
+            case BattleState.CREATETURNLIST:
+                Debug.Log("BattleState.CREATETURNLIST");
+                CreateTurnList();                               // Creates a list of NPCs and EnemyComponents based on their initiative
+                SetState(BattleState.READTURNLIST);            
+                break;
+            case BattleState.READTURNLIST:
+                Debug.Log("BattleState.READTURNLIST");
+                ReadTurnList();                             // Reads the turn list and SetsState to PartyTurn or EnemyTurn
+                break;
+            case BattleState.PARTYTURN:
+                SetPartyMemberUI(currentPartyMemebrsTurn);                   // If it is a party members turn their Portrait, Name Text and Health will come up.
+                combatUI.SelectAttackAbilityOther();     // The other choice buttons will be activated for the party member.
+                break;
+            case BattleState.ENEMYTURN:
+                combatUI.ShowPartyMembers();                 // Displays PartyMemberButtons panel (removes player choices during enemy turn)
+                StartCoroutine(WaitForSeconds(6));          // Starts Enemies turn after 2 seconds of looking at the Party Members
+                break;
+            case BattleState.WON:
+                // Won logic
+                Debug.Log("VICTORY");
+                break;
+            case BattleState.LOST:
+                // Lost logic
+                Debug.Log("YOU LOOSE");
+                break;
+        }
     }
 
+    #region Functions
     public void InstantiateEnemyPrefab()    
     {
         GameObject EnemyPanel = GameObject.Find("EnemyPanel");
@@ -75,60 +112,7 @@ public class BattleSystem : MonoBehaviour
             Debug.LogError("EnemyPrefab is not assigned in the GameManager.");
         }
     }
-
-    public void DescribeParty()
-    {
-        if (PartyManagerReference != null)
-        {
-            PartyManagerReference.PartyDescription();
-        }
-        else
-        {
-            Debug.LogError("PartyManagerReference is not set.");
-        }
-    }
-
-    public void SetState(BattleState currentState)
-    {
-        switch (currentState)
-        {
-            case BattleState.START:
-                Debug.Log("BattleState.START");
-                StartCombat();
-                SetState(BattleState.CREATETURNLIST);
-                break;
-            case BattleState.CREATETURNLIST:
-                Debug.Log("BattleState.CREATETURNLIST");
-                CreateTurnList();
-                SetState(BattleState.READTURNLIST);
-                break;
-            case BattleState.READTURNLIST:
-                Debug.Log("BattleState.READTURNLIST");
-                ReadTurnList();
-                break;
-            case BattleState.PARTYTURN:
-                PartyTurn(currentPartyMemebrsTurn);
-                break;
-            case BattleState.ENEMYTURN:
-                CombatUIControllerReference.ShowPartyMemberButtons();
-                StartCoroutine(WaitForSeconds(6)); // Starts Enemies turn after 2 seconds of looking at the Party Members
-                break;
-            case BattleState.WON:
-                // Won logic
-                Debug.Log("VICTORY");
-                break;
-            case BattleState.LOST:
-                // Lost logic
-                Debug.Log("YOU LOOSE");
-                break;
-        }
-    }
-
-    void StartCombat()
-    {
-        Debug.Log("Battle Start");
-    }
-
+    
     private List<EnemyComponent> GetEnemyCombatants()
     {
         List<EnemyComponent> combatants = new List<EnemyComponent>();
@@ -253,11 +237,11 @@ public class BattleSystem : MonoBehaviour
         }
     }
     
-    void PartyTurn(NPC PartyMember)
+    void SetPartyMemberUI(NPC PartyMember)
     {
         Debug.Log("PartyTurn: " + PartyMember);
 
-        CombatUIControllerReference.DontShowPartyMemberButtons();
+        combatUI.DontShowPartyMemberButtons();
 
         SelectedPartyMember_Name.text = PartyMember.Name;
         SelectedPartyMember_Image.sprite = PartyMember.currentSpritePortait;
@@ -297,8 +281,9 @@ public class BattleSystem : MonoBehaviour
     }
 
     public void DamageEnemyComponent(AttackSO attack, EnemyComponent enemyComponent){
+        Not_SelectableEnemyComponents();
         enemyComponent.MaxHealth -= attack.baseDamage;
-        CombatUIControllerReference.DescriptionText.text = $"{enemyComponent} took {attack.baseDamage} damage from {SelectedAttack.attackName}. {enemyComponent} has {enemyComponent.MaxHealth} left.";
+        combatUI.DescriptionText.text = $"{enemyComponent} took {attack.baseDamage} damage from {SelectedAttack.attackName}. {enemyComponent} has {enemyComponent.MaxHealth} left.";
         Debug.Log($"{SelectedEnemyComponent.Name} took {attack.baseDamage} damage from {attack.name}. {enemyComponent} has {enemyComponent.MaxHealth} left.");
         if (enemyComponent.MaxHealth <= 0){
             DeactivateEnemyComponents();
@@ -348,8 +333,7 @@ public class BattleSystem : MonoBehaviour
         if (target == null || attack == null) return;
 
         target.MaxHealth -= attack.baseDamage;
-        CombatUIControllerReference.DescriptionText.text = $"{target.Name} took {attack.baseDamage} damage from {attack.attackName}!";
-        Debug.Log($"{target.Name} took {attack.baseDamage} damage from {attack.attackName}!");
+        combatUI.DescriptionText.text = $"{target.Name} took {attack.baseDamage} damage from {attack.attackName}!";
         
         // Ensure health doesn't go below 0
         target.MaxHealth = Mathf.Max(0, target.MaxHealth);
@@ -366,22 +350,21 @@ public class BattleSystem : MonoBehaviour
             }
         }
     }
-    void EnemyTurn()
+    void EnemyComponentAttack()
     {
-        Debug.Log("EnemyTurn");
-
         NPC target = SelectPartyMemberTarget();
         AttackSO attack = GetComponentAttack();
-        Debug.Log($"Selected target: {target}, selected attack: {attack}");
+        Debug.Log($"Selected target: {target.name}, selected attack: {attack.attackName}");
 
         if (target != null && attack != null)
         {
             DamagePartyMember(target, attack);
+            Not_SelectableEnemyComponents();
             
             // Check if all party members are defeated
             if (PartyMemberList.All(member => member.MaxHealth <= 0))
             {
-                CombatUIControllerReference.DescriptionText.text = "All party members defeated.";
+                combatUI.DescriptionText.text = "All party members defeated.";
                 Debug.Log("All party members defeated.");
                 SetState(BattleState.LOST);
                 return;
@@ -390,7 +373,6 @@ public class BattleSystem : MonoBehaviour
         
         // Increment turn index and wrap around if needed
         currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
-        Debug.Log($"Setting state to READTURNLIST, currentTurnIndex: {currentTurnIndex}");
         SetState(BattleState.READTURNLIST);
     }
 
@@ -402,13 +384,45 @@ public class BattleSystem : MonoBehaviour
         }
     }
 
-    
     IEnumerator WaitForSeconds(float seconds)
     {
         yield return new WaitForSeconds(seconds);
-        EnemyTurn();
+        EnemyComponentAttack();
     }
 
     public void Talk(){Debug.Log("Dialouge Button pressed");}
+
+    public void SelectableEnemyComponents(){
+        // for each bodypart in EnemyComponet make its button pressable.
+        foreach (EnemyComponent bodypart in EnemyComponentManager.AllComponents){
+            Button button = bodypart.GetComponent<Button>();
+            if (button != null)
+            {
+                button.interactable = true; // Make the button selectable
+            }
+        };
+    }
+
+    public void Not_SelectableEnemyComponents(){
+        // for each bodypart in EnemyComponet make its button not pressable.
+        foreach (var bodypart in EnemyComponentManager.AllComponents){
+            Button button = bodypart.GetComponent<Button>();
+            if (button != null)
+            {
+                button.interactable = false; // Make the button not selectable
+            }
+        };
+
+    }
+
+    public void SelectEnemyComponent(){
+        combatUI.ShowPartyMembers();
+        SelectableEnemyComponents();
+    }
+    
+    public void UpdatePartyMemberButtons(){
+        // Health bar changes
+    }
+    #endregion 
 }
    

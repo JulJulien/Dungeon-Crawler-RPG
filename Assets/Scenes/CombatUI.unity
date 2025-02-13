@@ -2561,6 +2561,7 @@ GameObject:
   - component: {fileID: 1562188396}
   - component: {fileID: 1562188395}
   - component: {fileID: 1562188397}
+  - component: {fileID: 1562188398}
   m_Layer: 0
   m_Name: BattleSystem
   m_TagString: Untagged
@@ -2581,7 +2582,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   EnemyPrefab: {fileID: 0}
-  CombatUIControllerReference: {fileID: 1562188397}
   TalkButton: {fileID: 1906405003}
   combatUI: {fileID: 1562188397}
   PartyManagerReference: {fileID: 0}
@@ -2621,11 +2621,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   BattleSystemReference: {fileID: 0}
+  ComabtUIReference: {fileID: 0}
   PartyManagerReference: {fileID: 0}
+  GameManagerReference: {fileID: 0}
+  EnemyComponentManagerReference: {fileID: 0}
   PartyMemberButtonReference: {fileID: 0}
   scrollViewContent: {fileID: 648415231}
   ButtonPrefab: {fileID: 4579041821534614504, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
-  BattleSystem: {fileID: 1562188394}
   ComponentNameText: {fileID: 1465640176}
   DescriptionText: {fileID: 1905701663}
   partyMemberButtons: []
@@ -2651,6 +2653,23 @@ MonoBehaviour:
   Panel_PartyMemberChoices: {fileID: 373642813}
   Panel_AttackSelect: {fileID: 1513415712}
   Panel_OtherSelect: {fileID: 1591197134}
+--- !u!114 &1562188398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1562188394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9b213096ea1c8e48ba07794486cda29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MaxTurns: 0
+  MinTurns: 0
+  AllComponents: []
+  ActiveComponents: []
+  InactiveComponents: []
 --- !u!1 &1591197134
 GameObject:
   m_ObjectHideFlags: 0

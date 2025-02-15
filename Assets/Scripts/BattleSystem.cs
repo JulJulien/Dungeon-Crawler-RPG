@@ -343,7 +343,7 @@ public class BattleSystem : MonoBehaviour
         
         // Update PartyMemberButton health bar
         combatUI.partyMemberButtons[PartyMemberTurnList.IndexOf(target)].GetComponent<PartyMemberButton>().SetHealth(target.Health);    // This is the nastiest line of code I have ever written.
-        Debug.Log("Helath bar updated");
+        Debug.Log("Helath bar updated");   
         SelectedPartyMebmber_HealthBarSlider.value = target.Health;
 
         

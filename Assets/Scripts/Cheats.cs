@@ -8,17 +8,20 @@ public class Cheats : MonoBehaviour
         public NPC Girl;
         public NPC Hunter;
         public NPC Clown;
-
+        public NPC Man;
     void Update()
     {
         PartyManager partyManager = FindObjectOfType<PartyManager>();
-        if (Input.GetKeyDown(KeyCode.Alpha4))
+        if (Input.GetKeyDown(KeyCode.Alpha9))
         {
             partyManager.AddSpecificPartyMember(Girl);
             partyManager.AddSpecificPartyMember(Hunter);
             partyManager.AddSpecificPartyMember(Clown);
             Debug.Log("All party members added");
         }
+
+
+        
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             partyManager.AddSpecificPartyMember(Girl);
@@ -30,6 +33,11 @@ public class Cheats : MonoBehaviour
             Debug.Log("Hunter added to party");  
         }
         if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            partyManager.AddSpecificPartyMember(Man);     
+            Debug.Log("Man added to party");  
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha4))
         {
             partyManager.AddSpecificPartyMember(Clown);
             Debug.Log("Clown added to party");

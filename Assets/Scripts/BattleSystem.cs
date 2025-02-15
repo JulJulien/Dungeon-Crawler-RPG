@@ -11,8 +11,8 @@ public class BattleSystem : MonoBehaviour
     #region Declarations and References
     public GameObject EnemyPrefab;   // Object that will be filled with the Enemy Prefab
     public Button TalkButton;
-
     public CombatUI combatUI;
+    public PartyMemberButton PartyMemberButtonReference;
     public PartyManager PartyManagerReference;
     public Enemy EnemyReference;
     public EnemyComponentManager EnemyComponentManager;
@@ -21,6 +21,7 @@ public class BattleSystem : MonoBehaviour
     public List<NPC> PartyMemberList = new List<NPC>();  // Initialize the list
     public BattleState currentState;
     private List<object> TurnOrderList = new List<object>();
+    public List<NPC> PartyMemberTurnList = new List<NPC>();
     private int currentTurnIndex = 0;
     public static NPC SelectedPartyMember;   
     public static AttackSO SelectedAttack;
@@ -28,6 +29,7 @@ public class BattleSystem : MonoBehaviour
 
     public Text SelectedPartyMember_Name;
     public Image SelectedPartyMember_Image;
+    public Slider SelectedPartyMebmber_HealthBarSlider;
     #endregion
 
     public void Awake()
@@ -45,7 +47,6 @@ public class BattleSystem : MonoBehaviour
             case BattleState.START:
                 Debug.Log("BattleState.START");
                 InstantiateEnemyPrefab();                       // Instantiate the enemy prefab into the battle
-                combatUI.SetUpPartyMemberButtons();            // Set up party member buttons dynamically
                 PartyManagerReference.PartyDescription();     // DebugLog party members & party size
                 Not_SelectableEnemyComponents();             // Make the enemy buttons not pressable yet.
                 SetState(BattleState.CREATETURNLIST);
@@ -53,6 +54,9 @@ public class BattleSystem : MonoBehaviour
             case BattleState.CREATETURNLIST:
                 Debug.Log("BattleState.CREATETURNLIST");
                 CreateTurnList();                               // Creates a list of NPCs and EnemyComponents based on their initiative
+                combatUI.SetUpPartyMemberButtons(PartyMemberTurnList);            // Set up party member buttons dynamically
+                // WaitSeconds(2); // Wait for 2 seconds before reading the turn list: Text Appears saying the enemy approches.
+                Debug.Log(PartyMemberTurnList);
                 SetState(BattleState.READTURNLIST);            
                 break;
             case BattleState.READTURNLIST:
@@ -148,6 +152,8 @@ public class BattleSystem : MonoBehaviour
             partyMember.Initiative = randomInitiative; // Assign random initiative to the party member
             TurnOrderList.Add(partyMember);
         }
+        // Sort the PartyMemberList by initiative and make it equal to PartyMemberTurnList<NPC>
+         PartyMemberTurnList = PartyMemberList.OrderByDescending(p => p.Initiative).ToList(); 
 
         // Add enemy combatants with random initiative using the new method
         foreach (var component in GetEnemyCombatants())
@@ -200,12 +206,12 @@ public class BattleSystem : MonoBehaviour
         var currentEntity = TurnOrderList[currentTurnIndex];
 
         // Check if currentEntity is NPC or EnemyComponent and access MaxHealth accordingly
-        if (currentEntity is NPC npc && npc.MaxHealth <= 0)
+        if (currentEntity is NPC npc && npc.Health <= 0)
         {
             Debug.Log($"{npc.Name} is already defeated! Removing from turn order.");
             TurnOrderList.RemoveAt(currentTurnIndex); // Remove defeated NPC
         }
-        else if (currentEntity is EnemyComponent enemyComponent && enemyComponent.MaxHealth <= 0)
+        else if (currentEntity is EnemyComponent enemyComponent && enemyComponent.CurrentHealth <= 0)
         {
             Debug.Log($"{enemyComponent.Name} is already defeated! Removing from turn order.");
             TurnOrderList.RemoveAt(currentTurnIndex); // Remove defeated EnemyComponent
@@ -245,6 +251,8 @@ public class BattleSystem : MonoBehaviour
 
         SelectedPartyMember_Name.text = PartyMember.Name;
         SelectedPartyMember_Image.sprite = PartyMember.currentSpritePortait;
+        SelectedPartyMebmber_HealthBarSlider.maxValue = PartyMember.MaxHealth;
+        SelectedPartyMebmber_HealthBarSlider.value = PartyMember.Health;
 
         
         int attackCount = Mathf.Min(combatUI.attackButtons.Length, PartyMember.AvailableAttacks.Count); 
@@ -282,10 +290,10 @@ public class BattleSystem : MonoBehaviour
 
     public void DamageEnemyComponent(AttackSO attack, EnemyComponent enemyComponent){
         Not_SelectableEnemyComponents();
-        enemyComponent.MaxHealth -= attack.baseDamage;
-        combatUI.DescriptionText.text = $"{enemyComponent} took {attack.baseDamage} damage from {SelectedAttack.attackName}. {enemyComponent} has {enemyComponent.MaxHealth} left.";
-        Debug.Log($"{SelectedEnemyComponent.Name} took {attack.baseDamage} damage from {attack.name}. {enemyComponent} has {enemyComponent.MaxHealth} left.");
-        if (enemyComponent.MaxHealth <= 0){
+        enemyComponent.CurrentHealth -= attack.baseDamage;
+        combatUI.DescriptionText.text = $"{enemyComponent} took {attack.baseDamage} damage from {SelectedAttack.attackName}. {enemyComponent} has {enemyComponent.CurrentHealth} left.";
+        Debug.Log($"{SelectedEnemyComponent.Name} took {attack.baseDamage} damage from {attack.name}. {enemyComponent} has {enemyComponent.CurrentHealth} left.");
+        if (enemyComponent.CurrentHealth <= 0){
             DeactivateEnemyComponents();
         }
         SetState(BattleState.READTURNLIST);
@@ -294,7 +302,7 @@ public class BattleSystem : MonoBehaviour
             SetState(BattleState.WON);
         }
 
-        if(enemyComponent.isHead == true && enemyComponent.MaxHealth <= 0){
+        if(enemyComponent.isHead == true && enemyComponent.CurrentHealth <= 0){
             Debug.Log("Head is defeated");
             SetState(BattleState.WON);
         }
@@ -303,7 +311,7 @@ public class BattleSystem : MonoBehaviour
     private NPC SelectPartyMemberTarget()
     {
         // Filter party members with health > 0
-        var validTargets = PartyMemberList.FindAll(member => member.MaxHealth > 0);
+        var validTargets = PartyMemberList.FindAll(member => member.Health > 0);
         
         if (validTargets.Count == 0)
         {
@@ -332,13 +340,20 @@ public class BattleSystem : MonoBehaviour
     {
         if (target == null || attack == null) return;
 
-        target.MaxHealth -= attack.baseDamage;
+        target.Health -= attack.baseDamage;
+        
+        // Update PartyMemberButton health bar
+        combatUI.partyMemberButtons[PartyMemberTurnList.IndexOf(target)].GetComponent<PartyMemberButton>().SetHealth(target.Health);    // This is the nastiest line of code I have ever written.
+        Debug.Log("Helath bar updated");   
+        SelectedPartyMebmber_HealthBarSlider.value = target.Health;
+
+        
         combatUI.DescriptionText.text = $"{target.Name} took {attack.baseDamage} damage from {attack.attackName}!";
         
         // Ensure health doesn't go below 0
-        target.MaxHealth = Mathf.Max(0, target.MaxHealth);
+        target.Health = Mathf.Max(0, target.Health);
         
-        if (target.MaxHealth <= 0)
+        if (target.Health <= 0)
         {
             Debug.Log($"{target.Name} has been defeated!");
             PartyMemberList.Remove(target);
@@ -362,7 +377,7 @@ public class BattleSystem : MonoBehaviour
             Not_SelectableEnemyComponents();
             
             // Check if all party members are defeated
-            if (PartyMemberList.All(member => member.MaxHealth <= 0))
+            if (PartyMemberList.All(member => member.Health <= 0))
             {
                 combatUI.DescriptionText.text = "All party members defeated.";
                 Debug.Log("All party members defeated.");
@@ -378,7 +393,7 @@ public class BattleSystem : MonoBehaviour
 
     void DeactivateEnemyComponents(){
         foreach (var component in EnemyComponentManager.AllComponents){
-            if(component.MaxHealth <= 0){
+            if(component.CurrentHealth <= 0){
                 component.gameObject.SetActive(false);
             }
         }

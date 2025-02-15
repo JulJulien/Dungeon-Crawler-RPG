@@ -24,6 +24,7 @@ public class NPC: MonoBehaviour
    
     void Awake(){
         DontDestroyOnLoad(this);
+        Health = MaxHealth;
     }
 
     private bool playerInRange = false;

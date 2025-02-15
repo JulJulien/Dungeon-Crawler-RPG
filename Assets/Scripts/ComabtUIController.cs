@@ -96,7 +96,8 @@ public class CombatUI: MonoBehaviour{
             GameObject partyMemberButton = Instantiate(ButtonPrefab, scrollViewContent);
             partyMemberButton.transform.Find("Portrait").GetComponent<Image>().sprite = partyMember.currentSpritePortait;
             partyMemberButton.GetComponentInChildren<TextMeshPro>().text = partyMember.Name;
-            // partyMemberButton.GetComponentInChildren<Slider>().maxValue = partyMember.MaxHealth;
+
+            // Set Healthbar values for the party member
             PartyMemberButtonReference.SetMaxHealth();
             PartyMemberButtonReference.SetHealth(partyMember.Health);
             PartyMemberButton buttonPartyMember = partyMemberButton.GetComponent<PartyMemberButton>();
@@ -108,10 +109,6 @@ public class CombatUI: MonoBehaviour{
             // Add the button to the partyMemberButtons list
             partyMemberButtons.Add(partyMemberButton.GetComponent<Button>());
         }
-    }
-
-    public void UpdateHealthBar(int damage){
-        PartyMemberButtonReference.SetHealth(damage);
     }
     public void ShowPartyMembers(){
         Panel_PartySelect.SetActive(true);

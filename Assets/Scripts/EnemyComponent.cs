@@ -26,6 +26,11 @@ public class EnemyComponent : MonoBehaviour
     public List<DamageTypeSO> Weaknesses_SO;
     public List<DamageTypeSO> Resistances_SO;
 
+    void Awake()
+    {
+        CurrentHealth = MaxHealth;   
+    }
+
 
 
 }  

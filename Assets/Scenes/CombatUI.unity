@@ -2706,7 +2706,7 @@ MonoBehaviour:
   EnemyPrefab: {fileID: 0}
   TalkButton: {fileID: 1906405003}
   combatUI: {fileID: 1562188397}
-  partyMemberButtonReference: {fileID: 811092311}
+  PartyMemberButtonReference: {fileID: 0}
   PartyManagerReference: {fileID: 0}
   EnemyReference: {fileID: 0}
   EnemyComponentManager: {fileID: 0}
@@ -2717,6 +2717,7 @@ MonoBehaviour:
   PartyMemberTurnList: []
   SelectedPartyMember_Name: {fileID: 1099051650}
   SelectedPartyMember_Image: {fileID: 1099051648}
+  SelectedPartyMebmber_HealthBarSlider: {fileID: 2145017444}
 --- !u!4 &1562188396
 Transform:
   m_ObjectHideFlags: 0
@@ -3853,6 +3854,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   attack: {fileID: 0}
   BattleSystemReference: {fileID: 0}
+--- !u!114 &2145017444 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5204186838597253831, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+  m_PrefabInstance: {fileID: 1099051644}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

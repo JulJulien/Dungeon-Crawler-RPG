@@ -29,6 +29,7 @@ public class BattleSystem : MonoBehaviour
 
     public Text SelectedPartyMember_Name;
     public Image SelectedPartyMember_Image;
+    public Slider SelectedPartyMebmber_HealthBarSlider;
     #endregion
 
     public void Awake()
@@ -204,12 +205,12 @@ public class BattleSystem : MonoBehaviour
         var currentEntity = TurnOrderList[currentTurnIndex];
 
         // Check if currentEntity is NPC or EnemyComponent and access MaxHealth accordingly
-        if (currentEntity is NPC npc && npc.MaxHealth <= 0)
+        if (currentEntity is NPC npc && npc.Health <= 0)
         {
             Debug.Log($"{npc.Name} is already defeated! Removing from turn order.");
             TurnOrderList.RemoveAt(currentTurnIndex); // Remove defeated NPC
         }
-        else if (currentEntity is EnemyComponent enemyComponent && enemyComponent.MaxHealth <= 0)
+        else if (currentEntity is EnemyComponent enemyComponent && enemyComponent.CurrentHealth <= 0)
         {
             Debug.Log($"{enemyComponent.Name} is already defeated! Removing from turn order.");
             TurnOrderList.RemoveAt(currentTurnIndex); // Remove defeated EnemyComponent
@@ -249,6 +250,8 @@ public class BattleSystem : MonoBehaviour
 
         SelectedPartyMember_Name.text = PartyMember.Name;
         SelectedPartyMember_Image.sprite = PartyMember.currentSpritePortait;
+        SelectedPartyMebmber_HealthBarSlider.maxValue = PartyMember.MaxHealth;
+        SelectedPartyMebmber_HealthBarSlider.value = PartyMember.Health;
 
         
         int attackCount = Mathf.Min(combatUI.attackButtons.Length, PartyMember.AvailableAttacks.Count); 
@@ -286,10 +289,10 @@ public class BattleSystem : MonoBehaviour
 
     public void DamageEnemyComponent(AttackSO attack, EnemyComponent enemyComponent){
         Not_SelectableEnemyComponents();
-        enemyComponent.MaxHealth -= attack.baseDamage;
-        combatUI.DescriptionText.text = $"{enemyComponent} took {attack.baseDamage} damage from {SelectedAttack.attackName}. {enemyComponent} has {enemyComponent.MaxHealth} left.";
-        Debug.Log($"{SelectedEnemyComponent.Name} took {attack.baseDamage} damage from {attack.name}. {enemyComponent} has {enemyComponent.MaxHealth} left.");
-        if (enemyComponent.MaxHealth <= 0){
+        enemyComponent.CurrentHealth -= attack.baseDamage;
+        combatUI.DescriptionText.text = $"{enemyComponent} took {attack.baseDamage} damage from {SelectedAttack.attackName}. {enemyComponent} has {enemyComponent.CurrentHealth} left.";
+        Debug.Log($"{SelectedEnemyComponent.Name} took {attack.baseDamage} damage from {attack.name}. {enemyComponent} has {enemyComponent.CurrentHealth} left.");
+        if (enemyComponent.CurrentHealth <= 0){
             DeactivateEnemyComponents();
         }
         SetState(BattleState.READTURNLIST);
@@ -298,7 +301,7 @@ public class BattleSystem : MonoBehaviour
             SetState(BattleState.WON);
         }
 
-        if(enemyComponent.isHead == true && enemyComponent.MaxHealth <= 0){
+        if(enemyComponent.isHead == true && enemyComponent.CurrentHealth <= 0){
             Debug.Log("Head is defeated");
             SetState(BattleState.WON);
         }
@@ -307,7 +310,7 @@ public class BattleSystem : MonoBehaviour
     private NPC SelectPartyMemberTarget()
     {
         // Filter party members with health > 0
-        var validTargets = PartyMemberList.FindAll(member => member.MaxHealth > 0);
+        var validTargets = PartyMemberList.FindAll(member => member.Health > 0);
         
         if (validTargets.Count == 0)
         {
@@ -336,17 +339,20 @@ public class BattleSystem : MonoBehaviour
     {
         if (target == null || attack == null) return;
 
-        target.MaxHealth -= attack.baseDamage;
+        target.Health -= attack.baseDamage;
         
-        combatUI.partyMemberButtons[PartyMemberTurnList.IndexOf(target)].GetComponent<PartyMemberButton>().SetHealth(target.MaxHealth);    // This is the nastiest line of code I have ever written.
+        // Update PartyMemberButton health bar
+        combatUI.partyMemberButtons[PartyMemberTurnList.IndexOf(target)].GetComponent<PartyMemberButton>().SetHealth(target.Health);    // This is the nastiest line of code I have ever written.
         Debug.Log("Helath bar updated");
+        SelectedPartyMebmber_HealthBarSlider.value = target.Health;
+
         
         combatUI.DescriptionText.text = $"{target.Name} took {attack.baseDamage} damage from {attack.attackName}!";
         
         // Ensure health doesn't go below 0
-        target.MaxHealth = Mathf.Max(0, target.MaxHealth);
+        target.Health = Mathf.Max(0, target.Health);
         
-        if (target.MaxHealth <= 0)
+        if (target.Health <= 0)
         {
             Debug.Log($"{target.Name} has been defeated!");
             PartyMemberList.Remove(target);
@@ -370,7 +376,7 @@ public class BattleSystem : MonoBehaviour
             Not_SelectableEnemyComponents();
             
             // Check if all party members are defeated
-            if (PartyMemberList.All(member => member.MaxHealth <= 0))
+            if (PartyMemberList.All(member => member.Health <= 0))
             {
                 combatUI.DescriptionText.text = "All party members defeated.";
                 Debug.Log("All party members defeated.");
@@ -386,7 +392,7 @@ public class BattleSystem : MonoBehaviour
 
     void DeactivateEnemyComponents(){
         foreach (var component in EnemyComponentManager.AllComponents){
-            if(component.MaxHealth <= 0){
+            if(component.CurrentHealth <= 0){
                 component.gameObject.SetActive(false);
             }
         }

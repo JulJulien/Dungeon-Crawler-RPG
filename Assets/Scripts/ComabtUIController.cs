@@ -78,7 +78,7 @@ public class CombatUI: MonoBehaviour{
         }
     }
     // Create the party member buttons in the ScrollView
-    public void SetUpPartyMemberButtons()
+    public void SetUpPartyMemberButtons(List<NPC> PartyMemberTurnList)
     {
         PartyManagerReference = FindObjectOfType<PartyManager>();
 
@@ -88,14 +88,17 @@ public class CombatUI: MonoBehaviour{
             return;
         }
 
+
         // Loop through each party member in the party
-        foreach (NPC partyMember in PartyManagerReference.PartyMemberList)
+        foreach (NPC partyMember in PartyMemberTurnList)
         {
             // Instantiate a new button for the party member: store PartyMember object in the button
             GameObject partyMemberButton = Instantiate(ButtonPrefab, scrollViewContent);
             partyMemberButton.transform.Find("Portrait").GetComponent<Image>().sprite = partyMember.currentSpritePortait;
             partyMemberButton.GetComponentInChildren<TextMeshPro>().text = partyMember.Name;
-            partyMemberButton.GetComponentInChildren<Slider>().maxValue = partyMember.MaxHealth;
+            // partyMemberButton.GetComponentInChildren<Slider>().maxValue = partyMember.MaxHealth;
+            PartyMemberButtonReference.SetMaxHealth();
+            PartyMemberButtonReference.SetHealth(partyMember.Health);
             PartyMemberButton buttonPartyMember = partyMemberButton.GetComponent<PartyMemberButton>();
 
             // Assign the party member to this button's PartyMember property
@@ -107,6 +110,9 @@ public class CombatUI: MonoBehaviour{
         }
     }
 
+    public void UpdateHealthBar(int damage){
+        PartyMemberButtonReference.SetHealth(damage);
+    }
     public void ShowPartyMembers(){
         Panel_PartySelect.SetActive(true);
         Panel_PartyMemberChoices.SetActive(false);

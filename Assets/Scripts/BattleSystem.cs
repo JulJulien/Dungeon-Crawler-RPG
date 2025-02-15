@@ -11,8 +11,8 @@ public class BattleSystem : MonoBehaviour
     #region Declarations and References
     public GameObject EnemyPrefab;   // Object that will be filled with the Enemy Prefab
     public Button TalkButton;
-
     public CombatUI combatUI;
+    public PartyMemberButton PartyMemberButtonReference;
     public PartyManager PartyManagerReference;
     public Enemy EnemyReference;
     public EnemyComponentManager EnemyComponentManager;
@@ -21,6 +21,7 @@ public class BattleSystem : MonoBehaviour
     public List<NPC> PartyMemberList = new List<NPC>();  // Initialize the list
     public BattleState currentState;
     private List<object> TurnOrderList = new List<object>();
+    public List<NPC> PartyMemberTurnList = new List<NPC>();
     private int currentTurnIndex = 0;
     public static NPC SelectedPartyMember;   
     public static AttackSO SelectedAttack;
@@ -45,7 +46,6 @@ public class BattleSystem : MonoBehaviour
             case BattleState.START:
                 Debug.Log("BattleState.START");
                 InstantiateEnemyPrefab();                       // Instantiate the enemy prefab into the battle
-                combatUI.SetUpPartyMemberButtons();            // Set up party member buttons dynamically
                 PartyManagerReference.PartyDescription();     // DebugLog party members & party size
                 Not_SelectableEnemyComponents();             // Make the enemy buttons not pressable yet.
                 SetState(BattleState.CREATETURNLIST);
@@ -53,6 +53,8 @@ public class BattleSystem : MonoBehaviour
             case BattleState.CREATETURNLIST:
                 Debug.Log("BattleState.CREATETURNLIST");
                 CreateTurnList();                               // Creates a list of NPCs and EnemyComponents based on their initiative
+                combatUI.SetUpPartyMemberButtons(PartyMemberTurnList);            // Set up party member buttons dynamically
+                Debug.Log(PartyMemberTurnList);
                 SetState(BattleState.READTURNLIST);            
                 break;
             case BattleState.READTURNLIST:
@@ -148,6 +150,8 @@ public class BattleSystem : MonoBehaviour
             partyMember.Initiative = randomInitiative; // Assign random initiative to the party member
             TurnOrderList.Add(partyMember);
         }
+        // Sort the PartyMemberList by initiative and make it equal to PartyMemberTurnList<NPC>
+         PartyMemberTurnList = PartyMemberList.OrderByDescending(p => p.Initiative).ToList(); 
 
         // Add enemy combatants with random initiative using the new method
         foreach (var component in GetEnemyCombatants())
@@ -333,6 +337,10 @@ public class BattleSystem : MonoBehaviour
         if (target == null || attack == null) return;
 
         target.MaxHealth -= attack.baseDamage;
+        
+        combatUI.partyMemberButtons[PartyMemberTurnList.IndexOf(target)].GetComponent<PartyMemberButton>().SetHealth(target.MaxHealth);    // This is the nastiest line of code I have ever written.
+        Debug.Log("Helath bar updated");
+        
         combatUI.DescriptionText.text = $"{target.Name} took {attack.baseDamage} damage from {attack.attackName}!";
         
         // Ensure health doesn't go below 0

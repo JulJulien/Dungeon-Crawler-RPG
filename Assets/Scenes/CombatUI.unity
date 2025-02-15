@@ -434,6 +434,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attack: {fileID: 0}
+  BattleSystemReference: {fileID: 0}
 --- !u!1 &373642813
 GameObject:
   m_ObjectHideFlags: 0
@@ -1062,6 +1063,126 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 740353224}
   m_CullTransparentMesh: 1
+--- !u!1001 &811092310
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2113186525989065059, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2113186525989065059, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4579041821534614504, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_Name
+      value: PartyMemberButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 4579041821534614504, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 244
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 290
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -132
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -155
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120449038237431711, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+--- !u!114 &811092311 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3236256809308774174, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
+  m_PrefabInstance: {fileID: 811092310}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f194a0ccb12c5754bb40fc9519f57cb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &819444301
 GameObject:
   m_ObjectHideFlags: 0
@@ -1378,6 +1499,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attack: {fileID: 0}
+  BattleSystemReference: {fileID: 0}
 --- !u!1 &1055077655
 GameObject:
   m_ObjectHideFlags: 0
@@ -2584,6 +2706,7 @@ MonoBehaviour:
   EnemyPrefab: {fileID: 0}
   TalkButton: {fileID: 1906405003}
   combatUI: {fileID: 1562188397}
+  partyMemberButtonReference: {fileID: 811092311}
   PartyManagerReference: {fileID: 0}
   EnemyReference: {fileID: 0}
   EnemyComponentManager: {fileID: 0}
@@ -2591,6 +2714,7 @@ MonoBehaviour:
   currentEnemyComponentTurn: {fileID: 0}
   PartyMemberList: []
   currentState: 0
+  PartyMemberTurnList: []
   SelectedPartyMember_Name: {fileID: 1099051650}
   SelectedPartyMember_Image: {fileID: 1099051648}
 --- !u!4 &1562188396
@@ -2625,7 +2749,7 @@ MonoBehaviour:
   PartyManagerReference: {fileID: 0}
   GameManagerReference: {fileID: 0}
   EnemyComponentManagerReference: {fileID: 0}
-  PartyMemberButtonReference: {fileID: 0}
+  PartyMemberButtonReference: {fileID: 811092311}
   scrollViewContent: {fileID: 648415231}
   ButtonPrefab: {fileID: 4579041821534614504, guid: 27f8490d84ae9a44ea8191192c0527c0, type: 3}
   ComponentNameText: {fileID: 1465640176}
@@ -3122,6 +3246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attack: {fileID: 0}
+  BattleSystemReference: {fileID: 0}
 --- !u!1 &1865411223
 GameObject:
   m_ObjectHideFlags: 0
@@ -3727,6 +3852,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attack: {fileID: 0}
+  BattleSystemReference: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3735,3 +3861,4 @@ SceneRoots:
   - {fileID: 416056145}
   - {fileID: 511925761}
   - {fileID: 1562188396}
+  - {fileID: 811092310}

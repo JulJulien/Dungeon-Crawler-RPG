@@ -416,6 +416,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &375151056 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5668211612015094507, guid: 827480b99e073d946b591e97b34f2461, type: 3}
+  m_PrefabInstance: {fileID: 1320473809}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf6e99eb9bd9adb41bab910c705038ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &417211601
 GameObject:
   m_ObjectHideFlags: 0
@@ -1074,6 +1085,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 862699827}
   m_CullTransparentMesh: 1
+--- !u!114 &1008970129 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2658633069092062933, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
+  m_PrefabInstance: {fileID: 855703109}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf6e99eb9bd9adb41bab910c705038ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1139208676
 GameObject:
   m_ObjectHideFlags: 0
@@ -1488,6 +1510,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b02f094f795009c4ebf51bbabbd1d0a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Girl: {fileID: 375151056}
+  Hunter: {fileID: 2099132067}
+  Clown: {fileID: 1008970129}
 --- !u!1 &2024656448
 GameObject:
   m_ObjectHideFlags: 0
@@ -1534,6 +1559,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PartyMemberList: []
   PartySize: 0
+--- !u!114 &2099132067 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8016664151062234830, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+  m_PrefabInstance: {fileID: 433072030}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf6e99eb9bd9adb41bab910c705038ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &8322284073366170629
 PrefabInstance:
   m_ObjectHideFlags: 0

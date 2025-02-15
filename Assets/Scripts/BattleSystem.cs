@@ -55,6 +55,7 @@ public class BattleSystem : MonoBehaviour
                 Debug.Log("BattleState.CREATETURNLIST");
                 CreateTurnList();                               // Creates a list of NPCs and EnemyComponents based on their initiative
                 combatUI.SetUpPartyMemberButtons(PartyMemberTurnList);            // Set up party member buttons dynamically
+                // WaitSeconds(2); // Wait for 2 seconds before reading the turn list: Text Appears saying the enemy approches.
                 Debug.Log(PartyMemberTurnList);
                 SetState(BattleState.READTURNLIST);            
                 break;

@@ -12,7 +12,9 @@ public class DialogueManager : MonoBehaviour
     public GameObject dialoguePanel; // The panel that holds the dialogue UI.
     public Text dialogueText;        // The text component to show dialogue lines.
     public Button joinButton;        // The button for joining party.
-    public Button leaveButton;       // The button for leaving.
+    public Button leaveButton;       // The button for leaving the dialogue.
+    public GameObject ChoicesPanel;
+    public Button[] choices;
 
     // Internal dialogue data
     private Queue<string> sentences; // Queue to store dialogue sentences.
@@ -20,6 +22,7 @@ public class DialogueManager : MonoBehaviour
 
     private void Awake()
     {
+        DontDestroyOnLoad(this.gameObject);
         // Singleton pattern.
         if (Instance == null)
         {
@@ -102,5 +105,14 @@ public class DialogueManager : MonoBehaviour
     private void OnLeaveClicked()
     {
         EndDialogue();
+    }
+
+    public void ShowChoices()
+    {
+        ChoicesPanel.SetActive(true);
+    }
+    public void HideChoices()
+    {
+        ChoicesPanel.SetActive(false);
     }
 }

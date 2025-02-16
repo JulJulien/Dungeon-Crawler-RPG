@@ -26,10 +26,43 @@ public class ButtonEnemyComponent : MonoBehaviour
     public void OnComponentSelect(){
         BattleSystem.SelectedEnemyComponent = GetComponentInParent<EnemyComponent>();
         Debug.Log($"SelectedEnemyComponent= {BattleSystem.SelectedEnemyComponent}");   
-        
+        StartCoroutine(FlashWhite(BodyPartImage));
         BattleSystemReference.DamageEnemyComponent(BattleSystem.SelectedAttack, BattleSystem.SelectedEnemyComponent);   
         BattleSystem.SelectedAttack = null;
         BattleSystem.SelectedEnemyComponent = null;
+    }
+
+    public IEnumerator FlashWhite(Image buttonImage, float flashDuration = 1f)
+    {
+        if (buttonImage == null)
+            yield break;
+
+        Color originalColor = buttonImage.color;
+        float halfDuration = flashDuration / 2f;
+        float timer = 0f;
+
+        // Fade from the original color to white.
+        while (timer < halfDuration)
+        {
+            buttonImage.color = Color.Lerp(originalColor, Color.white, timer / halfDuration);
+            timer += Time.deltaTime;
+            yield return null;
+        }
+        // Ensure it's fully white.
+        buttonImage.color = Color.white;
+
+        // Reset timer for fade-out.
+        timer = 0f;
+
+        // Fade from white back to the original color.
+        while (timer < halfDuration)
+        {
+            buttonImage.color = Color.Lerp(Color.white, originalColor, timer / halfDuration);
+            timer += Time.deltaTime;
+            yield return null;
+        }
+        // Ensure it's back to the original color.
+        buttonImage.color = originalColor;
     }
     
 }

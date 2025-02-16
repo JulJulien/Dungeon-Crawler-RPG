@@ -344,7 +344,6 @@ public class BattleSystem : MonoBehaviour
     private void DamagePartyMember(NPC target, AttackSO attack)
     {
         if (target == null || attack == null) return;
-
         target.Health -= attack.baseDamage;
         
         // Update PartyMemberButton health bar

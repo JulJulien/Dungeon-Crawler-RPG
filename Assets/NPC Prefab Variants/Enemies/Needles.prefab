@@ -82,7 +82,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   Name: Body
   MaxHealth: 500
   CurrentHealth: 0
@@ -129,10 +128,10 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.5566038, g: 0.5566038, b: 0.5566038, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_SelectedColor: {r: 0.5568628, g: 0.5568628, b: 0.5568628, a: 1}
-    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.5019608}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.2
   m_SpriteState:
@@ -182,9 +181,9 @@ GameObject:
   - component: {fileID: 5679793865442974250}
   - component: {fileID: 5389097184215094880}
   - component: {fileID: 5100522761834449428}
+  - component: {fileID: 2338490634179141432}
   - component: {fileID: 2195805414874109213}
   - component: {fileID: 1597605809585455551}
-  - component: {fileID: 2338490634179141432}
   m_Layer: 0
   m_Name: Needles Left Arm
   m_TagString: Untagged
@@ -253,7 +252,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   Name: Left Arm
   MaxHealth: 100
   CurrentHealth: 0
@@ -265,6 +263,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ea438f4cb9612e747a133a0c2c535373, type: 2}
   Weaknesses_SO: []
   Resistances_SO: []
+--- !u!114 &2338490634179141432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1566005905989509367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BodyPartImage: {fileID: 0}
+  BodyPartButton: {fileID: 0}
 --- !u!114 &2195805414874109213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -287,10 +299,10 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.5566038, g: 0.5566038, b: 0.5566038, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_SelectedColor: {r: 0.5568628, g: 0.5568628, b: 0.5568628, a: 1}
-    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.5019608}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.2
   m_SpriteState:
@@ -329,20 +341,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1566005905989509367}
   m_CullTransparentMesh: 1
---- !u!114 &2338490634179141432
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1566005905989509367}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!1 &2726327609649639070
 GameObject:
   m_ObjectHideFlags: 0
@@ -354,9 +352,9 @@ GameObject:
   - component: {fileID: 7084943125232570160}
   - component: {fileID: 1328422673905953007}
   - component: {fileID: 4695683494623678616}
+  - component: {fileID: 2583596431608034340}
   - component: {fileID: 2071492266582196757}
   - component: {fileID: 5943574204117203640}
-  - component: {fileID: 2583596431608034340}
   m_Layer: 0
   m_Name: Needles Right Arm Gun
   m_TagString: Untagged
@@ -425,7 +423,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   Name: Right Arm
   MaxHealth: 100
   CurrentHealth: 0
@@ -437,6 +434,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0804710dba299f34f856521d91466371, type: 2}
   Weaknesses_SO: []
   Resistances_SO: []
+--- !u!114 &2583596431608034340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2726327609649639070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BodyPartImage: {fileID: 0}
+  BodyPartButton: {fileID: 0}
 --- !u!114 &2071492266582196757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -459,10 +470,10 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.5566038, g: 0.5566038, b: 0.5566038, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_SelectedColor: {r: 0.5568628, g: 0.5568628, b: 0.5568628, a: 1}
-    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.5019608}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.2
   m_SpriteState:
@@ -501,20 +512,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2726327609649639070}
   m_CullTransparentMesh: 1
---- !u!114 &2583596431608034340
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2726327609649639070}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!1 &4518632942235178935
 GameObject:
   m_ObjectHideFlags: 0
@@ -597,7 +594,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   Name: Head
   MaxHealth: 100
   CurrentHealth: 0
@@ -620,8 +616,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
+  BodyPartImage: {fileID: 6592774072598215201}
+  BodyPartButton: {fileID: 3845295659840394943}
 --- !u!114 &3845295659840394943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -644,10 +640,10 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.5566038, g: 0.5566038, b: 0.5566038, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_SelectedColor: {r: 0.5568628, g: 0.5568628, b: 0.5568628, a: 1}
-    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.5019608}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.2
   m_SpriteState:
@@ -697,9 +693,9 @@ GameObject:
   - component: {fileID: 7596718447334314434}
   - component: {fileID: 369372379832563949}
   - component: {fileID: 9194640043962378391}
+  - component: {fileID: 2548023816293242853}
   - component: {fileID: 2225671120194038518}
   - component: {fileID: 5352751383739986891}
-  - component: {fileID: 2548023816293242853}
   m_Layer: 0
   m_Name: Needles Left Arm Gun
   m_TagString: Untagged
@@ -768,7 +764,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   Name: Left Arm
   MaxHealth: 100
   CurrentHealth: 0
@@ -780,6 +775,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0804710dba299f34f856521d91466371, type: 2}
   Weaknesses_SO: []
   Resistances_SO: []
+--- !u!114 &2548023816293242853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7752329470334345369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BodyPartImage: {fileID: 0}
+  BodyPartButton: {fileID: 0}
 --- !u!114 &2225671120194038518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -802,10 +811,10 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.5566038, g: 0.5566038, b: 0.5566038, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_SelectedColor: {r: 0.5568628, g: 0.5568628, b: 0.5568628, a: 1}
-    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.5019608}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.2
   m_SpriteState:
@@ -844,20 +853,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7752329470334345369}
   m_CullTransparentMesh: 1
---- !u!114 &2548023816293242853
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7752329470334345369}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!1 &8234625774201644077
 GameObject:
   m_ObjectHideFlags: 0
@@ -869,9 +864,9 @@ GameObject:
   - component: {fileID: 4771199128496840586}
   - component: {fileID: 6817924834520683697}
   - component: {fileID: 7892777892063464664}
+  - component: {fileID: 5565538525227814127}
   - component: {fileID: 8960586622090673128}
   - component: {fileID: 1678433609922312516}
-  - component: {fileID: 5565538525227814127}
   m_Layer: 0
   m_Name: Needles Right Arm
   m_TagString: Untagged
@@ -940,7 +935,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   Name: Right Arm
   MaxHealth: 100
   CurrentHealth: 0
@@ -952,6 +946,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c593d11433bba7640ad5a56818fe9f91, type: 2}
   Weaknesses_SO: []
   Resistances_SO: []
+--- !u!114 &5565538525227814127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8234625774201644077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BodyPartImage: {fileID: 0}
+  BodyPartButton: {fileID: 0}
 --- !u!114 &8960586622090673128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -974,10 +982,10 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.5566038, g: 0.5566038, b: 0.5566038, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_SelectedColor: {r: 0.5568628, g: 0.5568628, b: 0.5568628, a: 1}
-    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.5019608}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.2
   m_SpriteState:
@@ -1016,20 +1024,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8234625774201644077}
   m_CullTransparentMesh: 1
---- !u!114 &5565538525227814127
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8234625774201644077}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!1001 &8775681211959966468
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1280,7 +1274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_PresetInfoIsWorld
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_ReferenceResolution.y

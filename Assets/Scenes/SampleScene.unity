@@ -139,7 +139,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &45773700
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1802,6 +1802,12 @@ MonoBehaviour:
   dialogueText: {fileID: 811075352}
   joinButton: {fileID: 862699829}
   leaveButton: {fileID: 679790163}
+  ChoicesPanel: {fileID: 45773699}
+  choices:
+  - {fileID: 2114290658}
+  - {fileID: 1843994512}
+  - {fileID: 220784645}
+  - {fileID: 948826843}
 --- !u!4 &1139208679
 Transform:
   m_ObjectHideFlags: 0
@@ -2022,6 +2028,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10f9e34b205733a4b8375ce8452b0d0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  NeedlesIsFriendly: 0
 --- !u!4 &1482059374
 Transform:
   m_ObjectHideFlags: 0

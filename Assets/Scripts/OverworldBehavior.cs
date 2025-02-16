@@ -9,6 +9,7 @@ public class OverworldBehavior : MonoBehaviour
     // An NPC will only enter combat if there is an EnemyPrefab attatched in the Enemy.cs file. 
     // and if the NPC's isEnemy checkbox is set to true in the inspector.
     public bool isEnemy;
+    public static string LastSceneName;
     
     private void OnTriggerEnter2D(Collider2D collider)
     {
@@ -23,6 +24,8 @@ public class OverworldBehavior : MonoBehaviour
                     GameObject enemyPrefab = enemy.EnemyCombatPrefab;
                     GameManager.GameManagerReference.SetEnemyPrefab(enemyPrefab);
                     Debug.Log("Player has entered " + enemyPrefab.name + " trigger... Loading CombatUI");
+
+                    LastSceneName = SceneManager.GetActiveScene().name;
                     SceneManager.LoadScene("CombatUI");
                 }
                 else

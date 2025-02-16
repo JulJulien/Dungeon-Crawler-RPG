@@ -41,14 +41,4 @@ public class EnemyComponent : MonoBehaviour
             combatUI.ComponentNameText.text = null; // Hide text when not hovered
         }
 
-    void Update()
-    {
-          OnPointerEnter(null);
-        OnPointerExit(null);
-    }
-
-
-
-
-
 }  

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI; 
+using UnityEngine.SceneManagement;
+
 
 public enum BattleState { START, CREATETURNLIST, READTURNLIST, PARTYTURN, ENEMYTURN, WON, LOST }
 
@@ -74,6 +76,9 @@ public class BattleSystem : MonoBehaviour
             case BattleState.WON:
                 // Won logic
                 Debug.Log("VICTORY");
+                //DialogueManager.EndDialogue();
+                SceneManager.LoadScene(OverworldBehavior.LastSceneName);   
+
                 break;
             case BattleState.LOST:
                 // Lost logic

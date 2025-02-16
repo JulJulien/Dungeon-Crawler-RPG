@@ -22,6 +22,7 @@ public class DialogueManager : MonoBehaviour
 
     private void Awake()
     {
+        DontDestroyOnLoad(this.gameObject);
         // Singleton pattern.
         if (Instance == null)
         {

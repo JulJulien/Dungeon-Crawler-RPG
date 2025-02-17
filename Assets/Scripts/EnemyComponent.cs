@@ -97,18 +97,20 @@ public class EnemyComponent : MonoBehaviour,IPointerEnterHandler, IPointerExitHa
     }
 
     public void TakeDamageEffect(){
+        canHover = false;
         StartCoroutine(DamageEffect());
     }
 
     private IEnumerator DamageEffect(){
         // transparent flashes
-        componentImage.color = Color.white*0;
+        canHover = false;
+        componentImage.color = Color.white*0.5f;
         yield return new WaitForSeconds(0.2f);
         componentImage.color = originalColor;
-        componentImage.color = Color.white*0;
+        componentImage.color = Color.white*0.5f;
         yield return new WaitForSeconds(0.2f);
         componentImage.color = originalColor;
-        componentImage.color = Color.white*0;
+        componentImage.color = Color.white*0.5f;
         yield return new WaitForSeconds(0.2f);
         componentImage.color = originalColor;
     }
@@ -117,15 +119,33 @@ public class EnemyComponent : MonoBehaviour,IPointerEnterHandler, IPointerExitHa
         StartCoroutine(FadeOut());
     }
 
-    private IEnumerator FadeOut(){
-        float fadeOutTime = 2f;
+    private IEnumerator FadeOut()
+    {   
+        canHover = false;
+        componentImage.color = Color.grey*0.5f;
+        yield return new WaitForSeconds(0.2f);
+        componentImage.color = originalColor;
+        componentImage.color = Color.grey*0.5f;
+        yield return new WaitForSeconds(0.2f);
+        componentImage.color = new Color(2f, 1f, 1f); // Light red tint during flicker
+        componentImage.color = Color.grey*0.5f;
+        yield return new WaitForSeconds(0.2f);
+        componentImage.color = new Color(2f, 1f, 1f); // Light red tint during flicker
+        float fadeOutTime = 3f;
         float elapsedTime = 0f;
+
+        // Apply a slight red tint before fading out
+        //componentImage.color = new Color(1f, 0f, 0f, 0.30f); // Light red tint (RGBA)
+
         while (elapsedTime < fadeOutTime)
         {
-            componentImage.color = Color.Lerp(originalColor, Color.clear, elapsedTime / fadeOutTime);
+            
+            componentImage.color = Color.Lerp(componentImage.color, Color.clear, elapsedTime / fadeOutTime);
             elapsedTime += Time.deltaTime;
             yield return null;
         }
-        componentImage.color = Color.clear;
+
+        componentImage.color = Color.clear; // Ensure it's fully transparent at the end
+        BattleSystemReference.DeactivateEnemyComponents(); // Deactivate the enemy component
     }
 }  

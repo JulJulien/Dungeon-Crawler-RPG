@@ -296,15 +296,13 @@ public class BattleSystem : MonoBehaviour
 
     public void DamageEnemyComponent(AttackSO attack, EnemyComponent enemyComponent){
         Not_SelectableEnemyComponents();
-        enemyComponent.TakeDamageEffect();
         enemyComponent.CurrentHealth -= attack.baseDamage;
         combatUI.DescriptionText.text = $"{enemyComponent} took {attack.baseDamage} damage from {SelectedAttack.attackName}. {enemyComponent} has {enemyComponent.CurrentHealth} left.";
         Debug.Log($"{SelectedEnemyComponent.Name} took {attack.baseDamage} damage from {attack.name}. {enemyComponent} has {enemyComponent.CurrentHealth} left.");
         
         if (enemyComponent.CurrentHealth <= 0){
             enemyComponent.FadeOutEffect();
-            DeactivateEnemyComponents();
-        }
+        }else enemyComponent.TakeDamageEffect();
         SetState(BattleState.READTURNLIST);
 
         if (EnemyComponentManager.AllComponents.Count == 0){
@@ -367,6 +365,7 @@ public class BattleSystem : MonoBehaviour
         
         if (target.Health <= 0)
         {
+            
             Debug.Log($"{target.Name} has been defeated!");
             PartyMemberList.Remove(target);
             
@@ -405,7 +404,7 @@ public class BattleSystem : MonoBehaviour
         SetState(BattleState.READTURNLIST);
     }
 
-    void DeactivateEnemyComponents(){
+    public void DeactivateEnemyComponents(){
         foreach (var component in EnemyComponentManager.AllComponents){
             if(component.CurrentHealth <= 0){
                 component.gameObject.SetActive(false);

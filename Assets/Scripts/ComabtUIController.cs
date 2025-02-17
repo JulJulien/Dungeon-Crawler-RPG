@@ -98,8 +98,12 @@ public class CombatUI: MonoBehaviour{
             partyMemberButton.GetComponentInChildren<TextMeshPro>().text = partyMember.Name;
 
             // Set Healthbar values for the party member
-            PartyMemberButtonReference.SetMaxHealth();
-            PartyMemberButtonReference.SetHealth(partyMember.Health);
+            partyMemberButton.GetComponentInChildren<Slider>().maxValue = partyMember.MaxHealth;
+            partyMemberButton.GetComponentInChildren<Slider>().value = partyMember.Health;
+
+            //PartyMemberButtonReference.SetMaxHealth(partyMember.MaxHealth, partyMember.Health);
+            //PartyMemberButtonReference.SetHealth(partyMember.Health);
+            
             PartyMemberButton buttonPartyMember = partyMemberButton.GetComponent<PartyMemberButton>();
 
             // Assign the party member to this button's PartyMember property

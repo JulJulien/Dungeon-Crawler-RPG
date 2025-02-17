@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI; 
 using UnityEngine.SceneManagement;
+using Unity.VisualScripting;
 
 
 public enum BattleState { START, CREATETURNLIST, READTURNLIST, PARTYTURN, ENEMYTURN, WON, LOST }
@@ -298,9 +299,10 @@ public class BattleSystem : MonoBehaviour
         enemyComponent.CurrentHealth -= attack.baseDamage;
         combatUI.DescriptionText.text = $"{enemyComponent} took {attack.baseDamage} damage from {SelectedAttack.attackName}. {enemyComponent} has {enemyComponent.CurrentHealth} left.";
         Debug.Log($"{SelectedEnemyComponent.Name} took {attack.baseDamage} damage from {attack.name}. {enemyComponent} has {enemyComponent.CurrentHealth} left.");
+        
         if (enemyComponent.CurrentHealth <= 0){
-            DeactivateEnemyComponents();
-        }
+            enemyComponent.FadeOutEffect();
+        }else enemyComponent.TakeDamageEffect();
         SetState(BattleState.READTURNLIST);
 
         if (EnemyComponentManager.AllComponents.Count == 0){
@@ -343,7 +345,11 @@ public class BattleSystem : MonoBehaviour
     }
     private void DamagePartyMember(NPC target, AttackSO attack)
     {
+        Not_SelectableEnemyComponents();
         if (target == null || attack == null) return;
+
+        // Flash the enemy component and apply damage
+        currentEnemyComponentTurn.StartFlashEffect();
         target.Health -= attack.baseDamage;
         
         // Update PartyMemberButton health bar
@@ -359,6 +365,7 @@ public class BattleSystem : MonoBehaviour
         
         if (target.Health <= 0)
         {
+            
             Debug.Log($"{target.Name} has been defeated!");
             PartyMemberList.Remove(target);
             
@@ -373,6 +380,8 @@ public class BattleSystem : MonoBehaviour
     {
         NPC target = SelectPartyMemberTarget();
         AttackSO attack = GetComponentAttack();
+        currentEnemyComponentTurn = (EnemyComponent)TurnOrderList[currentTurnIndex];
+        
         Debug.Log($"Selected target: {target.name}, selected attack: {attack.attackName}");
 
         if (target != null && attack != null)
@@ -395,7 +404,7 @@ public class BattleSystem : MonoBehaviour
         SetState(BattleState.READTURNLIST);
     }
 
-    void DeactivateEnemyComponents(){
+    public void DeactivateEnemyComponents(){
         foreach (var component in EnemyComponentManager.AllComponents){
             if(component.CurrentHealth <= 0){
                 component.gameObject.SetActive(false);
@@ -430,12 +439,18 @@ public class BattleSystem : MonoBehaviour
             {
                 button.interactable = false; // Make the button not selectable
             }
+            foreach (var enemyComponent in EnemyComponentManager.AllComponents){
+            enemyComponent.canHover = false;
+            };
         };
 
     }
 
     public void SelectEnemyComponent(){
         combatUI.ShowPartyMembers();
+        foreach (var enemyComponent in EnemyComponentManager.AllComponents){
+            enemyComponent.canHover = true;
+        };
         SelectableEnemyComponents();
     }
     

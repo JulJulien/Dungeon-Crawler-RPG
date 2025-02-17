@@ -12,9 +12,9 @@ public class PartyMemberButton : MonoBehaviour
     [SerializeField] public Slider Healthbar;
     [SerializeField] public GameObject PartyMemberNameText;
 
-    public void SetMaxHealth(){
-        Healthbar.maxValue = 100;
-        Healthbar.value = 100;
+    public void SetMaxHealth(int maxHealth, int health){
+        Healthbar.maxValue = maxHealth;
+        Healthbar.value = health;
     }
 
     public void SetHealth(int health){

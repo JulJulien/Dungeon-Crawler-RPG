@@ -17,6 +17,7 @@ public class Cheats : MonoBehaviour
             partyManager.AddSpecificPartyMember(Girl);
             partyManager.AddSpecificPartyMember(Hunter);
             partyManager.AddSpecificPartyMember(Clown);
+            partyManager.AddSpecificPartyMember(Man);
             Debug.Log("All party members added");
         }
 

@@ -3,16 +3,20 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System.Collections;
+using System.Reflection;
 
 public class EnemyComponent : MonoBehaviour,IPointerEnterHandler, IPointerExitHandler
 {
-    CombatUI combatUI;
+    BattleSystem BattleSystemReference;
+    private GameObject componentNameText;
     private Image componentImage;
     private Button componentButton;
     private Color originalColor;
     private Coroutine blinkCoroutine;  // Store reference to coroutine
     
     void Awake(){
+        BattleSystemReference = GameObject.Find("BattleSystem").GetComponent<BattleSystem>();
+        componentNameText = GameObject.Find("Text Component Name");
         CurrentHealth = MaxHealth;  
         componentImage = GetComponent<Image>();
         componentButton = GetComponent<Button>();
@@ -35,33 +39,93 @@ public class EnemyComponent : MonoBehaviour,IPointerEnterHandler, IPointerExitHa
     public List<DamageTypeSO> Weaknesses_SO;
     public List<DamageTypeSO> Resistances_SO;
 
+    public bool canHover = false;
+
     public void OnPointerEnter(PointerEventData eventData)
     {
-        Debug.Log("Pointer Enter");
-        if (blinkCoroutine == null)
-            blinkCoroutine = StartCoroutine(BlinkEffect());
-        // combatUI.ComponentNameText.text = Name; // Show text when hovered
+        if (canHover == false){
+            componentImage.color = originalColor;
+            return;
+        }
+        componentNameText.GetComponent<Text>().text = Name;
+        if (blinkCoroutine == null){
+            blinkCoroutine = StartCoroutine(BlinkingEffect());
+        }
     }
     public void OnPointerExit(PointerEventData eventData)
     {
+        if (canHover == false){
+            componentImage.color = originalColor;
+            return;
+        }
+
         componentImage.color = originalColor;
+        if (blinkCoroutine != null){
+            StopCoroutine(blinkCoroutine);
+            blinkCoroutine = null;
+        }
+         componentNameText.GetComponent<Text>().text = null;; // Hide text when not hovered
+    }
+    
+    private IEnumerator BlinkingEffect()
+    {
+        while (canHover) // Ensure it stops when canHover is false
+        {
+            componentImage.color = Color.white * 0.7f;
+            yield return new WaitForSeconds(0.25f);
+            componentImage.color = originalColor;
+            yield return new WaitForSeconds(0.25f);
+        }
+        
+        // Ensure color resets to original once the coroutine stops
+        componentImage.color = originalColor;
+        blinkCoroutine = null; // Reset coroutine reference
+    }
+    public void StartFlashEffect()
+    {
         if (blinkCoroutine != null)
         {
             StopCoroutine(blinkCoroutine);
             blinkCoroutine = null;
         }
-        // combatUI.ComponentNameText.text = null; // Hide text when not hovered
+        StartCoroutine(FlashEffect());
     }
-    private IEnumerator BlinkEffect()
-    {
-        
-        while (true)
-        {
-            componentImage.color = Color.white*0.7f;
-            yield return new WaitForSeconds(0.25f);
-            componentImage.color = originalColor;
-            yield return new WaitForSeconds(0.25f);
-        }
+    private IEnumerator FlashEffect(){
+        componentImage.color = Color.white*0.7f;
+        yield return new WaitForSeconds(1f);
+        componentImage.color = originalColor;
     }
 
+    public void TakeDamageEffect(){
+        StartCoroutine(DamageEffect());
+    }
+
+    private IEnumerator DamageEffect(){
+        // transparent flashes
+        componentImage.color = Color.white*0;
+        yield return new WaitForSeconds(0.2f);
+        componentImage.color = originalColor;
+        componentImage.color = Color.white*0;
+        yield return new WaitForSeconds(0.2f);
+        componentImage.color = originalColor;
+        componentImage.color = Color.white*0;
+        yield return new WaitForSeconds(0.2f);
+        componentImage.color = originalColor;
+    }
+
+    public void FadeOutEffect(){
+        StartCoroutine(FadeOut());
+    }
+
+    private IEnumerator FadeOut(){
+        float fadeOutTime = 2f;
+        float elapsedTime = 0f;
+        while (elapsedTime < fadeOutTime)
+        {
+            componentImage.color = Color.Lerp(originalColor, Color.clear, elapsedTime / fadeOutTime);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        componentImage.color = Color.clear;
+    }
 }  

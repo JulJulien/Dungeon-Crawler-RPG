@@ -2728,19 +2728,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2744862604066485247, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2
+      value: 1.8409
       objectReference: {fileID: 0}
     - target: {fileID: 2744862604066485247, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2
+      value: 1.8409
+      objectReference: {fileID: 0}
+    - target: {fileID: 2744862604066485247, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.92045
       objectReference: {fileID: 0}
     - target: {fileID: 2744862604066485247, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.83
+      value: 10.849
       objectReference: {fileID: 0}
     - target: {fileID: 2744862604066485247, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.1
+      value: -0.791
       objectReference: {fileID: 0}
     - target: {fileID: 2744862604066485247, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2785,6 +2789,14 @@ PrefabInstance:
     - target: {fileID: 7939247413544646341, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: Name
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8492129909150590498, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.72
+      objectReference: {fileID: 0}
+    - target: {fileID: 8492129909150590498, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

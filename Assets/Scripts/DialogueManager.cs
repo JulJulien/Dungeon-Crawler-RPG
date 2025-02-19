@@ -9,21 +9,26 @@ public class DialogueManager : MonoBehaviour
     public static DialogueManager Instance;
 
     [Header("UI References")]
-    public GameObject dialoguePanel; // The panel that holds the dialogue UI.
-    public Text dialogueText;        // The text component to show dialogue lines.
-    public Button joinButton;        // The button for joining party.
-    public Button leaveButton;       // The button for leaving the dialogue.
-    public GameObject ChoicesPanel;
-    public Button[] choices;
+    public GameObject dialoguePanel;       // The panel that holds the dialogue UI
+    public Text speakerNameText;           // To show who is speaking
+    public Text dialogueText;              // The text component for sentences
+    public GameObject clickToContinueText; // A small UI "Press Space to Continue"
+    public GameObject choiceButtonPrefab;  // Prefab for a choice button
+    public Transform choicesContainer;     // Parent transform for dynamically generated buttons
 
-    // Internal dialogue data
-    private Queue<string> sentences; // Queue to store dialogue sentences.
-    private NPC currentNPC;          // The NPC currently speaking.
+    private Dictionary<int, DialogueEntry> _entries; // from CSVLoader
+    private NPC _currentNPC;                   // the NPC who triggered the dialogue
+    private DialogueEntry _currentEntry;       // the current CSV line data
+    private int _sentenceIndex;
+    private bool _endingSoon;
 
     private void Awake()
     {
-        DontDestroyOnLoad(this.gameObject);
-        // Singleton pattern.
+        if (FindObjectOfType<UnityEngine.EventSystems.EventSystem>() == null)
+        {
+            Debug.LogError("No EventSystem found in the scene! UI interactions won't work!");
+        }
+
         if (Instance == null)
         {
             Instance = this;
@@ -36,83 +41,303 @@ public class DialogueManager : MonoBehaviour
     }
 
     // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
-        sentences = new Queue<string>();
-        dialoguePanel.SetActive(false);
-
-        // Hook up button events.
-        joinButton.onClick.AddListener(OnJoinClicked);
-        leaveButton.onClick.AddListener(OnLeaveClicked);
-    }
-
-    /// <summary>
-    /// Begin the dialogue sequence.
-    /// </summary>
-    /// <param name="dialogue">The dialogue data.</param>
-    /// <param name="npc">The NPC speaking.</param>
-    public void StartDialogue(Dialogue dialogue, NPC npc)
-    {
-        dialoguePanel.SetActive(true);
-        sentences.Clear();
-        currentNPC = npc;
-
-        // Enqueue all dialogue sentences.
-        foreach (string sentence in dialogue.sentences)
+        if (choiceButtonPrefab == null)
         {
-            sentences.Enqueue(sentence);
+            Debug.LogError("Choice Button Prefab is not assigned in the inspector!");
+        }
+        if (choicesContainer == null)
+        {
+            Debug.LogError("Choices Container is not assigned in the inspector!");
         }
 
-        // Show the first sentence.
-        DisplayNextSentence();
-        // (Optional) Disable player controls here.
+        // Grab the loaded dictionary from CSVLoader
+        _entries = CSVLoader.Instance.dialogueEntries;
+
+        dialoguePanel.SetActive(false);
+        clickToContinueText.SetActive(false);
+    }
+
+    private void Update()
+    {
+        // If dialogue is active and we're not showing choices, check for inputs to advance
+        if (dialoguePanel.activeSelf && choicesContainer.childCount == 0)
+        {
+            if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Escape))
+            {
+                OnClickOrPressToContinue();
+            }
+        }
     }
 
     /// <summary>
-    /// Display the next sentence in the dialogue queue.
+    /// Picks the appropriate dialogue line for a given speaker, 
+    /// based on which row's condition is currently satisfied.
+    /// If multiple lines are valid, picks the first it finds.
     /// </summary>
-    public void DisplayNextSentence()
+    public void StartDialogueBySpeaker(string speakerName, NPC npc)
     {
-        if (sentences.Count == 0)
+        DialogueEntry validEntry = null;
+        int highestPriority = -1;
+
+        // Search all entries for ones that match this speaker
+        foreach (var kvp in _entries)
+        {
+            DialogueEntry entry = kvp.Value;
+            if (entry.speaker == speakerName)
+            {
+                // Check if condition is met
+                if (GameFlags.Instance.EvaluateCondition(entry.condition))
+                {
+                    // Prioritize entries with conditions over those without
+                    int currentPriority = !string.IsNullOrEmpty(entry.condition) ? 1 : 0;
+
+                    if (currentPriority > highestPriority)
+                    {
+                        validEntry = entry;
+                        highestPriority = currentPriority;
+                    }
+                }
+            }
+        }
+
+        if (validEntry != null)
+        {
+            StartDialogue(validEntry.index, npc);
+        }
+        else
+        {
+            Debug.LogWarning($"No valid dialogue found for speaker '{speakerName}' under current conditions.");
+            StartDialogue(npc.dialogueID, npc); // Fallback to default dialogue
+        }
+    }
+
+    /// <summary>
+    /// Start the dialogue by ID, for a given NPC.
+    /// </summary>
+    public void StartDialogue(int dialogueID, NPC npc)
+    {
+        if (!_entries.ContainsKey(dialogueID))
+        {
+            Debug.LogWarning($"Dialogue ID {dialogueID} not found!");
+            return;
+        }
+
+        // Store references
+        _currentEntry = _entries[dialogueID];
+        _currentNPC = npc;
+        _sentenceIndex = 0;
+        _endingSoon = false;
+
+        // Check if the condition is satisfied.
+        if (!GameFlags.Instance.EvaluateCondition(_currentEntry.condition))
+        {
+            Debug.LogWarning($"Condition not met for Dialogue ID {dialogueID}: {_currentEntry.condition}");
+            EndDialogue();
+            return;
+        }
+
+        dialoguePanel.SetActive(true);
+        clickToContinueText.SetActive(false);
+
+        // Show speaker name from CSV
+        if (speakerNameText != null)
+            speakerNameText.text = _currentEntry.speaker;
+
+        DisplayCurrentSentence();
+    }
+
+    private void DisplayCurrentSentence()
+    {
+        ClearChoices();
+
+        if (_currentEntry == null)
         {
             EndDialogue();
             return;
         }
 
-        string sentence = sentences.Dequeue();
-        dialogueText.text = sentence;
+        if (_sentenceIndex < _currentEntry.sentences.Length)
+        {
+            dialogueText.text = _currentEntry.sentences[_sentenceIndex].Trim();
+            _sentenceIndex++;
+
+            // Show continue text only if there are more sentences and no choices
+            clickToContinueText.SetActive(_sentenceIndex < _currentEntry.sentences.Length);
+        }
+        else
+        {
+            // No more sentences in this entry, check for choices
+            if (_currentEntry.choices != null && _currentEntry.choices.Count > 0)
+            {
+                GenerateChoiceButtons(_currentEntry.choices);
+                clickToContinueText.SetActive(false);
+            }
+            else
+            {
+                // No choices => next click ends dialogue
+                clickToContinueText.SetActive(true);
+                _endingSoon = true;
+            }
+        }
     }
 
-    /// <summary>
-    /// Ends the dialogue and re-enables normal gameplay.
-    /// </summary>
-    public void EndDialogue()
+    private void GenerateChoiceButtons(List<DialogueChoice> choices)
+    {
+        if (choicesContainer == null)
+        {
+            Debug.LogError("Choices container is null!");
+            return;
+        }
+
+        RectTransform containerRect = choicesContainer.GetComponent<RectTransform>();
+        if (containerRect == null)
+        {
+            Debug.LogError("Choices container doesn't have a RectTransform component!");
+            return;
+        }
+
+        if (choices == null || choices.Count == 0)
+        {
+            Debug.LogWarning("No choices provided to GenerateChoiceButtons");
+            return;
+        }
+
+        Debug.Log($"Generating {choices.Count} choice buttons");
+
+        foreach (var choice in choices)
+        {
+            if (string.IsNullOrEmpty(choice.choiceText) || string.IsNullOrEmpty(choice.action))
+            {
+                Debug.LogWarning("Invalid choice data detected");
+                continue;
+            }
+
+            GameObject btnObj = Instantiate(choiceButtonPrefab, choicesContainer);
+            Button btn = btnObj.GetComponent<Button>();
+            Text btnText = btnObj.GetComponentInChildren<Text>();
+
+            if (btn == null)
+            {
+                Debug.LogError("Button component not found on instantiated choice button!");
+                continue;
+            }
+
+            if (btnText == null)
+            {
+                Debug.LogError("Text component not found in choice button children!");
+                continue;
+            }
+
+            btnText.text = choice.choiceText;
+            Debug.Log($"Created button with text: {choice.choiceText} and action: {choice.action}");
+
+            // Store choice in button's component for direct access
+            var buttonHandler = btnObj.AddComponent<DialogueChoiceButton>();
+            buttonHandler.Initialize(choice, this);
+        }
+    }
+
+    private void OnClickOrPressToContinue()
+    {
+        // If we're already waiting to end, then end
+        if (_endingSoon)
+        {
+            EndDialogue();
+            return;
+        }
+
+        // If we have choices displayed, don't advance
+        if (choicesContainer.childCount > 0)
+        {
+            return;
+        }
+
+        // Otherwise display next sentence
+        DisplayCurrentSentence();
+    }
+
+    public void HandleChoiceSelection(DialogueChoice choice)
+    {
+        Debug.Log("HandleChoiceSelection called for choice: " + choice.choiceText);
+
+        if (string.IsNullOrEmpty(choice.action))
+        {
+            EndDialogue();
+            return;
+        }
+
+        if (choice.action.StartsWith("CALL:"))
+        {
+            string functionName = choice.action.Substring("CALL:".Length);
+            HandleFunctionCall(functionName);
+            EndDialogue();
+        }
+        else if (choice.action == "END")
+        {
+            EndDialogue();
+        }
+        else
+        {
+            // Try to parse as an integer for next dialogue ID
+            if (int.TryParse(choice.action, out int nextID))
+            {
+                StartDialogue(nextID, _currentNPC);
+            }
+            else
+            {
+                Debug.LogWarning("Unknown choice action: " + choice.action);
+                EndDialogue();
+            }
+        }
+    }
+
+    private void HandleFunctionCall(string functionName)
+    {
+        if (functionName == "JoinParty")
+        {
+            // We'll add the NPC that started this conversation
+            PartyManager pm = PartyManager.Instance;
+            if (pm != null && _currentNPC != null)
+            {
+                pm.AddSpecificPartyMember(_currentNPC);
+            }
+            else
+            {
+                Debug.LogWarning("PartyManager or _currentNPC is null!");
+            }
+        }
+        else
+        {
+            Debug.Log($"Function call not recognized: {functionName}");
+        }
+    }
+
+        private void ClearChoices()
+    {
+        for (int i = choicesContainer.childCount - 1; i >= 0; i--)
+        {
+            Destroy(choicesContainer.GetChild(i).gameObject);
+        }
+    }
+    
+    private void EndDialogue()
     {
         dialoguePanel.SetActive(false);
-        // (Optional) Re-enable player controls here.
+        _currentEntry = null;
+        _currentNPC = null;
+        _sentenceIndex = 0;
+        _endingSoon = false;
+        ClearChoices();
     }
+}
 
-    // Called when the player clicks "Join Party".
+    /* Called when the player clicks "Join Party".
     private void OnJoinClicked()
     {
         PartyManager PartyManagerReference = FindObjectOfType<PartyManager>();
         // Call the party manager to add the NPC.
         PartyManagerReference.AddSpecificPartyMember(currentNPC);
         EndDialogue();
-    }
-
-    // Called when the player clicks "Leave".
-    private void OnLeaveClicked()
-    {
-        EndDialogue();
-    }
-
-    public void ShowChoices()
-    {
-        ChoicesPanel.SetActive(true);
-    }
-    public void HideChoices()
-    {
-        ChoicesPanel.SetActive(false);
-    }
-}
+    }*/

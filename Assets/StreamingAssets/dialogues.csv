@@ -1,4 +1,8 @@
-Name,Sentence1,Sentence2,Sentence3
-Clown,Greeting!,,
-Hunter,Hello.,,
-Girl,Hi.,,
+Index,Speaker,Condition,Dialogue,Choices,Notes
+1,GENERIC,,I am a NPC,,
+2,Clown,!hunterJoined,I clown like me has no buisness being on an empty scene like this.; I'd join you in battle if we had stronger fighters with us.; I myself am weak.,,
+3,Clown,hunterJoined,Here we go!; A hunter on your team will no doubt increase our odds of victory.; Lets do this!;,Join me$CALL:JoinParty;Never mind$END,
+4,Hunter,,Ahh!; You startled me.; You can't be too cautious out here.; Just over there is a mad man.; He looks formidable.; I say we join forces and fight him!,Join me$CALL:JoinParty;Never mind$END,
+5,Girl,deadNeedles$6,Do you see that doctor over there?; He's awfully creepy!; I wouldnt touch him with a ten foot pole.,,
+6,Girl,,Wow you made it out of the fight in one piece!; I wasn't much use out here.; But from here on out I would like to join you all in your adventures!;,Join me$CALL:JoinParty;Never mind$END,
+7,Man,,Ah a fellow traveler. You look mighty sharp being a checkmark; You would make a strong fighter; Might I join you in your travels?",Join me$CALL:JoinParty;Never mind$END,

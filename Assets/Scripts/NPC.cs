@@ -7,8 +7,13 @@ using UnityEngine;
 
 public class NPC: MonoBehaviour
 {
-    public string Name;
     [ReadOnly] public int PartyMemberIndex;
+    
+    [Header("Dialogue Settings")]
+    public string Name;
+    public int dialogueID;
+    
+    [Header("Combat/Stats")]
     public int Health;
     public int MaxHealth;
     public int Initiative;
@@ -22,28 +27,22 @@ public class NPC: MonoBehaviour
     public Sprite PortaitHurt2;
     public Sprite PortaitHurt3;
     public Sprite PortaitDead4;
+    
+    private bool playerInRange = false;
    
-    void Awake(){
+    void Awake()
+    {
         DontDestroyOnLoad(this);
         Health = MaxHealth;
     }
 
-    private bool playerInRange = false;
-
     void Update()
     {
-        // Check if the player is in range and has pressed the interaction key.
+        // Check if the player is in range and pressed the interaction key
         if (playerInRange && Input.GetKeyDown(KeyCode.E))
         {
-            // Attempt to fetch dialogue for this NPC from the CSV-loaded dictionary.
-            if (CSVLoader.Instance.dialoguesDictionary.TryGetValue(Name, out Dialogue dialogue))
-            {
-                DialogueManager.Instance.StartDialogue(dialogue, this);
-            }
-            else
-            {
-                Debug.LogWarning($"No dialogue found for NPC: {Name}");
-            }
+            // Start the dialogue by ID, passing this NPC reference
+            DialogueManager.Instance.StartDialogueBySpeaker(Name, this);
         }
     }
 

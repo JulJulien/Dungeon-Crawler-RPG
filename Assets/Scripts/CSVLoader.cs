@@ -8,16 +8,15 @@ public class CSVLoader : MonoBehaviour
     public static CSVLoader Instance;
 
     public string csvFileName = "dialogues.csv";
-    // Dictionary to map NPC names (first column) to Dialogue data.
-    public Dictionary<string, Dialogue> dialoguesDictionary = new Dictionary<string, Dialogue>();
+
+    // Dictionary to map an int index to a DialogueEntry
+    public Dictionary<int, DialogueEntry> dialogueEntries = new Dictionary<int, DialogueEntry>();
 
     private void Awake()
     {
         // Set up singleton instance.
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
     }
 
     private void Start()
@@ -28,39 +27,89 @@ public class CSVLoader : MonoBehaviour
     void LoadCSV()
     {
         string filePath = Path.Combine(Application.streamingAssetsPath, csvFileName);
-        Debug.Log("StreamingAssets Path: " + Application.streamingAssetsPath);
-        if (File.Exists(filePath))
-        {
-            string[] data = File.ReadAllLines(filePath);
-            // Assuming the first row contains headers.
-            for (int i = 1; i < data.Length; i++)
-            {
-                // Expected CSV format: npcName,sentence1,sentence2,...
-                string[] parts = data[i].Split(',');
-                if (parts.Length < 2)
-                    continue; // Skip if there aren’t enough columns.
-
-                Dialogue dialogue = new Dialogue
-                {
-                    npcName = parts[0],
-                    sentences = new string[parts.Length - 1]
-                };
-
-                for (int j = 1; j < parts.Length; j++)
-                {
-                    dialogue.sentences[j - 1] = parts[j];
-                }
-
-                // Add to dictionary using the npcName as key.
-                if (!dialoguesDictionary.ContainsKey(dialogue.npcName))
-                    dialoguesDictionary.Add(dialogue.npcName, dialogue);
-                else
-                    Debug.LogWarning($"Duplicate dialogue entry for {dialogue.npcName} found.");
-            }
-        }
-        else
+        if (!File.Exists(filePath))
         {
             Debug.LogError("CSV file not found at: " + filePath);
+            return;
+        }
+
+        string[] lines = File.ReadAllLines(filePath);
+
+        // Assuming the first row is headers: Index,Speaker,Condition,Dialogue,Choices
+        // So we start parsing at i = 1
+        for (int i = 1; i < lines.Length; i++)
+        {
+            string line = lines[i];
+            if (string.IsNullOrWhiteSpace(line)) continue;
+
+            // Split by comma - may to revisit parsing if data has commas in quotes
+            string[] parts = line.Split(',');
+
+            // Safety check - might want exactly 5 columns, or handle variable columns
+            if (parts.Length < 4)
+            {
+                Debug.LogWarning("Skipping invalid row: " + line);
+                continue;
+            }
+
+            // 1) Index
+            int index;
+            if (!int.TryParse(parts[0], out index))
+            {
+                Debug.LogWarning("Invalid Index in row: " + line);
+                continue;
+            }
+
+            // 2) Speaker
+            string speaker = parts[1].Trim();
+
+            // 3) Condition
+            string condition = parts[2].Trim();
+
+            // 4) Dialogue
+            string dialogueRaw = parts[3].Trim();
+            // For safety, if there's no dialogue column, skip
+            // if (string.IsNullOrEmpty(dialogueRaw)) continue;
+            string[] sentenceArray = dialogueRaw.Split(';');
+
+            // 5) Choices - might not exist if parts.Length < 5
+            List<DialogueChoice> choices = new List<DialogueChoice>();
+            if (parts.Length >= 5 && !string.IsNullOrWhiteSpace(parts[4]))
+            {
+                string choicesRaw = parts[4].Trim();
+                // Each choice is separated by ';'
+                string[] choicesArray = choicesRaw.Split(';');
+                foreach (var c in choicesArray)
+                {
+                    // each choice is "ChoiceText$Action"
+                    string[] choiceParts = c.Split('$');
+                    if (choiceParts.Length == 2)
+                    {
+                        DialogueChoice dc = new DialogueChoice();
+                        dc.choiceText = choiceParts[0].Trim();
+                        dc.action = choiceParts[1].Trim();
+                        choices.Add(dc);
+                    }
+                }
+            }
+
+            DialogueEntry entry = new DialogueEntry
+            {
+                index = index,
+                speaker = speaker,
+                condition = condition,
+                sentences = sentenceArray,
+                choices = choices
+            };
+
+            if (!dialogueEntries.ContainsKey(index))
+            {
+                dialogueEntries.Add(index, entry);
+            }
+            else
+            {
+                Debug.LogWarning($"Duplicate dialogue index {index} found in CSV!");
+            }
         }
     }
 }

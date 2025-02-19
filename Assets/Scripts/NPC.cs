@@ -9,9 +9,9 @@ public class NPC: MonoBehaviour
 {
     [ReadOnly] public int PartyMemberIndex;
     
-    [Header("NPC Settings")]
+    [Header("Dialogue Settings")]
     public string Name;
-    public int dialogueID = 1;
+    public int dialogueID;
     
     [Header("Combat/Stats")]
     public int Health;
@@ -30,7 +30,8 @@ public class NPC: MonoBehaviour
     
     private bool playerInRange = false;
    
-    void Awake(){
+    void Awake()
+    {
         DontDestroyOnLoad(this);
         Health = MaxHealth;
     }
@@ -41,7 +42,7 @@ public class NPC: MonoBehaviour
         if (playerInRange && Input.GetKeyDown(KeyCode.E))
         {
             // Start the dialogue by ID, passing this NPC reference
-            DialogueManager.Instance.StartDialogue(dialogueID, this);
+            DialogueManager.Instance.StartDialogueBySpeaker(Name, this);
         }
     }
 

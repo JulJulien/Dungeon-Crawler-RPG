@@ -5,4 +5,4 @@ Index,Speaker,Condition,Dialogue,Choices,Notes
 4,Hunter,,Ahh!; You startled me.; You can't be too cautious out here.; Just over there is a mad man.; He looks formidable.; I say we join forces and fight him!,Join me$CALL:JoinParty;Never mind$END,
 5,Girl,deadNeedles$6,Do you see that doctor over there?; He's awfully creepy!; I wouldnt touch him with a ten foot pole.,,
 6,Girl,,Wow you made it out of the fight in one piece!; I wasn't much use out here.; But from here on out I would like to join you all in your adventures!;,Join me$CALL:JoinParty;Never mind$END,
-7,Man,,"Ah, a fellow traveler. You look mighty sharp being a checkmark; You would make a strong fighter; Might I join you in your travels?",Join me$CALL:JoinParty;Never mind$END,
+7,Man,,Ah a fellow traveler. You look mighty sharp being a checkmark; You would make a strong fighter; Might I join you in your travels?",Join me$CALL:JoinParty;Never mind$END,

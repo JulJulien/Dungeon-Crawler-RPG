@@ -17,7 +17,6 @@ public class DialogueManager : MonoBehaviour
     public Transform choicesContainer;     // Parent transform for dynamically generated buttons
 
     private Dictionary<int, DialogueEntry> _entries; // from CSVLoader
-
     private NPC _currentNPC;                   // the NPC who triggered the dialogue
     private DialogueEntry _currentEntry;       // the current CSV line data
     private int _sentenceIndex;
@@ -25,6 +24,11 @@ public class DialogueManager : MonoBehaviour
 
     private void Awake()
     {
+        if (FindObjectOfType<UnityEngine.EventSystems.EventSystem>() == null)
+        {
+            Debug.LogError("No EventSystem found in the scene! UI interactions won't work!");
+        }
+
         if (Instance == null)
         {
             Instance = this;
@@ -39,6 +43,15 @@ public class DialogueManager : MonoBehaviour
     // Start is called before the first frame update
     private void Start()
     {
+        if (choiceButtonPrefab == null)
+        {
+            Debug.LogError("Choice Button Prefab is not assigned in the inspector!");
+        }
+        if (choicesContainer == null)
+        {
+            Debug.LogError("Choices Container is not assigned in the inspector!");
+        }
+
         // Grab the loaded dictionary from CSVLoader
         _entries = CSVLoader.Instance.dialogueEntries;
 
@@ -48,8 +61,8 @@ public class DialogueManager : MonoBehaviour
 
     private void Update()
     {
-        // If dialogue is active, check for inputs to advance
-        if (dialoguePanel.activeSelf)
+        // If dialogue is active and we're not showing choices, check for inputs to advance
+        if (dialoguePanel.activeSelf && choicesContainer.childCount == 0)
         {
             if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Escape))
             {
@@ -58,7 +71,7 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-    /*/// <summary>
+    /// <summary>
     /// Picks the appropriate dialogue line for a given speaker, 
     /// based on which row's condition is currently satisfied.
     /// If multiple lines are valid, picks the first it finds.
@@ -66,60 +79,38 @@ public class DialogueManager : MonoBehaviour
     public void StartDialogueBySpeaker(string speakerName, NPC npc)
     {
         DialogueEntry validEntry = null;
+        int highestPriority = -1;
 
         // Search all entries for ones that match this speaker
         foreach (var kvp in _entries)
         {
             DialogueEntry entry = kvp.Value;
-
-            // Must match the speaker (case sensitive or insensitive as you prefer)
             if (entry.speaker == speakerName)
             {
                 // Check if condition is met
-                if (IsConditionMet(entry.condition))
+                if (GameFlags.Instance.EvaluateCondition(entry.condition))
                 {
-                    validEntry = entry;
-                    break; 
-                    // or you might keep searching to find a "best match"
+                    // Prioritize entries with conditions over those without
+                    int currentPriority = !string.IsNullOrEmpty(entry.condition) ? 1 : 0;
+
+                    if (currentPriority > highestPriority)
+                    {
+                        validEntry = entry;
+                        highestPriority = currentPriority;
+                    }
                 }
             }
         }
 
         if (validEntry != null)
         {
-            // We found an entry that meets its condition
             StartDialogue(validEntry.index, npc);
         }
         else
         {
             Debug.LogWarning($"No valid dialogue found for speaker '{speakerName}' under current conditions.");
+            StartDialogue(npc.dialogueID, npc); // Fallback to default dialogue
         }
-    }*/
-
-    // Condition check (unchanged)
-    private bool IsConditionMet(string condition)
-    {
-        // e.g. "hunterJoined" or "!hunterJoined"
-        // parse it 
-        if (string.IsNullOrEmpty(condition)) return true; // no condition means always valid
-    
-        if (condition.StartsWith("!"))
-        {
-            // remove '!' and check false
-            string boolName = condition.Substring(1);
-            if (boolName == "hunterJoined")
-                return !GameFlags.Instance.hunterJoined;
-            // else if (boolName == "someOtherFlag") ...
-        }
-        else 
-        {
-            // condition is "hunterJoined"
-            if (condition == "hunterJoined")
-                return GameFlags.Instance.hunterJoined;
-            // etc...
-        }
-    
-        return false; // if we can't parse, treat as false
     }
 
     /// <summary>
@@ -139,8 +130,8 @@ public class DialogueManager : MonoBehaviour
         _sentenceIndex = 0;
         _endingSoon = false;
 
-        // Check if the condition is satisfied. (Empty condition => always true.)
-        if (!IsConditionMet(_currentEntry.condition))
+        // Check if the condition is satisfied.
+        if (!GameFlags.Instance.EvaluateCondition(_currentEntry.condition))
         {
             Debug.LogWarning($"Condition not met for Dialogue ID {dialogueID}: {_currentEntry.condition}");
             EndDialogue();
@@ -161,11 +152,19 @@ public class DialogueManager : MonoBehaviour
     {
         ClearChoices();
 
+        if (_currentEntry == null)
+        {
+            EndDialogue();
+            return;
+        }
+
         if (_sentenceIndex < _currentEntry.sentences.Length)
         {
-            // Show the next sentence
             dialogueText.text = _currentEntry.sentences[_sentenceIndex].Trim();
             _sentenceIndex++;
+
+            // Show continue text only if there are more sentences and no choices
+            clickToContinueText.SetActive(_sentenceIndex < _currentEntry.sentences.Length);
         }
         else
         {
@@ -173,6 +172,7 @@ public class DialogueManager : MonoBehaviour
             if (_currentEntry.choices != null && _currentEntry.choices.Count > 0)
             {
                 GenerateChoiceButtons(_currentEntry.choices);
+                clickToContinueText.SetActive(false);
             }
             else
             {
@@ -180,6 +180,62 @@ public class DialogueManager : MonoBehaviour
                 clickToContinueText.SetActive(true);
                 _endingSoon = true;
             }
+        }
+    }
+
+    private void GenerateChoiceButtons(List<DialogueChoice> choices)
+    {
+        if (choicesContainer == null)
+        {
+            Debug.LogError("Choices container is null!");
+            return;
+        }
+
+        RectTransform containerRect = choicesContainer.GetComponent<RectTransform>();
+        if (containerRect == null)
+        {
+            Debug.LogError("Choices container doesn't have a RectTransform component!");
+            return;
+        }
+
+        if (choices == null || choices.Count == 0)
+        {
+            Debug.LogWarning("No choices provided to GenerateChoiceButtons");
+            return;
+        }
+
+        Debug.Log($"Generating {choices.Count} choice buttons");
+
+        foreach (var choice in choices)
+        {
+            if (string.IsNullOrEmpty(choice.choiceText) || string.IsNullOrEmpty(choice.action))
+            {
+                Debug.LogWarning("Invalid choice data detected");
+                continue;
+            }
+
+            GameObject btnObj = Instantiate(choiceButtonPrefab, choicesContainer);
+            Button btn = btnObj.GetComponent<Button>();
+            Text btnText = btnObj.GetComponentInChildren<Text>();
+
+            if (btn == null)
+            {
+                Debug.LogError("Button component not found on instantiated choice button!");
+                continue;
+            }
+
+            if (btnText == null)
+            {
+                Debug.LogError("Text component not found in choice button children!");
+                continue;
+            }
+
+            btnText.text = choice.choiceText;
+            Debug.Log($"Created button with text: {choice.choiceText} and action: {choice.action}");
+
+            // Store choice in button's component for direct access
+            var buttonHandler = btnObj.AddComponent<DialogueChoiceButton>();
+            buttonHandler.Initialize(choice, this);
         }
     }
 
@@ -192,37 +248,20 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
+        // If we have choices displayed, don't advance
+        if (choicesContainer.childCount > 0)
+        {
+            return;
+        }
+
         // Otherwise display next sentence
         DisplayCurrentSentence();
     }
 
-    private void GenerateChoiceButtons(List<DialogueChoice> choices)
+    public void HandleChoiceSelection(DialogueChoice choice)
     {
-        foreach (var choice in choices)
-        {
-            GameObject btnObj = Instantiate(choiceButtonPrefab, choicesContainer);
-            Button btn = btnObj.GetComponent<Button>();
-            Text btnText = btnObj.GetComponentInChildren<Text>();
-            if (btnText != null)
-            {
-                btnText.text = choice.choiceText;
-            }
+        Debug.Log("HandleChoiceSelection called for choice: " + choice.choiceText);
 
-            btn.onClick.AddListener(() => OnChoiceSelected(choice));
-        }
-    }
-
-    private void ClearChoices()
-    {
-        for (int i = choicesContainer.childCount - 1; i >= 0; i--)
-        {
-            Destroy(choicesContainer.GetChild(i).gameObject);
-        }
-    }
-
-    private void OnChoiceSelected(DialogueChoice choice)
-    {
-        Debug.Log("OnChoiceSelected called for choice: " + choice.choiceText);
         if (string.IsNullOrEmpty(choice.action))
         {
             EndDialogue();
@@ -242,8 +281,7 @@ public class DialogueManager : MonoBehaviour
         else
         {
             // Try to parse as an integer for next dialogue ID
-            int nextID;
-            if (int.TryParse(choice.action, out nextID))
+            if (int.TryParse(choice.action, out int nextID))
             {
                 StartDialogue(nextID, _currentNPC);
             }
@@ -276,6 +314,14 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
+        private void ClearChoices()
+    {
+        for (int i = choicesContainer.childCount - 1; i >= 0; i--)
+        {
+            Destroy(choicesContainer.GetChild(i).gameObject);
+        }
+    }
+    
     private void EndDialogue()
     {
         dialoguePanel.SetActive(false);

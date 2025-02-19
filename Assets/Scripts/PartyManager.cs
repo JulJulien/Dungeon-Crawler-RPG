@@ -35,17 +35,25 @@ public class PartyManager : MonoBehaviour
             // Update the party count
             UpdatePartyCount();
 
-            Debug.Log($"{partyMemberParameter.Name} joined the party!");
+            // Update relevant flags based on who joined
+            UpdateGameFlagsForNewMember(partyMemberParameter.Name);
 
-            // Check if it's the "Hunter" 
-            if (partyMemberParameter.Name == "Hunter")
-            {
-            GameFlags.Instance.hunterJoined = true;
-            }
+            Debug.Log($"{partyMemberParameter.Name} joined the party!");
         }
         else
         {
             Debug.LogWarning(partyMemberParameter.name + " is already in the party.");
+        }
+    }
+
+    private void UpdateGameFlagsForNewMember(string memberName)
+    {
+        switch (memberName)
+        {
+            case "Hunter":
+            GameFlags.Instance.SetFlag("hunterJoined", true);
+            break;
+            // Add more cases as needed
         }
     }
 

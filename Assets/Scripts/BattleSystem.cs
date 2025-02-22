@@ -77,6 +77,8 @@ public class BattleSystem : MonoBehaviour
             case BattleState.WON:
                 // Won logic
                 Debug.Log("VICTORY");
+                GameFlags.Instance.SetFlag("deadNeedles", true);
+                Debug.Log("deadNeedles flag set to true");
                 //DialogueManager.EndDialogue();
                 SceneManager.LoadScene(OverworldBehavior.LastSceneName);   
 

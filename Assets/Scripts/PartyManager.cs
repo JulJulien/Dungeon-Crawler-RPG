@@ -53,6 +53,9 @@ public class PartyManager : MonoBehaviour
             case "Hunter":
             GameFlags.Instance.SetFlag("hunterJoined", true);
             break;
+            case "Needles":
+            GameFlags.Instance.SetFlag("needlesResolved", true);
+            break;
             // Add more cases as needed
         }
     }

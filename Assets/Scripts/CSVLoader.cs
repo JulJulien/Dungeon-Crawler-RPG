@@ -7,10 +7,15 @@ public class CSVLoader : MonoBehaviour
 {
     public static CSVLoader Instance;
 
-    public string csvFileName = "dialogues.csv";
+    [System.Serializable]
+    public class DialogueCollection
+    {
+        public string csvFileName;
+        public Dictionary<int, DialogueEntry> entries = new Dictionary<int, DialogueEntry>();
+    }
 
-    // Dictionary to map an int index to a DialogueEntry
-    public Dictionary<int, DialogueEntry> dialogueEntries = new Dictionary<int, DialogueEntry>();
+    public DialogueCollection mainDialogues = new DialogueCollection();
+    public DialogueCollection combatDialogues = new DialogueCollection();
 
     private void Awake()
     {
@@ -21,15 +26,28 @@ public class CSVLoader : MonoBehaviour
 
     private void Start()
     {
-        LoadCSV();
+        // Initialize file names
+        mainDialogues.csvFileName = "dialogues.csv";
+        combatDialogues.csvFileName = "combat_dialogues.csv";
+
+        // Load both CSV files
+        LoadDialogueCollection(mainDialogues);
+        LoadDialogueCollection(combatDialogues);
     }
 
-    void LoadCSV()
+    // Get dialogue entry from specific collection
+    public DialogueEntry GetDialogueEntry(int index, bool isCombatDialogue = false)
     {
-        string filePath = Path.Combine(Application.streamingAssetsPath, csvFileName);
+        var collection = isCombatDialogue ? combatDialogues : mainDialogues;
+        return collection.entries.TryGetValue(index, out DialogueEntry entry) ? entry : null;
+    }
+
+    private void LoadDialogueCollection(DialogueCollection collection)
+    {
+        string filePath = Path.Combine(Application.streamingAssetsPath, collection.csvFileName);
         if (!File.Exists(filePath))
         {
-            Debug.LogError("CSV file not found at: " + filePath);
+            Debug.LogError($"CSV file not found at: {filePath}");
             return;
         }
 
@@ -102,13 +120,13 @@ public class CSVLoader : MonoBehaviour
                 choices = choices
             };
 
-            if (!dialogueEntries.ContainsKey(index))
+            if (!collection.entries.ContainsKey(index))
             {
-                dialogueEntries.Add(index, entry);
+                collection.entries.Add(index, entry);
             }
             else
             {
-                Debug.LogWarning($"Duplicate dialogue index {index} found in CSV!");
+                Debug.LogWarning($"Duplicate dialogue index {index} found in {collection.csvFileName}!");
             }
         }
     }

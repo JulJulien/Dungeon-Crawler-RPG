@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
 
-public enum BattleState { START, EDITTURNLIST, READTURNLIST, PARTYTURN, ENEMYTURN, APPLYEFFECTS, PMATTACK, TALK, WON, LOST }
+public enum BattleState { START, EDITTURNLIST, READTURNLIST, PARTYTURN, ENEMYTURN, APPLYEFFECTS, PMATTACK, DIALOGUE, WON, LOST }
 
 public class BattleSystem : MonoBehaviour
 {
@@ -16,6 +16,8 @@ public class BattleSystem : MonoBehaviour
     public CombatUI combatUI;
     public PartyMemberButton PartyMemberButtonReference;
     public PartyManager PartyManagerReference;
+
+    public NPC _currentNPC;
     public Enemy EnemyReference;
     public EnemyComponentManager EnemyComponentManager;
     public NPC currentPartyMemebrsTurn;
@@ -37,7 +39,7 @@ public class BattleSystem : MonoBehaviour
     public void Awake()
     {
         // Get the list of party members
-        PartyManagerReference = FindObjectOfType<PartyManager>();
+        PartyManagerReference = PartyManager.Instance;
         PartyMemberList = PartyManagerReference.PartyMemberList;
     }
     public void Start(){SetState(BattleState.START);}
@@ -90,12 +92,17 @@ public class BattleSystem : MonoBehaviour
             case BattleState.TALK:
                 Debug.Log("BattleState.TALK");
                 break;
+            case BattleState.DIALOGUE:
+                Debug.Log("BattleState.DIALOGUE");
+                DialogueManager.Instance.StartDialogueBySpeaker(_currentNPC.Name, _currentNPC, true);
+                break;
             case BattleState.WON:
                 // Won logic
                 Debug.Log("VICTORY");
-                GameFlags.Instance.SetFlag("deadNeedles", true);
-                Debug.Log("deadNeedles flag set to true");
-                SceneManager.LoadScene(OverworldBehavior.LastSceneName);   
+                GameFlags.Instance.SetFlag("needlesResolved", true);
+                //Debug.Log("deadNeedles flag set to true");
+                //DialogueManager.EndDialogue();
+                SceneManager.LoadScene(OverworldBehavior.LastSceneName);
                 break;
             case BattleState.LOST:
                 Debug.Log("YOU LOOSE");
@@ -114,6 +121,7 @@ public class BattleSystem : MonoBehaviour
     {
         GameObject EnemyPanel = GameObject.Find("EnemyPanel");
         EnemyPrefab = GameManager.GameManagerReference.EnemyPrefabToLoad;
+        _currentNPC = GameManager.GameManagerReference.EnemyNPC;
         
         if (EnemyPrefab != null)
         {
@@ -529,6 +537,22 @@ public class BattleSystem : MonoBehaviour
         // Continue to next turn
         currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
         SetState(BattleState.READTURNLIST);
+        
+    public void Talk()
+    {
+        // Debug.Log("Dialogue Button pressed");
+        combatUI.Panel_PartyMemberChoices.SetActive(false);
+        combatUI.Panel_OtherSelect.SetActive(false);
+
+        // Make sure we have a reference to the enemy's NPC component
+        //_currentNPC = EnemyReference.GetComponent<NPC>();
+        if (_currentNPC == null)
+        {
+            Debug.LogError("No NPC component found on enemy!");
+            return;
+        }
+
+        SetState(BattleState.DIALOGUE);
     }
 
     public void SelectableEnemyComponents(){

@@ -100,6 +100,7 @@ public class BattleSystem : MonoBehaviour
     {
         GameObject EnemyPanel = GameObject.Find("EnemyPanel");
         EnemyPrefab = GameManager.GameManagerReference.EnemyPrefabToLoad;
+        _currentNPC = GameManager.GameManagerReference.EnemyNPC;
         
         if (EnemyPrefab != null)
         {
@@ -432,7 +433,7 @@ public class BattleSystem : MonoBehaviour
         combatUI.Panel_OtherSelect.SetActive(false);
 
         // Make sure we have a reference to the enemy's NPC component
-        _currentNPC = EnemyReference.GetComponent<NPC>();
+        //_currentNPC = EnemyReference.GetComponent<NPC>();
         if (_currentNPC == null)
         {
             Debug.LogError("No NPC component found on enemy!");

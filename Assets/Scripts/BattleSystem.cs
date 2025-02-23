@@ -89,9 +89,6 @@ public class BattleSystem : MonoBehaviour
             case BattleState.PMATTACK:
                 Debug.Log("BattleState.PMATTACK");
                 break;
-            case BattleState.TALK:
-                Debug.Log("BattleState.TALK");
-                break;
             case BattleState.DIALOGUE:
                 Debug.Log("BattleState.DIALOGUE");
                 DialogueManager.Instance.StartDialogueBySpeaker(_currentNPC.Name, _currentNPC, true);
@@ -100,8 +97,7 @@ public class BattleSystem : MonoBehaviour
                 // Won logic
                 Debug.Log("VICTORY");
                 GameFlags.Instance.SetFlag("needlesResolved", true);
-                //Debug.Log("deadNeedles flag set to true");
-                //DialogueManager.EndDialogue();
+                Debug.Log("needlesResolved flag set to true");
                 SceneManager.LoadScene(OverworldBehavior.LastSceneName);
                 break;
             case BattleState.LOST:
@@ -537,23 +533,8 @@ public class BattleSystem : MonoBehaviour
         // Continue to next turn
         currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
         SetState(BattleState.READTURNLIST);
-        
-    public void Talk()
-    {
-        // Debug.Log("Dialogue Button pressed");
-        combatUI.Panel_PartyMemberChoices.SetActive(false);
-        combatUI.Panel_OtherSelect.SetActive(false);
-
-        // Make sure we have a reference to the enemy's NPC component
-        //_currentNPC = EnemyReference.GetComponent<NPC>();
-        if (_currentNPC == null)
-        {
-            Debug.LogError("No NPC component found on enemy!");
-            return;
-        }
-
-        SetState(BattleState.DIALOGUE);
     }
+
 
     public void SelectableEnemyComponents(){
         // for each bodypart in EnemyComponet make its button pressable.
@@ -738,6 +719,7 @@ public class BattleSystem : MonoBehaviour
             yield break; // Exit if battle is over
         }
 
+
         // Move to next turn
         currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
         SetState(BattleState.READTURNLIST);
@@ -752,6 +734,9 @@ public class BattleSystem : MonoBehaviour
         // Check if all party members are defeated
         bool allPartyDefeated = PartyMemberList.All(p => p.Health <= 0);
 
+        if(IsEnemyCriticalComponentDefeated()){
+            SetState(BattleState.WON);
+        }
         if (allEnemiesDefeated)
         {
             SetState(BattleState.WON);
@@ -777,7 +762,22 @@ public class BattleSystem : MonoBehaviour
 
 
 
-    #region TALK
-    public void Talk(){Debug.Log("Dialouge Button pressed");}
+    #region DIALOGUE
+    public void Talk()
+    {
+        // Debug.Log("Dialogue Button pressed");
+        combatUI.Panel_PartyMemberChoices.SetActive(false);
+        combatUI.Panel_OtherSelect.SetActive(false);
+
+        // Make sure we have a reference to the enemy's NPC component
+        //_currentNPC = EnemyReference.GetComponent<NPC>();
+        if (_currentNPC == null)
+        {
+            Debug.LogError("No NPC component found on enemy!");
+            return;
+        }
+
+        SetState(BattleState.DIALOGUE);
+    }
     #endregion
 }

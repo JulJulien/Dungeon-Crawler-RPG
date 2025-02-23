@@ -38,7 +38,7 @@ public class BattleSystem : MonoBehaviour
     public void Awake()
     {
         // Get the list of party members
-        PartyManagerReference = FindObjectOfType<PartyManager>();
+        PartyManagerReference = PartyManager.Instance;
         PartyMemberList = PartyManagerReference.PartyMemberList;
     }
     public void Start(){SetState(BattleState.START);}

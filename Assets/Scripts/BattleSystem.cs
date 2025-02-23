@@ -97,7 +97,7 @@ public class BattleSystem : MonoBehaviour
                 // Won logic
                 Debug.Log("VICTORY");
                 GameFlags.Instance.SetFlag("needlesResolved", true);
-                Debug.Log("deadNeedles flag set to true");
+                Debug.Log("needlesResolved flag set to true");
                 SceneManager.LoadScene(OverworldBehavior.LastSceneName);
                 break;
             case BattleState.LOST:
@@ -762,7 +762,7 @@ public class BattleSystem : MonoBehaviour
 
 
 
-    #region TALK
+    #region DIALOGUE
     public void Talk()
     {
         // Debug.Log("Dialogue Button pressed");

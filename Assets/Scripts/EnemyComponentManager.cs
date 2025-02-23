@@ -128,4 +128,16 @@ public class EnemyComponentManager : MonoBehaviour
     }
 
     */
+
+    public void UpdateActiveComponents()
+    {
+        ActiveComponents.Clear();
+        foreach (var component in AllComponents)
+        {
+            if (component.gameObject.activeSelf && component.CurrentHealth > 0)
+            {
+                ActiveComponents.Add(component);
+            }
+        }
+    }
 }

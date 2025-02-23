@@ -45,6 +45,11 @@ public class CombatUI: MonoBehaviour{
 
     public object SelectedPartyMemberButton { get; internal set; }
 
+    private Button currentShakingButton;
+    private Image currentShakingImage;
+    private Vector3 originalButtonPosition;
+    private Color originalButtonColor;
+
     #endregion
 
     void Start(){
@@ -126,7 +131,7 @@ public class CombatUI: MonoBehaviour{
         Panel_AttackSelect.SetActive(true);
     }
     // Player selected a party member in Character list
-    public void SelectAttackAbilityOther()
+    public void ShowActions()
     {
         Panel_PartyMemberChoices.SetActive(true);
         Panel_PartySelect.SetActive(false);
@@ -169,5 +174,38 @@ public class CombatUI: MonoBehaviour{
         
     }
 
-    
+    public IEnumerator ShakeAndFlickerPartyMemberButton(NPC targetPartyMember, float damageAmount)
+    {
+        currentShakingButton = partyMemberButtons[BattleSystemReference.PartyMemberTurnList.IndexOf(targetPartyMember)];
+        currentShakingImage = currentShakingButton.transform.Find("Portrait").GetComponent<Image>();
+        originalButtonPosition = currentShakingButton.transform.localPosition;
+        originalButtonColor = currentShakingImage.color;
+
+        float shakeDuration = 0.1f;
+        float shakeAmount = Mathf.Min(damageAmount / 10f, 8f); // Scale shake with damage, max 8 pixels
+
+        // Shake and flash sequence
+        for (int i = 0; i < 3; i++)
+        {
+            // Shake right
+            currentShakingImage.color = Color.red * 0.8f;
+            currentShakingButton.transform.localPosition = originalButtonPosition + new Vector3(shakeAmount, 0f, 0f);
+            yield return new WaitForSeconds(shakeDuration);
+
+            // Shake left
+            currentShakingImage.color = Color.white * 0.8f;
+            currentShakingButton.transform.localPosition = originalButtonPosition + new Vector3(-shakeAmount, 0f, 0f);
+            yield return new WaitForSeconds(shakeDuration);
+        }
+
+        // Reset position
+        currentShakingButton.transform.localPosition = originalButtonPosition;
+        
+        // Final flash
+        currentShakingImage.color = Color.red * 0.6f;
+        yield return new WaitForSeconds(shakeDuration);
+        
+        // Reset color
+        currentShakingImage.color = originalButtonColor;
+    }
 }

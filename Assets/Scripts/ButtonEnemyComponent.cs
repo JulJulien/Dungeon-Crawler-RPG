@@ -24,9 +24,7 @@ public class ButtonEnemyComponent : MonoBehaviour
         BattleSystem.SelectedEnemyComponent = GetComponentInParent<EnemyComponent>();
         Debug.Log($"SelectedEnemyComponent= {BattleSystem.SelectedEnemyComponent}");   
 
-        BattleSystemReference.DamageEnemyComponent(BattleSystem.SelectedAttack, BattleSystem.SelectedEnemyComponent);   
-        BattleSystem.SelectedAttack = null;
-        BattleSystem.SelectedEnemyComponent = null;
+        BattleSystemReference.SetState(BattleState.APPLYEFFECTS);
     }
     
 }

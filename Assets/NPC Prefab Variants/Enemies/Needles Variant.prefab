@@ -13,6 +13,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 737897045871196168, guid: e391c3b3811ed01439bd3f309a5ab2f5, type: 3}
     - target: {fileID: 6310863747025767029, guid: b104dd0e901ea5c448d144279b279ef7, type: 3}
+      propertyPath: Name
+      value: Needles
+      objectReference: {fileID: 0}
+    - target: {fileID: 6310863747025767029, guid: b104dd0e901ea5c448d144279b279ef7, type: 3}
       propertyPath: EnemyCombatPrefab
       value: 
       objectReference: {fileID: 737897045871196168, guid: e391c3b3811ed01439bd3f309a5ab2f5, type: 3}

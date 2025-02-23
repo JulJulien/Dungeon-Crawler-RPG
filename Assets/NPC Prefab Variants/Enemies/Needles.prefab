@@ -92,6 +92,7 @@ MonoBehaviour:
   AttackList_SO: []
   Weaknesses_SO: []
   Resistances_SO: []
+  canHover: 0
 --- !u!114 &1946688676833972190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263,6 +264,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ea438f4cb9612e747a133a0c2c535373, type: 2}
   Weaknesses_SO: []
   Resistances_SO: []
+  canHover: 0
 --- !u!114 &2338490634179141432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -434,6 +436,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0804710dba299f34f856521d91466371, type: 2}
   Weaknesses_SO: []
   Resistances_SO: []
+  canHover: 0
 --- !u!114 &2583596431608034340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -604,6 +607,7 @@ MonoBehaviour:
   AttackList_SO: []
   Weaknesses_SO: []
   Resistances_SO: []
+  canHover: 0
 --- !u!114 &967110959092474061
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -775,6 +779,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0804710dba299f34f856521d91466371, type: 2}
   Weaknesses_SO: []
   Resistances_SO: []
+  canHover: 0
 --- !u!114 &2548023816293242853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -946,6 +951,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c593d11433bba7640ad5a56818fe9f91, type: 2}
   Weaknesses_SO: []
   Resistances_SO: []
+  canHover: 0
 --- !u!114 &5565538525227814127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1129,6 +1135,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 9194640043962378391}
     - target: {fileID: 3859202512256217299, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: Name
+      value: Needles
+      objectReference: {fileID: 0}
+    - target: {fileID: 3859202512256217299, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: EnemyCombatPrefab
       value: 
       objectReference: {fileID: 737897045871196168}
@@ -1274,7 +1284,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_PresetInfoIsWorld
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_ReferenceResolution.y

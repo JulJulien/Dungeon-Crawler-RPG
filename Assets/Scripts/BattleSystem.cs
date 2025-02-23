@@ -17,10 +17,8 @@ public class BattleSystem : MonoBehaviour
     public CombatUI combatUI;
     public PartyMemberButton PartyMemberButtonReference;
     public PartyManager PartyManagerReference;
-   
-    [Header("Dialogue NPC")]
+
     public NPC _currentNPC;
-     [Header("----------------")]
     public Enemy EnemyReference;
     public EnemyComponentManager EnemyComponentManager;
     public NPC currentPartyMemebrsTurn;
@@ -80,7 +78,7 @@ public class BattleSystem : MonoBehaviour
                 break;
             case BattleState.DIALOGUE:
                 Debug.Log("BattleState.DIALOGUE");
-                DialogueManager.Instance.StartDialogueBySpeaker(_currentNPC.Name, _currentNPC);
+                DialogueManager.Instance.StartDialogueBySpeaker(_currentNPC.Name, _currentNPC, true);
                 break;
             case BattleState.WON:
                 // Won logic
@@ -102,9 +100,7 @@ public class BattleSystem : MonoBehaviour
     {
         GameObject EnemyPanel = GameObject.Find("EnemyPanel");
         EnemyPrefab = GameManager.GameManagerReference.EnemyPrefabToLoad;
-        _currentNPC = GameManager.GameManagerReference.EnemyNPC;
-        Debug.Log("BattleSystem: Current NPC: " + _currentNPC);
-
+        
         if (EnemyPrefab != null)
         {
             GameObject instantiatedEnemy = Instantiate(EnemyPrefab);
@@ -112,7 +108,6 @@ public class BattleSystem : MonoBehaviour
 
             // Get references after instantiation
             EnemyReference = instantiatedEnemy.GetComponent<Enemy>();
-            
             EnemyComponentManager = instantiatedEnemy.GetComponent<EnemyComponentManager>();
 
             if (EnemyComponentManager == null)
@@ -126,6 +121,8 @@ public class BattleSystem : MonoBehaviour
             rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             rectTransform.pivot = new Vector2(0.5f, 0.5f);
             rectTransform.anchoredPosition = Vector2.zero;
+
+            Debug.Log($"{instantiatedEnemy.name} instantiated and centered.");
         }
         else
         {
@@ -138,12 +135,17 @@ public class BattleSystem : MonoBehaviour
         List<EnemyComponent> combatants = new List<EnemyComponent>();
         
         if (EnemyComponentManager != null)
-        {            
-            foreach (var component in EnemyComponentManager.ActiveComponents){                
+        {
+            Debug.Log($"Found {EnemyComponentManager.ActiveComponents.Count} active components");
+            
+            foreach (var component in EnemyComponentManager.ActiveComponents){
+                Debug.Log($"Checking component: {component.Name}, HasTurn: {component.HasTurn}");
+                
                 if (component.HasTurn){
                     combatants.Add(component);
                     Debug.Log($"Added combatant: {component.Name} with initiative: {component.Initiative}");}
-                else{}
+                else{
+                    Debug.Log($"Skipped {component.Name} because HasTurn is false");}
             }
         }
         else{Debug.LogError("EnemyComponentManager is null when getting combatants!");}
@@ -190,6 +192,8 @@ public class BattleSystem : MonoBehaviour
             int initiative = GetInitiativeValue(entity);
             turnOrderNames.Add($"{i + 1}. {entityName} (Initiative: {initiative})");
         }
+        Debug.Log("Turn Order: " + string.Join(", ", turnOrderNames));
+
         currentTurnIndex = 0;
     }
 
@@ -423,9 +427,17 @@ public class BattleSystem : MonoBehaviour
 
     public void Talk()
     {
-        // Debug.Log("Dialouge Button pressed");
+        // Debug.Log("Dialogue Button pressed");
         combatUI.Panel_PartyMemberChoices.SetActive(false);
         combatUI.Panel_OtherSelect.SetActive(false);
+
+        // Make sure we have a reference to the enemy's NPC component
+        _currentNPC = EnemyReference.GetComponent<NPC>();
+        if (_currentNPC == null)
+        {
+            Debug.LogError("No NPC component found on enemy!");
+            return;
+        }
 
         SetState(BattleState.DIALOGUE);
     }

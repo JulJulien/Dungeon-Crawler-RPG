@@ -16,11 +16,15 @@ public class DialogueManager : MonoBehaviour
     public GameObject choiceButtonPrefab;  // Prefab for a choice button
     public Transform choicesContainer;     // Parent transform for dynamically generated buttons
 
-    private Dictionary<int, DialogueEntry> _entries; // from CSVLoader
+    private Dictionary<int, DialogueEntry> _entries => _isCombatDialogue 
+        ? CSVLoader.Instance.combatDialogues.entries 
+        : CSVLoader.Instance.mainDialogues.entries;
+
     private NPC _currentNPC;                   // the NPC who triggered the dialogue
     private DialogueEntry _currentEntry;       // the current CSV line data
     private int _sentenceIndex;
     private bool _endingSoon;
+    private bool _isCombatDialogue;
 
     private void Awake()
     {
@@ -52,9 +56,6 @@ public class DialogueManager : MonoBehaviour
             Debug.LogError("Choices Container is not assigned in the inspector!");
         }
 
-        // Grab the loaded dictionary from CSVLoader
-        _entries = CSVLoader.Instance.dialogueEntries;
-
         dialoguePanel.SetActive(false);
         clickToContinueText.SetActive(false);
     }
@@ -76,14 +77,16 @@ public class DialogueManager : MonoBehaviour
     /// based on which row's condition is currently satisfied.
     /// If multiple lines are valid, picks the first it finds.
     /// </summary>
-    public void StartDialogueBySpeaker(string speakerName, NPC npc)
+    public void StartDialogueBySpeaker(string speakerName, NPC npc, bool isCombatDialogue = false)
     {
-        Debug.Log("DialogueManager: StartDialogueBySpeaker");
+        _isCombatDialogue = isCombatDialogue;
         DialogueEntry validEntry = null;
         int highestPriority = -1;
 
+        var collection = isCombatDialogue ? CSVLoader.Instance.combatDialogues : CSVLoader.Instance.mainDialogues;
+
         // Search all entries for ones that match this speaker
-        foreach (var kvp in _entries)
+        foreach (var kvp in collection.entries)
         {
             DialogueEntry entry = kvp.Value;
             if (entry.speaker == speakerName)
@@ -93,7 +96,6 @@ public class DialogueManager : MonoBehaviour
                 {
                     // Prioritize entries with conditions over those without
                     int currentPriority = !string.IsNullOrEmpty(entry.condition) ? 1 : 0;
-
                     if (currentPriority > highestPriority)
                     {
                         validEntry = entry;
@@ -119,14 +121,15 @@ public class DialogueManager : MonoBehaviour
     /// </summary>
     public void StartDialogue(int dialogueID, NPC npc)
     {
-        if (!_entries.ContainsKey(dialogueID))
+        var entry = CSVLoader.Instance.GetDialogueEntry(dialogueID, _isCombatDialogue);
+        if (entry == null)
         {
             Debug.LogWarning($"Dialogue ID {dialogueID} not found!");
             return;
         }
 
         // Store references
-        _currentEntry = _entries[dialogueID];
+        _currentEntry = entry;
         _currentNPC = npc;
         _sentenceIndex = 0;
         _endingSoon = false;
@@ -314,7 +317,8 @@ public class DialogueManager : MonoBehaviour
         else if (functionName == "PacifyEnemy")
         {
             // This triggers the victory logic
-            FindObjectOfType<BattleSystem>()?.SetState(BattleState.WON);
+            BattleSystem BattleSystemReference = FindObjectOfType<BattleSystem>();
+            BattleSystemReference.SetState(BattleState.WON);
         }
         else
         {
@@ -322,7 +326,7 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-        private void ClearChoices()
+    private void ClearChoices()
     {
         for (int i = choicesContainer.childCount - 1; i >= 0; i--)
         {

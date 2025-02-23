@@ -23,6 +23,9 @@ public class OverworldBehavior : MonoBehaviour
                 {
                     GameObject enemyPrefab = enemy.EnemyCombatPrefab;
                     GameManager.GameManagerReference.SetEnemyPrefab(enemyPrefab);
+                    GameManager.GameManagerReference.SetEnemyNPC(enemy.GetComponentInParent<NPC>());
+                    Debug.Log("OverwolrdBehavior  SetEnemyNPC");
+
                     Debug.Log("Player has entered " + enemyPrefab.name + " trigger... Loading CombatUI");
 
                     LastSceneName = SceneManager.GetActiveScene().name;

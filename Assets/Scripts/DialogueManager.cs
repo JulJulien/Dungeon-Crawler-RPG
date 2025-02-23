@@ -78,6 +78,7 @@ public class DialogueManager : MonoBehaviour
     /// </summary>
     public void StartDialogueBySpeaker(string speakerName, NPC npc)
     {
+        Debug.Log("DialogueManager: StartDialogueBySpeaker");
         DialogueEntry validEntry = null;
         int highestPriority = -1;
 

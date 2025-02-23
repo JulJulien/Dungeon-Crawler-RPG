@@ -1740,7 +1740,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7939247413544646341, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: Name
-      value: Enemy
+      value: Needles
+      objectReference: {fileID: 0}
+    - target: {fileID: 7939247413544646341, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: dialogueID
+      value: 5000
       objectReference: {fileID: 0}
     - target: {fileID: 8492129909150590498, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x

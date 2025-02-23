@@ -27,7 +27,7 @@ public class GameFlags : MonoBehaviour
     {
         // Initialize all possible flags here
         flags["hunterJoined"] = false;
-        flags["deadNeedles"] = false;
+        flags["needlesResolved"] = false;
         // Add more flags as needed
     }
 
@@ -49,7 +49,7 @@ public class GameFlags : MonoBehaviour
     {
         if (string.IsNullOrEmpty(condition)) return true;
 
-        // Split complex conditions (if you want to support AND/OR operations)
+        // Split complex conditions (to support AND/OR operations)
         string[] conditions = condition.Split('&');
         
         foreach (string singleCondition in conditions)

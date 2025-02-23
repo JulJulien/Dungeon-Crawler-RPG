@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
 
 
-public enum BattleState { START, CREATETURNLIST, READTURNLIST, PARTYTURN, ENEMYTURN, WON, LOST }
+public enum BattleState { START, CREATETURNLIST, READTURNLIST, PARTYTURN, ENEMYTURN, DIALOGUE, WON, LOST }
 
 public class BattleSystem : MonoBehaviour
 {
@@ -17,6 +17,8 @@ public class BattleSystem : MonoBehaviour
     public CombatUI combatUI;
     public PartyMemberButton PartyMemberButtonReference;
     public PartyManager PartyManagerReference;
+
+    public NPC _currentNPC;
     public Enemy EnemyReference;
     public EnemyComponentManager EnemyComponentManager;
     public NPC currentPartyMemebrsTurn;
@@ -74,13 +76,16 @@ public class BattleSystem : MonoBehaviour
                 combatUI.ShowPartyMembers();                 // Displays PartyMemberButtons panel (removes player choices during enemy turn)
                 StartCoroutine(WaitForSeconds(6));          // Starts Enemies turn after 2 seconds of looking at the Party Members
                 break;
+            case BattleState.DIALOGUE:
+                Debug.Log("BattleState.DIALOGUE");
+                DialogueManager.Instance.StartDialogueBySpeaker(_currentNPC.Name, _currentNPC);
+                break;
             case BattleState.WON:
                 // Won logic
                 Debug.Log("VICTORY");
-                GameFlags.Instance.SetFlag("deadNeedles", true);
-                Debug.Log("deadNeedles flag set to true");
+                GameFlags.Instance.SetFlag("needlesResolved", true);
                 //DialogueManager.EndDialogue();
-                SceneManager.LoadScene(OverworldBehavior.LastSceneName);   
+                SceneManager.LoadScene(OverworldBehavior.LastSceneName);
 
                 break;
             case BattleState.LOST:
@@ -420,7 +425,14 @@ public class BattleSystem : MonoBehaviour
         EnemyComponentAttack();
     }
 
-    public void Talk(){Debug.Log("Dialouge Button pressed");}
+    public void Talk()
+    {
+        // Debug.Log("Dialouge Button pressed");
+        combatUI.Panel_PartyMemberChoices.SetActive(false);
+        combatUI.Panel_OtherSelect.SetActive(false);
+
+        SetState(BattleState.DIALOGUE);
+    }
 
     public void SelectableEnemyComponents(){
         // for each bodypart in EnemyComponet make its button pressable.

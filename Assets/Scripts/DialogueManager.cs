@@ -302,11 +302,18 @@ public class DialogueManager : MonoBehaviour
             if (pm != null && _currentNPC != null)
             {
                 pm.AddSpecificPartyMember(_currentNPC);
+                // If in battle, sets the state to WON
+                FindObjectOfType<BattleSystem>()?.SetState(BattleState.WON);
             }
             else
             {
                 Debug.LogWarning("PartyManager or _currentNPC is null!");
             }
+        }
+        else if (functionName == "PacifyEnemy")
+        {
+            // This triggers the victory logic
+            FindObjectOfType<BattleSystem>()?.SetState(BattleState.WON);
         }
         else
         {
@@ -330,6 +337,9 @@ public class DialogueManager : MonoBehaviour
         _sentenceIndex = 0;
         _endingSoon = false;
         ClearChoices();
+
+        // Only resume battle flow if we're in a battle scene
+        FindObjectOfType<BattleSystem>()?.SetState(BattleState.READTURNLIST);
     }
 }
 

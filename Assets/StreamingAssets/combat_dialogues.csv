@@ -1,0 +1,7 @@
+Index,Name,Condition,Dialogue,Choice,Notes
+5000,Player,,,Hey buddy. How are you?$5001;Get out of here you freak!$END,
+5001,Needles,,Have you been vaccinated?,Yes$5002;No$5003,
+5002,Needles,,Phizer or Maderna?,Phizer$5004;Maderna$5005,
+5003,Needles,,Now is the time buddy...,,Continues combat
+5004,Needles,,Excellent.; Don't go getting too many vaccines now.; Excessive vaccination is dangerous you know.,Join me$CALL:JoinParty;You're SUS$END,Win condition met
+5005,Needles,,WRONG ANSWER!!!,,Continues combat

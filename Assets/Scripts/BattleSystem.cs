@@ -38,7 +38,7 @@ public class BattleSystem : MonoBehaviour
     public void Awake()
     {
         // Get the list of party members
-        PartyManagerReference = FindObjectOfType<PartyManager>();
+        PartyManagerReference = PartyManager.Instance;
         PartyMemberList = PartyManagerReference.PartyMemberList;
     }
     public void Start(){SetState(BattleState.START);}
@@ -77,6 +77,8 @@ public class BattleSystem : MonoBehaviour
             case BattleState.WON:
                 // Won logic
                 Debug.Log("VICTORY");
+                GameFlags.Instance.SetFlag("deadNeedles", true);
+                Debug.Log("deadNeedles flag set to true");
                 //DialogueManager.EndDialogue();
                 SceneManager.LoadScene(OverworldBehavior.LastSceneName);   
 

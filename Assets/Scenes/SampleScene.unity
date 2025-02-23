@@ -254,6 +254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   EnemyPrefabToLoad: {fileID: 0}
+  EnemyNPC: {fileID: 0}
 --- !u!4 &348512298
 Transform:
   m_ObjectHideFlags: 0
@@ -960,7 +961,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1139208679}
   - component: {fileID: 1139208678}
-  - component: {fileID: 1139208677}
+  - component: {fileID: 1139208680}
   m_Layer: 0
   m_Name: DialogueManager
   m_TagString: Untagged
@@ -968,19 +969,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1139208677
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1139208676}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a15a184ae09d224448fd6995a156a547, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  csvFileName: dialogues.csv
 --- !u!114 &1139208678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1015,6 +1003,22 @@ Transform:
   - {fileID: 149555257}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1139208680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1139208676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a15a184ae09d224448fd6995a156a547, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainDialogues:
+    csvFileName: dialogues.csv
+  combatDialogues:
+    csvFileName: combat_dialogues.csv
 --- !u!1 &1218376689
 GameObject:
   m_ObjectHideFlags: 0

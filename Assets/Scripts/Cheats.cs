@@ -26,22 +26,18 @@ public class Cheats : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             partyManager.AddSpecificPartyMember(Girl);
-            Debug.Log("Girl added to party");
         }
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
             partyManager.AddSpecificPartyMember(Hunter);     
-            Debug.Log("Hunter added to party");  
         }
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
             partyManager.AddSpecificPartyMember(Man);     
-            Debug.Log("Man added to party");  
         }
         if (Input.GetKeyDown(KeyCode.Alpha4))
         {
             partyManager.AddSpecificPartyMember(Clown);
-            Debug.Log("Clown added to party");
         }
 
     }   

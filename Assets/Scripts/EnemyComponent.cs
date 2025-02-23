@@ -5,17 +5,18 @@ using UnityEngine.EventSystems;
 using System.Collections;
 using System.Reflection;
 
-public class EnemyComponent : MonoBehaviour,IPointerEnterHandler, IPointerExitHandler
+public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    BattleSystem BattleSystemReference;
+    private BattleSystem battleSystem;  // Changed to private and camelCase
     private GameObject componentNameText;
     private Image componentImage;
     private Button componentButton;
     private Color originalColor;
     private Coroutine blinkCoroutine;  // Store reference to coroutine
     
-    void Awake(){
-        BattleSystemReference = GameObject.Find("BattleSystem").GetComponent<BattleSystem>();
+    void Awake()
+    {
+        battleSystem = FindObjectOfType<BattleSystem>();  // Use the new variable name
         componentNameText = GameObject.Find("Text Component Name");
         CurrentHealth = MaxHealth;  
         componentImage = GetComponent<Image>();
@@ -40,6 +41,8 @@ public class EnemyComponent : MonoBehaviour,IPointerEnterHandler, IPointerExitHa
     public List<DamageTypeSO> Resistances_SO;
 
     public bool canHover = false;
+
+    public bool IsDefeated => CurrentHealth <= 0;
 
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -88,7 +91,7 @@ public class EnemyComponent : MonoBehaviour,IPointerEnterHandler, IPointerExitHa
             StopCoroutine(blinkCoroutine);
             blinkCoroutine = null;
         }
-        StartCoroutine(FlashEffect());
+        Invoke("FlashEffect", 0.2f);
     }
     private IEnumerator FlashEffect(){
         componentImage.color = Color.white*0.7f;
@@ -96,56 +99,91 @@ public class EnemyComponent : MonoBehaviour,IPointerEnterHandler, IPointerExitHa
         componentImage.color = originalColor;
     }
 
-    public void TakeDamageEffect(){
+    public void TakeDamageEffect()
+    {
         canHover = false;
-        StartCoroutine(DamageEffect());
+        componentImage.color = Color.white * 0.5f;
+        Invoke("ResetColor", 0.2f);
+        Invoke("FlashWhite", 0.4f);
+        Invoke("ResetColor", 0.6f);
+        Invoke("FlashWhite", 0.8f);
+        Invoke("FinalReset", 1.0f);
     }
 
-    private IEnumerator DamageEffect(){
-        // transparent flashes
-        canHover = false;
-        componentImage.color = Color.white*0.5f;
-        yield return new WaitForSeconds(0.2f);
-        componentImage.color = originalColor;
-        componentImage.color = Color.white*0.5f;
-        yield return new WaitForSeconds(0.2f);
-        componentImage.color = originalColor;
-        componentImage.color = Color.white*0.5f;
-        yield return new WaitForSeconds(0.2f);
+    private void FlashWhite()
+    {
+        componentImage.color = Color.white * 0.5f;
+    }
+
+    private void ResetColor()
+    {
         componentImage.color = originalColor;
     }
 
-    public void FadeOutEffect(){
-        StartCoroutine(FadeOut());
+    private void FinalReset()
+    {
+        componentImage.color = originalColor;
+        canHover = true;
     }
 
-    private IEnumerator FadeOut()
-    {   
+    public void FadeOutEffect()
+    {
         canHover = false;
-        componentImage.color = Color.grey*0.5f;
-        yield return new WaitForSeconds(0.2f);
-        componentImage.color = originalColor;
-        componentImage.color = Color.grey*0.5f;
-        yield return new WaitForSeconds(0.2f);
-        componentImage.color = new Color(2f, 1f, 1f); // Light red tint during flicker
-        componentImage.color = Color.grey*0.5f;
-        yield return new WaitForSeconds(0.2f);
-        componentImage.color = new Color(2f, 1f, 1f); // Light red tint during flicker
-        float fadeOutTime = 3f;
-        float elapsedTime = 0f;
+        componentImage.color = Color.grey * 0.5f;
+        Invoke("FlashGrey", 0.2f);
+        Invoke("FlashRed", 0.4f);
+        Invoke("FlashGrey", 0.6f);
+        Invoke("FlashRed", 0.8f);
+        Invoke("StartFade", 1.0f);
+    }
 
-        // Apply a slight red tint before fading out
-        //componentImage.color = new Color(1f, 0f, 0f, 0.30f); // Light red tint (RGBA)
+    private void FlashGrey()
+    {
+        componentImage.color = Color.grey * 0.5f;
+    }
 
-        while (elapsedTime < fadeOutTime)
+    private void FlashRed()
+    {
+        componentImage.color = new Color(2f, 1f, 1f);
+    }
+
+    private void StartFade()
+    {
+        componentImage.color = Color.clear;
+        battleSystem.DeactivateEnemyComponents();
+    }
+
+    public void ApplyStatusEffect(ConditionSO effect)
+    {
+        // Add the status effect to a list of active effects
+        if (!activeStatusEffects.Contains(effect))
         {
-            
-            componentImage.color = Color.Lerp(componentImage.color, Color.clear, elapsedTime / fadeOutTime);
-            elapsedTime += Time.deltaTime;
-            yield return null;
+            activeStatusEffects.Add(effect);
+            StartCoroutine(HandleStatusEffect(effect));
+        }
+    }
+
+    private List<ConditionSO> activeStatusEffects = new List<ConditionSO>();
+
+    private IEnumerator HandleStatusEffect(ConditionSO effect)
+    {
+        int remainingTurns = effect.duration;
+
+        while (remainingTurns > 0)
+        {
+            // Apply effect damage/healing
+            if (effect.damagePerTurn != 0)
+            {
+                CurrentHealth -= effect.damagePerTurn;
+                TakeDamageEffect();
+            }
+
+            // Wait for next turn
+            yield return new WaitForSeconds(1f);
+            remainingTurns--;
         }
 
-        componentImage.color = Color.clear; // Ensure it's fully transparent at the end
-        BattleSystemReference.DeactivateEnemyComponents(); // Deactivate the enemy component
+        // Remove the effect when duration is over
+        activeStatusEffects.Remove(effect);
     }
 }  

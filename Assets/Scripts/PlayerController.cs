@@ -12,10 +12,49 @@ public class PlayerController : MonoBehaviour
     public float moveSpeed = 5f;
     public float sprintSpeedMultiplier =2f;
 
+    // Add new variables for NPC control
+    public NPC currentlyControlledNPC;
+    private Vector3 lastControlledPosition;
+    public NPC playerCharacter;
 
-    private void Start()
+    private void Awake()
     {
+        DontDestroyOnLoad(this.gameObject);
+    }
 
+    // Add new method to switch control to an NPC
+    public void TakeControlOfNPC(NPC npcToControl)
+    {
+        if (npcToControl == null) return;
+
+        // Store current position if we're controlling an NPC
+        if (currentlyControlledNPC != null)
+        {
+            playerCharacter = npcToControl;
+            currentlyControlledNPC.transform.position = transform.position;
+            currentlyControlledNPC.transform.SetParent(null); // Remove previous NPC as child
+        }
+
+        // Switch control to new NPC
+        currentlyControlledNPC = npcToControl;
+        transform.position = npcToControl.transform.position;
+        npcToControl.transform.SetParent(transform); // Make NPC a child of player
+        PartyManager.Instance.AddSpecificPartyMember(playerCharacter);
+
+        Debug.Log($"Now controlling: {npcToControl.Name}");
+    }
+
+    // Add method to return to player character
+    public void ReturnToPlayerControl()
+    {
+        if (currentlyControlledNPC != null)
+        {
+            // Leave NPC at current position
+            currentlyControlledNPC.transform.position = transform.position;
+            currentlyControlledNPC.transform.SetParent(null); // Remove NPC as child
+            currentlyControlledNPC = null;
+            Debug.Log("Returned to player control");
+        }
     }
 
     // Update is called once per frame
@@ -27,6 +66,8 @@ public class PlayerController : MonoBehaviour
         sprint = Input.GetKey(KeyCode.LeftShift);
         //Debug.Log("Player Update");
 
+        if (canMove)
+        {
             // Automatically configures WASD and arrow keys to x and y axis movement
             Vector2 playerInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
             //Debug.Log("Player Input: " + playerInput);
@@ -38,20 +79,6 @@ public class PlayerController : MonoBehaviour
             // Move the player
             transform.position += (Vector3)playerInput * currentSpeed * Time.deltaTime;
             //Debug.Log("Player Position Before: " + transform.position);
-
-
-    }
-
-    /*private void OnTriggerEnter2D(Collider2D other)
-    {
-        PartyManager PartyManagerReference = FindObjectOfType<PartyManager>();
-        // Check if the object we collided with has the "PartyMember" tag
-        if (other.CompareTag("PartyMember"))
-        {
-            Debug.Log("Collided with " + other.name);
-            // Add the party member to the party
-            PartyManagerReference.AddSpecificPartyMember(other.GetComponent<NPC>());
-            
         }
-    }*/
+    }
 }

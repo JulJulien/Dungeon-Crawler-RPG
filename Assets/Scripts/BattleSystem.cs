@@ -96,6 +96,7 @@ public class BattleSystem : MonoBehaviour
             case BattleState.WON:
                 // Won logic
                 Debug.Log("VICTORY");
+                RemoveEnemyTag();
                 GameFlags.Instance.SetFlag("needlesResolved", true);
                 Debug.Log("needlesResolved flag set to true");
                 SceneManager.LoadScene(OverworldBehavior.LastSceneName);
@@ -778,6 +779,12 @@ public class BattleSystem : MonoBehaviour
         }
 
         SetState(BattleState.DIALOGUE);
+    }
+    #endregion
+
+    #region WIN
+    public void RemoveEnemyTag(){
+        _currentNPC.GetComponent<OverworldBehavior>().isEnemy = false;
     }
     #endregion
 }

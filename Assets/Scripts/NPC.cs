@@ -32,7 +32,30 @@ public class NPC: MonoBehaviour
    
     void Awake()
     {
-        DontDestroyOnLoad(this);
+        // Check if this NPC already exists in the scene
+        NPC[] npcsInScene = FindObjectsOfType<NPC>();
+        foreach (NPC npc in npcsInScene)
+        {
+            if (npc != this && npc.Name == this.Name)
+            {
+                Destroy(gameObject);
+                return;
+            }
+        }
+
+        // Check if this NPC already exists in the party
+        if (PartyManager.Instance != null)
+        {   
+            //Destroys Duplicate NPCs
+            foreach (NPC member in PartyManager.Instance.PartyMemberList)
+            {
+                if (member != null && member.Name == this.Name)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+            }
+        }
         Health = MaxHealth;
     }
 

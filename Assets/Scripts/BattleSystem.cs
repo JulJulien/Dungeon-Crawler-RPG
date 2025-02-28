@@ -30,7 +30,6 @@ public class BattleSystem : MonoBehaviour
     public static NPC SelectedPartyMember;   
     public static AttackSO SelectedAttack;
     public static EnemyComponent SelectedEnemyComponent;
-
     public Text SelectedPartyMember_Name;
     public Image SelectedPartyMember_Image;
     public Slider SelectedPartyMebmber_HealthBarSlider;
@@ -38,9 +37,10 @@ public class BattleSystem : MonoBehaviour
 
     public void Awake()
     {
-        // Get the list of party members
+        // Get the list of party members from the GameManager
+        PartyMemberList = GameManager.GameManagerReference.PartyMemberList;
+
         PartyManagerReference = PartyManager.Instance;
-        PartyMemberList = PartyManagerReference.PartyMemberList;
     }
     public void Start(){SetState(BattleState.START);}
     public void SetState(BattleState currentState)
@@ -96,7 +96,7 @@ public class BattleSystem : MonoBehaviour
             case BattleState.WON:
                 // Won logic
                 Debug.Log("VICTORY");
-                RemoveEnemyTag();
+                SetIsEnemy(_currentNPC);
                 GameFlags.Instance.SetFlag("needlesResolved", true);
                 Debug.Log("needlesResolved flag set to true");
                 SceneManager.LoadScene(OverworldBehavior.LastSceneName);
@@ -782,9 +782,10 @@ public class BattleSystem : MonoBehaviour
     }
     #endregion
 
-    #region WIN
-    public void RemoveEnemyTag(){
-        _currentNPC.GetComponent<OverworldBehavior>().isEnemy = false;
+    #region VICTORY
+    public void SetIsEnemy(NPC enemy){
+        enemy.GetComponent<OverworldBehavior>().isEnemy = false;
+        Debug.Log("SetIsEnemy: " + enemy.Name + " is now an enemy: " + enemy.GetComponent<OverworldBehavior>().isEnemy);
     }
     #endregion
 }

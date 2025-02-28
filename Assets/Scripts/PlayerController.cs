@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine.SceneManagement;
 public class PlayerController : MonoBehaviour
 {
+    public static PlayerController Instance;
     private bool select;
     private bool pause;
     private bool sprint;
@@ -18,7 +19,17 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
-        DontDestroyOnLoad(this.gameObject);
+        // Singleton pattern
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
     }
 
     // Update TakeControlOfNPC method
@@ -37,7 +48,11 @@ public class PlayerController : MonoBehaviour
         playerCharacter = npcToControl;
         transform.position = npcToControl.transform.position;
         npcToControl.transform.SetParent(transform); // Make NPC a child of player
-        PartyManager.Instance.AddSpecificPartyMember(playerCharacter);
+        
+        if (PartyManager.Instance != null)
+        {
+            PartyManager.Instance.AddSpecificPartyMember(playerCharacter);
+        }
 
         canMove = true;
         Debug.Log($"Now controlling: {npcToControl.Name}");

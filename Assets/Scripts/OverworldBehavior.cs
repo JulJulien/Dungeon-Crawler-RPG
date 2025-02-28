@@ -21,6 +21,10 @@ public class OverworldBehavior : MonoBehaviour
                 Enemy enemy = GetComponent<Enemy>();
                 if (enemy.EnemyCombatPrefab != null)
                 {
+                    
+                    GameManager.GameManagerReference.SetPartyMemberList(PartyManager.Instance.PartyMemberList);
+
+                    GameManager.GameManagerReference.SetEnemyObject(enemy.gameObject);
                     GameObject enemyPrefab = enemy.EnemyCombatPrefab;
                     GameManager.GameManagerReference.SetEnemyPrefab(enemyPrefab);
                     GameManager.GameManagerReference.SetEnemyNPC(enemy.GetComponentInParent<NPC>());
@@ -30,6 +34,7 @@ public class OverworldBehavior : MonoBehaviour
 
                     LastSceneName = SceneManager.GetActiveScene().name;
                     SceneManager.LoadScene("CombatUI");
+
                 }
                 else
                 {

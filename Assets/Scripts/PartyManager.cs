@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PartyManager : MonoBehaviour
 {
@@ -17,6 +19,42 @@ public class PartyManager : MonoBehaviour
         DontDestroyOnLoad(this.gameObject);
     }
 
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // Clean up any duplicate party members
+        HashSet<string> processedNames = new HashSet<string>();
+        List<NPC> uniqueMembers = new List<NPC>();
+
+        for (int i = 0; i < PartyMemberList.Count; i++)
+        {
+            NPC member = PartyMemberList[i];
+            if (!processedNames.Contains(member.Name))
+            {
+                processedNames.Add(member.Name);
+                uniqueMembers.Add(member);
+                DontDestroyOnLoad(member.gameObject); // Keep the party member across scenes
+            }
+            else
+            {
+                // If we find a duplicate, destroy it
+                Destroy(member.gameObject);
+            }
+        }
+
+        PartyMemberList = uniqueMembers;
+        UpdatePartyCount();
+    }
+
     public void UpdatePartyCount()
     {
         PartySize = PartyMemberList.Count;
@@ -29,13 +67,13 @@ public class PartyManager : MonoBehaviour
             // Add the party member first to the list, and then use its index in the list
             PartyMemberList.Add(partyMemberParameter);
             
-            // Assign the index based on the actual position in the list (use Count - 1)
+            // Make sure the party member persists between scenes
+            DontDestroyOnLoad(partyMemberParameter.gameObject);
+            
+            // Assign the index based on the actual position in the list
             partyMemberParameter.PartyMemberIndex = PartyMemberList.Count - 1;
             
-            // Update the party count
             UpdatePartyCount();
-
-            // Update relevant flags based on who joined
             UpdateGameFlagsForNewMember(partyMemberParameter.Name);
 
             Debug.Log($"{partyMemberParameter.Name} joined the party!");

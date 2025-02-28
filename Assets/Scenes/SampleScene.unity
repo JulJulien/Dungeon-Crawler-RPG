@@ -1415,6 +1415,7 @@ GameObject:
   - component: {fileID: 2023844611}
   - component: {fileID: 2023844612}
   - component: {fileID: 2023844613}
+  - component: {fileID: 2023844614}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1593,6 +1594,22 @@ MonoBehaviour:
   Hunter: {fileID: 2099132067}
   Clown: {fileID: 1008970129}
   Man: {fileID: 513844205}
+--- !u!114 &2023844614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2023844607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 115bcf191bc467d47911954c3f6c5e01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Girl: {fileID: 375151056}
+  Hunter: {fileID: 2099132067}
+  Man: {fileID: 513844205}
+  Clown: {fileID: 1008970129}
 --- !u!1 &2024656448
 GameObject:
   m_ObjectHideFlags: 0

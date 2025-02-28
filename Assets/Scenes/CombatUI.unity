@@ -590,7 +590,6 @@ GameObject:
   m_Component:
   - component: {fileID: 511925761}
   - component: {fileID: 511925760}
-  - component: {fileID: 511925759}
   m_Layer: 0
   m_Name: MainCamera
   m_TagString: Untagged
@@ -598,14 +597,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &511925759
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 511925758}
-  m_Enabled: 1
 --- !u!20 &511925760
 Camera:
   m_ObjectHideFlags: 0
@@ -2708,6 +2699,7 @@ MonoBehaviour:
   combatUI: {fileID: 1562188397}
   PartyMemberButtonReference: {fileID: 0}
   PartyManagerReference: {fileID: 0}
+  _currentNPC: {fileID: 0}
   EnemyReference: {fileID: 0}
   EnemyComponentManager: {fileID: 0}
   currentPartyMemebrsTurn: {fileID: 0}

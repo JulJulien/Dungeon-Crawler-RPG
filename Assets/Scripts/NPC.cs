@@ -21,12 +21,7 @@ public class NPC: MonoBehaviour
     public List<DamageTypeSO> Weaknesses_SO;
     public List<DamageTypeSO> Resistances_SO;
     public Sprite currentSpritePortait;
-    public Sprite Portrait1;
-    public Sprite PoisonedPortrait;
-    public Sprite BurnedPortrait;
-    public Sprite PortaitHurt2;
-    public Sprite PortaitHurt3;
-    public Sprite PortaitDead4;
+
     
     private bool playerInRange = false;
    

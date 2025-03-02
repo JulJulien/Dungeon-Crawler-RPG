@@ -14,7 +14,7 @@ public class OverworldBehavior : MonoBehaviour
     // An NPC will only enter combat if there is an EnemyPrefab attatched in the Enemy.cs file. 
     // and if the NPC's isEnemy checkbox is set to true in the inspector.
     public int moveSpeed;
-    [ReadOnly] public bool isEnemy;
+    /*[ReadOnly]*/ public bool isEnemy;
     public OverworldState currentState;
     [ReadOnly] public static string LastSceneName;
     public int passiveWanderRadius;

@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: -2819057453227148269}
   - component: {fileID: 4426836986204442222}
   - component: {fileID: 6310863747025767029}
+  - component: {fileID: 1079179519791770674}
+  - component: {fileID: 1230372379757820269}
   - component: {fileID: 6068947977338642778}
   - component: {fileID: 2781127341620240009}
   m_Layer: 0
@@ -48,7 +50,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acdd80a610c8ea143b1c307d8d89dfde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  moveSpeed: 0
   isEnemy: 0
+  currentState: 0
+  passiveWanderRadius: 0
+  hostileWanderRadius: 0
+  hostileChaseRadius: 0
+  passiveWanderSpeed: 0
+  hostileWanderSpeed: 0
+  hostileChaseSpeed: 0
 --- !u!114 &4426836986204442222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61,19 +71,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf6e99eb9bd9adb41bab910c705038ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Name: 
   PartyMemberIndex: 0
+  Name: 
+  dialogueID: 0
   Health: 0
   MaxHealth: 0
+  Initiative: 0
+  AvailableAttacks: []
   Weaknesses_SO: []
   Resistances_SO: []
   currentSpritePortait: {fileID: 0}
-  Portrait1: {fileID: 0}
-  PoisonedPortrait: {fileID: 0}
-  BurnedPortrait: {fileID: 0}
-  PortaitHurt2: {fileID: 0}
-  PortaitHurt3: {fileID: 0}
-  PortaitDead4: {fileID: 0}
 --- !u!114 &6310863747025767029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,11 +95,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: 
   EnemyCombatPrefab: {fileID: 0}
-  MaxTurns: 0
-  MinTurns: 0
-  Components: []
-  InactiveComponents: []
-  AvailableAttacks: []
+--- !u!114 &1079179519791770674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7410349076785095895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 168ebcf849e54b744afa274ebcd8b5b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!195 &1230372379757820269
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7410349076785095895}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.1
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 0.2
+  m_BaseOffset: 0.1
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!212 &6068947977338642778
 SpriteRenderer:
   m_ObjectHideFlags: 0

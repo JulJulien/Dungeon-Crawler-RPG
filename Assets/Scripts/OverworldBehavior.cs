@@ -4,7 +4,7 @@ using System.Security.Cryptography;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+using UnityEngine.AI;
 
 // IDLE will be the default state for all NPCs. As long as it is first in this list of Enums. 
 public enum OverworldState { IDLE, FOLLOW, PASSIVEIDLE, PASSIVEWANDER, HOSTILEIDLE, HOSTILEWANDER, HOSTILECHASE, DEAD}
@@ -14,16 +14,23 @@ public class OverworldBehavior : MonoBehaviour
     // An NPC will only enter combat if there is an EnemyPrefab attatched in the Enemy.cs file. 
     // and if the NPC's isEnemy checkbox is set to true in the inspector.
     public int moveSpeed;
-    /*[ReadOnly]*/ public bool isEnemy;
+    [ReadOnly]public bool isEnemy;
     public OverworldState currentState;
     [ReadOnly] public static string LastSceneName;
-    public int passiveWanderRadius;
-    public int hostileWanderRadius;
-    public int hostileChaseRadius;
-    public int passiveWanderSpeed;
-    public int hostileWanderSpeed;
-    public int hostileChaseSpeed;
-    
+
+    [SerializeField] Transform PlayerTarget;
+    NavMeshAgent agent;
+
+    void Start()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        agent.updateRotation = false;
+        agent.updateUpAxis = false;
+
+        PlayerTarget = GameObject.Find("Player").transform;
+    }
+
+    // Update is called once per frame
     private void OnTriggerEnter2D(Collider2D collider)
     {
         // Check if the collider belongs to the player
@@ -68,18 +75,6 @@ public class OverworldBehavior : MonoBehaviour
             case OverworldState.IDLE:
                 currentState = OverworldState.IDLE;
                 break;
-            case OverworldState.PASSIVEIDLE:
-                currentState = OverworldState.PASSIVEIDLE;
-                break;
-            case OverworldState.PASSIVEWANDER:
-                currentState = OverworldState.PASSIVEWANDER;
-                break;
-            case OverworldState.HOSTILEIDLE:
-                currentState = OverworldState.HOSTILEIDLE;
-                break;
-            case OverworldState.HOSTILEWANDER:
-                currentState = OverworldState.HOSTILEWANDER;
-                break;
             case OverworldState.HOSTILECHASE:
                 currentState = OverworldState.HOSTILECHASE;
                 break;
@@ -99,11 +94,15 @@ public class OverworldBehavior : MonoBehaviour
             case OverworldState.IDLE:
                 Idle();
                 break;
+            case OverworldState.HOSTILECHASE:
+                Chase();
+                break;
         }
     }
 
     public void Follow()
     {
+        isEnemy = false;
         GameObject PartyLeader = PartyManager.Instance.PartyMemberList[0].gameObject;
         if (PartyLeader == null) return;
 
@@ -137,6 +136,9 @@ public class OverworldBehavior : MonoBehaviour
 
     public void Idle(){
         isEnemy = false;
+    }
+    public void Chase(){
+        agent.SetDestination(PlayerTarget.position);
     }
 
 }

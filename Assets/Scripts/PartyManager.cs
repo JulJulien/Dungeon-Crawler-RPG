@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -77,6 +78,15 @@ public class PartyManager : MonoBehaviour
             UpdateGameFlagsForNewMember(partyMemberParameter.Name);
 
             Debug.Log($"{partyMemberParameter.Name} joined the party!");
+
+            // Start following behavior
+            OverworldBehavior followBehavior = partyMemberParameter.GetComponent<OverworldBehavior>();
+            if (followBehavior != null)
+            {
+                followBehavior.currentState = OverworldState.FOLLOW;
+                followBehavior.SetOverworldState(OverworldState.FOLLOW);
+                Debug.Log($"{partyMemberParameter.Name} is now following the leader.");
+            }
         }
         else
         {

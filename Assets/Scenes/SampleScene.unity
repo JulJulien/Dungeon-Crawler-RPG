@@ -253,8 +253,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9a659a22014e2e4294df8b79b878c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  EnemyObject: {fileID: 0}
   EnemyPrefabToLoad: {fileID: 0}
   EnemyNPC: {fileID: 0}
+  PartyMemberList: []
 --- !u!4 &348512298
 Transform:
   m_ObjectHideFlags: 0
@@ -389,6 +391,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 778862650771698867, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: currentState
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2844730260372243444, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -470,12 +476,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 94c16589730137741b7c95ded1c2d830, type: 2}
     - target: {fileID: 8410241200221328937, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 0.63
+      objectReference: {fileID: 0}
+    - target: {fileID: 8410241200221328937, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 1.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 8410241200221328937, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 14.37
+      value: 0.63
       objectReference: {fileID: 0}
     - target: {fileID: 8410241200221328937, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 9.37
+      value: 1.04
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -593,6 +607,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2781127341620240009, guid: b104dd0e901ea5c448d144279b279ef7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 2781127341620240009, guid: b104dd0e901ea5c448d144279b279ef7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 0.96
+      objectReference: {fileID: 0}
     - target: {fileID: 4426836986204442222, guid: b104dd0e901ea5c448d144279b279ef7, type: 3}
       propertyPath: Name
       value: Man
@@ -856,12 +878,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: bf494f877b4dba141847fdb2181b678c, type: 2}
     - target: {fileID: 4544863119363970610, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4544863119363970610, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 0.64
+      value: 0.63
       objectReference: {fileID: 0}
     - target: {fileID: 4544863119363970610, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 0.64
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 5598863290689677793, guid: 401252d780d4b4d40a1f07a2e05c2967, type: 3}
       propertyPath: m_Sprite
@@ -1194,6 +1220,14 @@ PrefabInstance:
       propertyPath: AvailableAttacks.Array.data[1]
       value: 
       objectReference: {fileID: 11400000, guid: 94c16589730137741b7c95ded1c2d830, type: 2}
+    - target: {fileID: 6151437910828071436, guid: 827480b99e073d946b591e97b34f2461, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.63
+      objectReference: {fileID: 0}
+    - target: {fileID: 6151437910828071436, guid: 827480b99e073d946b591e97b34f2461, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 0.95
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1490,6 +1524,7 @@ MonoBehaviour:
   canMove: 0
   moveSpeed: 5
   sprintSpeedMultiplier: 1.5
+  playerCharacter: {fileID: 0}
 --- !u!4 &2023844610
 Transform:
   m_ObjectHideFlags: 0
@@ -1703,6 +1738,10 @@ PrefabInstance:
       propertyPath: isEnemy
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 838273794471150776, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: currentState
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2744862604066485247, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.8409
@@ -1768,9 +1807,21 @@ PrefabInstance:
       value: Needles
       objectReference: {fileID: 0}
     - target: {fileID: 7939247413544646341, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: Health
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7939247413544646341, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: MaxHealth
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7939247413544646341, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: dialogueID
       value: 5000
       objectReference: {fileID: 0}
+    - target: {fileID: 7939247413544646341, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: currentSpritePortait
+      value: 
+      objectReference: {fileID: 21300000, guid: ebd17b198ae229e4a977d7e2cdbee2f0, type: 3}
     - target: {fileID: 8492129909150590498, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
       value: 0.72

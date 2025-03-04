@@ -35,23 +35,30 @@ public class PlayerController : MonoBehaviour
     // Update TakeControlOfNPC method
     public void TakeControlOfNPC(NPC npcToControl)
     {
-        if (npcToControl == null) return;
+        if (npcToControl == null){
+            Debug.LogWarning("NPC to control is null");
+            return;
+        } 
 
-        // Store current position if we're controlling an NPC
+        // If we're already controlling an NPC, return control first
         if (playerCharacter != null)
         {
-            playerCharacter.transform.position = transform.position;
-            playerCharacter.transform.SetParent(null); // Remove previous NPC as child
+            ReturnToPlayerControl();
         }
 
         // Switch control to new NPC
         playerCharacter = npcToControl;
         transform.position = npcToControl.transform.position;
-        npcToControl.transform.SetParent(transform); // Make NPC a child of player
-        
-        if (PartyManager.Instance != null)
-        {
-            PartyManager.Instance.AddSpecificPartyMember(playerCharacter);
+        npcToControl.transform.SetParent(transform);
+
+        OverworldBehavior behavior = playerCharacter.GetComponent<OverworldBehavior>();
+        if (behavior != null){
+            Debug.Log("Setting NPC to CONTROLLED state");
+            behavior.currentState = OverworldState.CONTROLLED;
+        }
+        if (PartyManager.Instance != null){
+            PartyManager.Instance.PartyMemberList.Add(playerCharacter);
+            Debug.Log("Added NPC to party: " + playerCharacter.Name);
         }
 
         canMove = true;
@@ -63,13 +70,21 @@ public class PlayerController : MonoBehaviour
     {
         if (playerCharacter != null)
         {
+            // Set NPC back to IDLE state
+            OverworldBehavior behavior = playerCharacter.GetComponent<OverworldBehavior>();
+            if (behavior != null)
+            {
+                behavior.SetOverworldState(OverworldState.IDLE);
+            }
+
             // Leave NPC at current position
             playerCharacter.transform.position = transform.position;
-            playerCharacter.transform.SetParent(null); // Remove NPC as child
-            playerCharacter = null; // Reset playerCharacter to null
+            playerCharacter.transform.SetParent(null);
+            playerCharacter = null;
             Debug.Log("Returned to player control");
         }
     }
+
 
     // Update Update method if necessary
     void Update()
@@ -78,21 +93,16 @@ public class PlayerController : MonoBehaviour
         select = Input.GetKeyDown(KeyCode.Space);
         pause = Input.GetKeyDown(KeyCode.Escape);
         sprint = Input.GetKey(KeyCode.LeftShift);
-        //Debug.Log("Player Update");
 
-        if (canMove && playerCharacter != null) // Ensure playerCharacter is not null
+        if (canMove && playerCharacter != null)
         {
-            // Automatically configures WASD and arrow keys to x and y axis movement
             Vector2 playerInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
-            //Debug.Log("Player Input: " + playerInput);
-
-            // Apply sprint multiplier if sprinting
             float currentSpeed = sprint ? moveSpeed * sprintSpeedMultiplier : moveSpeed;
-            //Debug.Log("Current Speed: " + currentSpeed);
 
-            // Move the player
-            transform.position += (Vector3)playerInput * currentSpeed * Time.deltaTime;
-            //Debug.Log("Player Position Before: " + transform.position);
+            // Calculate the target position
+            Vector3 targetPosition = transform.position + (Vector3)playerInput * currentSpeed * Time.deltaTime;
+            transform.position = targetPosition;
+
         }
     }
 }

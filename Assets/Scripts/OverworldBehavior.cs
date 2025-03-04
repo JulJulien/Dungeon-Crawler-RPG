@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.AI;
 
 // IDLE will be the default state for all NPCs. As long as it is first in this list of Enums. 
-public enum OverworldState { IDLE, FOLLOW, PASSIVEIDLE, PASSIVEWANDER, HOSTILEIDLE, HOSTILEWANDER, HOSTILECHASE, DEAD}
+public enum OverworldState { IDLE, CONTROLLED, FOLLOW, HOSTILECHASE, DEAD}
 public class OverworldBehavior : MonoBehaviour
 {
 
@@ -69,17 +69,15 @@ public class OverworldBehavior : MonoBehaviour
     public void SetOverworldState(OverworldState currentState){
         switch (currentState)
         {
+            case OverworldState.CONTROLLED:
+                break;
             case OverworldState.FOLLOW:
-                currentState = OverworldState.FOLLOW;
                 break;
             case OverworldState.IDLE:
-                currentState = OverworldState.IDLE;
                 break;
             case OverworldState.HOSTILECHASE:
-                currentState = OverworldState.HOSTILECHASE;
                 break;
             case OverworldState.DEAD:
-                currentState = OverworldState.DEAD;
                 break;
         }  
     }
@@ -88,6 +86,9 @@ public class OverworldBehavior : MonoBehaviour
     private void Update()
     {
         switch(currentState){
+            case OverworldState.CONTROLLED:
+                Controlled();
+                break;
             case OverworldState.FOLLOW:
                 Follow();
                 break;
@@ -100,13 +101,20 @@ public class OverworldBehavior : MonoBehaviour
         }
     }
 
+    public void Controlled()
+    {
+        isEnemy = false;
+        agent.enabled = false;
+        ///transform.position = PlayerTarget.position;
+    }
+
+
     public void Follow()
     {
         isEnemy = false;
         GameObject PartyLeader = PartyManager.Instance.PartyMemberList[0].gameObject;
         if (PartyLeader == null) return;
 
-        // Get this NPC's index in the party
         NPC npc = GetComponent<NPC>();
         if (npc == null || !PartyManager.Instance.PartyMemberList.Contains(npc)){
             Debug.LogWarning("NPC is not in the party");
@@ -114,23 +122,13 @@ public class OverworldBehavior : MonoBehaviour
         }
 
         int partyIndex = npc.PartyMemberIndex;
-        if (partyIndex <= 0) return; // Leader doesn't follow anyone
+        if (partyIndex <= 0) return;
 
-        // Follow the NPC ahead of us in the party list
         GameObject npcToFollow = PartyManager.Instance.PartyMemberList[partyIndex - 1].gameObject;
-        float followDistance = 1f; // Distance between each party member
+        float followDistance = 1f;
         Vector3 directionToLeader = (npcToFollow.transform.position - transform.position).normalized;
         Vector3 targetPosition = npcToFollow.transform.position - (directionToLeader * followDistance);
 
-        // the leader can move through any party member.
-        if (PartyManager.Instance.PartyMemberList[1] != null)
-        {
-            if (PartyManager.Instance.PartyMemberList[1].gameObject.GetComponent<Collider2D>().IsTouching(PartyManager.Instance.PartyMemberList[0].gameObject.GetComponent<Collider2D>()))
-            {
-                transform.position = targetPosition;
-            }
-        }
-        // Move to target position with faster speed
         transform.position = Vector3.MoveTowards(transform.position, targetPosition, 8f * Time.deltaTime);
     }
 

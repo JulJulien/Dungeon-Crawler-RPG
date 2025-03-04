@@ -145,9 +145,10 @@ GameObject:
   - component: {fileID: 755150493}
   - component: {fileID: 755150492}
   - component: {fileID: 755150494}
+  - component: {fileID: 755150495}
   m_Layer: 0
   m_Name: Assets
-  m_TagString: Untagged
+  m_TagString: NotWalkable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -798,6 +799,42 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!19719996 &755150495
+TilemapCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 755150490}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_MaximumTileChangeCount: 1000
+  m_ExtrusionFactor: 0
+  m_UseDelaunayMesh: 0
 --- !u!1 &837993553
 GameObject:
   m_ObjectHideFlags: 0
@@ -2540,9 +2577,10 @@ GameObject:
   - component: {fileID: 1640277513}
   - component: {fileID: 1640277512}
   - component: {fileID: 1640277514}
+  - component: {fileID: 1640277515}
   m_Layer: 0
   m_Name: Walls
-  m_TagString: Untagged
+  m_TagString: NotWalkable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6019,6 +6057,42 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!19719996 &1640277515
+TilemapCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640277510}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_MaximumTileChangeCount: 1000
+  m_ExtrusionFactor: 0
+  m_UseDelaunayMesh: 0
 --- !u!1 &1893075009
 GameObject:
   m_ObjectHideFlags: 0
@@ -11927,7 +12001,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 1
-  m_VoxelSize: 0.01
+  m_VoxelSize: 0.1
   m_BuildHeightMesh: 0
   m_MinRegionArea: 0
   m_HideEditorLogs: 0
@@ -11944,6 +12018,7 @@ GameObject:
   - component: {fileID: 1987534782}
   - component: {fileID: 1987534781}
   - component: {fileID: 1987534783}
+  - component: {fileID: 1987534784}
   m_Layer: 0
   m_Name: Sky
   m_TagString: Untagged
@@ -25563,6 +25638,42 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!19719996 &1987534784
+TilemapCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987534779}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_MaximumTileChangeCount: 1000
+  m_ExtrusionFactor: 0
+  m_UseDelaunayMesh: 0
 --- !u!1001 &2009702260
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25640,6 +25751,22 @@ PrefabInstance:
       value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 8410241200221328937, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: m_Size.x
+      value: 0.3068323
+      objectReference: {fileID: 0}
+    - target: {fileID: 8410241200221328937, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: m_Size.y
+      value: 0.3320828
+      objectReference: {fileID: 0}
+    - target: {fileID: 8410241200221328937, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.0058264732
+      objectReference: {fileID: 0}
+    - target: {fileID: 8410241200221328937, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.26416555
+      objectReference: {fileID: 0}
+    - target: {fileID: 8410241200221328937, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
       value: 0.63
       objectReference: {fileID: 0}
@@ -25647,8 +25774,24 @@ PrefabInstance:
       propertyPath: m_SpriteTilingProperty.oldSize.y
       value: 1.04
       objectReference: {fileID: 0}
+    - target: {fileID: 8464229701493884864, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: m_Size.x
+      value: 0.30775547
+      objectReference: {fileID: 0}
+    - target: {fileID: 8464229701493884864, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: m_Size.y
+      value: 0.38032568
+      objectReference: {fileID: 0}
+    - target: {fileID: 8464229701493884864, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.0054974556
+      objectReference: {fileID: 0}
+    - target: {fileID: 8464229701493884864, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.2506966
+      objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 6689434605230630034, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -25720,6 +25863,22 @@ PrefabInstance:
     - target: {fileID: 4778810225331798470, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: m_ObstacleAvoidanceType
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8492129909150590498, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: m_Size.x
+      value: 0.5419621
+      objectReference: {fileID: 0}
+    - target: {fileID: 8492129909150590498, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: m_Size.y
+      value: 0.6412412
+      objectReference: {fileID: 0}
+    - target: {fileID: 8492129909150590498, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.008273274
+      objectReference: {fileID: 0}
+    - target: {fileID: 8492129909150590498, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.22062057
       objectReference: {fileID: 0}
     - target: {fileID: 8492129909150590498, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x

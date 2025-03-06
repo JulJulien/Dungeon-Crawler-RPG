@@ -6,15 +6,14 @@ using UnityEngine.SceneManagement;
 public class PlayerController : MonoBehaviour
 {
     public static PlayerController Instance;
+    public NPC playerCharacter;
+    public Rigidbody2D NPC_Rigidbody;
     private bool select;
     private bool pause;
     private bool sprint;
     public bool canMove = true;
     public float moveSpeed = 5f;
     public float sprintSpeedMultiplier =2f;
-
-    // Remove currentlyControlledNPC and use playerCharacter only
-    public NPC playerCharacter;
     private Vector3 lastControlledPosition;
 
     private void Awake()
@@ -30,6 +29,9 @@ public class PlayerController : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+    }
+
+    void Start(){
     }
 
     // Update TakeControlOfNPC method
@@ -48,6 +50,8 @@ public class PlayerController : MonoBehaviour
 
         // Switch control to new NPC
         playerCharacter = npcToControl;
+        // Get the Rigidbody2D component from the NPC for Movement
+        NPC_Rigidbody = playerCharacter.GetComponent<Rigidbody2D>();
         transform.position = npcToControl.transform.position;
         npcToControl.transform.SetParent(transform);
 
@@ -93,16 +97,20 @@ public class PlayerController : MonoBehaviour
         select = Input.GetKeyDown(KeyCode.Space);
         pause = Input.GetKeyDown(KeyCode.Escape);
         sprint = Input.GetKey(KeyCode.LeftShift);
+        
+        // Get the player input
+        float horizontalInput = Input.GetAxisRaw("Horizontal");
+        float verticalInput = Input.GetAxisRaw("Vertical");
 
-        if (canMove && playerCharacter != null)
-        {
-            Vector2 playerInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
-            float currentSpeed = sprint ? moveSpeed * sprintSpeedMultiplier : moveSpeed;
-
-            // Calculate the target position
-            Vector3 targetPosition = transform.position + (Vector3)playerInput * currentSpeed * Time.deltaTime;
-            transform.position = targetPosition;
-
+        // Create a movement vector
+        Vector2 movement = new Vector2(horizontalInput, verticalInput).normalized;
+        
+        if (canMove && playerCharacter != null){
+            MoveNPC(movement);
         }
+    }
+
+    public void MoveNPC(Vector2 direction){
+        NPC_Rigidbody.MovePosition(NPC_Rigidbody.position + direction * moveSpeed * Time.fixedDeltaTime);
     }
 }

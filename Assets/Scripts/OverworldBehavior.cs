@@ -62,7 +62,19 @@ public class OverworldBehavior : MonoBehaviour
                 }
             }
         }
+        
+        if (collider.CompareTag("Player"))
+        {
+            Debug.Log("Player has entered " + collider.name + " trigger... Loading CombatUI");
+            // (Optional) Show a UI prompt: "Press E to interact"
+        }
+        if (collider.CompareTag("NotWalkable")) // Assuming walls are tagged as "Wall"
+        {
+            Debug.Log("Wall collision detected");
+        }
     }
+
+    
 
 
     // This switch statement will set the current state of the NPC. And the Update function will handle the movement.
@@ -70,14 +82,19 @@ public class OverworldBehavior : MonoBehaviour
         switch (currentState)
         {
             case OverworldState.CONTROLLED:
+                isEnemy = false;
                 break;
             case OverworldState.FOLLOW:
+                isEnemy = false;
                 break;
             case OverworldState.IDLE:
+                isEnemy = false;
                 break;
             case OverworldState.HOSTILECHASE:
+                isEnemy = true;
                 break;
             case OverworldState.DEAD:
+                isEnemy = false;
                 break;
         }  
     }
@@ -105,7 +122,8 @@ public class OverworldBehavior : MonoBehaviour
     {
         isEnemy = false;
         agent.enabled = false;
-        ///transform.position = PlayerTarget.position;
+        // Player object moves with the NPC
+        // PlayerController.Instance.transform.position = transform.position;
     }
 
 

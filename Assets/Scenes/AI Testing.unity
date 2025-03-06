@@ -127,7 +127,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8016664151062234830, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
   m_PrefabInstance: {fileID: 2009702260}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1923813796}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf6e99eb9bd9adb41bab910c705038ac, type: 3}
@@ -828,7 +828,7 @@ TilemapCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
@@ -1025,10 +1025,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5a6e3af7544f1b44a2b2fd466388fbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerCharacter: {fileID: 0}
+  NPC_Rigidbody: {fileID: 0}
   canMove: 0
   moveSpeed: 5
   sprintSpeedMultiplier: 1.5
-  playerCharacter: {fileID: 0}
 --- !u!4 &837993560
 Transform:
   m_ObjectHideFlags: 0
@@ -6086,7 +6087,7 @@ TilemapCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
@@ -11926,6 +11927,38 @@ MonoBehaviour:
   m_Area: 0
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!1 &1923813796 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3817214529419471991, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+  m_PrefabInstance: {fileID: 2009702260}
+  m_PrefabAsset: {fileID: 0}
+--- !u!50 &1923813803
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1923813796}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &1956391534
 GameObject:
   m_ObjectHideFlags: 0
@@ -25667,7 +25700,7 @@ TilemapCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
@@ -25704,11 +25737,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2844730260372243444, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11.61587
+      value: 13.26
       objectReference: {fileID: 0}
     - target: {fileID: 2844730260372243444, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.34
+      value: 0.94
       objectReference: {fileID: 0}
     - target: {fileID: 2844730260372243444, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
       propertyPath: m_LocalPosition.z
@@ -25790,11 +25823,18 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: -0.2506966
       objectReference: {fileID: 0}
+    - target: {fileID: 8464229701493884864, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3817214529419471991, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1923813803}
   m_SourcePrefab: {fileID: 100100000, guid: 12a6134423fdbeb428653a3e22251853, type: 3}
 --- !u!1001 &2112938339
 PrefabInstance:

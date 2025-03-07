@@ -18,7 +18,7 @@ public class OverworldBehavior : MonoBehaviour
     public OverworldState currentState;
     [ReadOnly] public static string LastSceneName;
 
-    [SerializeField] Transform PlayerTarget;
+    [SerializeField] Transform AI_Target;
     NavMeshAgent agent;
 
     void Start()
@@ -27,7 +27,6 @@ public class OverworldBehavior : MonoBehaviour
         agent.updateRotation = false;
         agent.updateUpAxis = false;
 
-        PlayerTarget = GameObject.Find("Player").transform;
     }
 
     // Update is called once per frame
@@ -102,6 +101,7 @@ public class OverworldBehavior : MonoBehaviour
     // Movement will be updated every frame.
     private void Update()
     {
+        // Update the camera position to follow the object while keeping Z at -10
         switch(currentState){
             case OverworldState.CONTROLLED:
                 Controlled();
@@ -122,8 +122,8 @@ public class OverworldBehavior : MonoBehaviour
     {
         isEnemy = false;
         agent.enabled = false;
-        // Player object moves with the NPC
-        // PlayerController.Instance.transform.position = transform.position;
+        // Main Camera follows the NPC
+        Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
     }
 
 
@@ -154,7 +154,10 @@ public class OverworldBehavior : MonoBehaviour
         isEnemy = false;
     }
     public void Chase(){
-        agent.SetDestination(PlayerTarget.position);
+        if (PlayerController.Instance.playerCharacter == null){
+            AI_Target = PlayerController.Instance.playerCharacter.transform;
+        };
+        agent.SetDestination(AI_Target.position);
     }
 
 }

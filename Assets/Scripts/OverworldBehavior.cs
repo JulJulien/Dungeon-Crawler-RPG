@@ -154,7 +154,7 @@ public class OverworldBehavior : MonoBehaviour
         isEnemy = false;
     }
     public void Chase(){
-        if (PlayerController.Instance.playerCharacter == null){
+        if (PlayerController.Instance.playerCharacter != null){
             AI_Target = PlayerController.Instance.playerCharacter.transform;
         };
         agent.SetDestination(AI_Target.position);

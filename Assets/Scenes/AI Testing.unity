@@ -25726,8 +25726,12 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 838273794471150776, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
+      propertyPath: AI_Target
+      value: 
+      objectReference: {fileID: 837993560}
+    - target: {fileID: 838273794471150776, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: currentState
-      value: 6
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2744862604066485247, guid: 00821e803dc45f24fba91f99572abb46, type: 3}
       propertyPath: m_LocalPosition.x

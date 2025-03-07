@@ -8,7 +8,7 @@ using UnityEngine;
 public class NPC: MonoBehaviour
 {
     [ReadOnly] public int PartyMemberIndex;
-    
+
     [Header("Dialogue Settings")]
     public string Name;
     public int dialogueID;
@@ -21,8 +21,6 @@ public class NPC: MonoBehaviour
     public List<DamageTypeSO> Weaknesses_SO;
     public List<DamageTypeSO> Resistances_SO;
     public Sprite currentSpritePortait;
-
-    
     private bool playerInRange = false;
    
     void Awake()
@@ -61,16 +59,6 @@ public class NPC: MonoBehaviour
         {
             // Start the dialogue by ID, passing this NPC reference
             DialogueManager.Instance.StartDialogueBySpeaker(Name, this);
-        }
-    }
-
-    // Assuming your NPC has a trigger collider:
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Player"))
-        {
-            playerInRange = true;
-            // (Optional) Show a UI prompt: "Press E to interact"
         }
     }
 

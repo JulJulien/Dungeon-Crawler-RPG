@@ -6,7 +6,7 @@ TagManager:
   tags:
   - Enemy
   - PartyMember
-  - Enemy In Combat
+  - NotWalkable
   layers:
   - Default
   - TransparentFX

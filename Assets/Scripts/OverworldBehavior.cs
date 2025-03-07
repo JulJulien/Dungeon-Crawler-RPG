@@ -151,7 +151,6 @@ public class OverworldBehavior : MonoBehaviour
     }
 
     public void Idle(){
-        isEnemy = false;
     }
     public void Chase(){
         if (PlayerController.Instance.playerCharacter != null){

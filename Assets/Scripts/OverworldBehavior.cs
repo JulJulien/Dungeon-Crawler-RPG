@@ -30,19 +30,21 @@ public class OverworldBehavior : MonoBehaviour
     }
 
     // Update is called once per frame
+    // When Player or PartyMember collides with an Enemy, the Enemy will enter combat.
     private void OnTriggerEnter2D(Collider2D collider)
     {
-        // Check if the collider belongs to the player
+        // Check if the Enemy collided with the Player or a PartyMember
         if (isEnemy)
         {
-            if (collider.CompareTag("Player"))
+            Debug.Log("OverworldBehavior OnTriggerEnter2D");
+            if (collider.CompareTag("Player") || collider.CompareTag("PartyMember"))
             {
+                Debug.Log("OverworldBehavior OnTriggerEnter2D Player");
                 Enemy enemy = GetComponent<Enemy>();
                 if (enemy.EnemyCombatPrefab != null)
                 {
-                    
+                    Debug.Log("OverworldBehavior OnTriggerEnter2D Enemy");
                     GameManager.GameManagerReference.SetPartyMemberList(PartyManager.Instance.PartyMemberList);
-
                     GameManager.GameManagerReference.SetEnemyObject(enemy.gameObject);
                     GameObject enemyPrefab = enemy.EnemyCombatPrefab;
                     GameManager.GameManagerReference.SetEnemyPrefab(enemyPrefab);
@@ -53,7 +55,6 @@ public class OverworldBehavior : MonoBehaviour
 
                     LastSceneName = SceneManager.GetActiveScene().name;
                     SceneManager.LoadScene("CombatUI");
-
                 }
                 else
                 {
@@ -61,19 +62,8 @@ public class OverworldBehavior : MonoBehaviour
                 }
             }
         }
-        
-        if (collider.CompareTag("Player"))
-        {
-            Debug.Log("Player has entered " + collider.name + " trigger... Loading CombatUI");
-            // (Optional) Show a UI prompt: "Press E to interact"
-        }
-        if (collider.CompareTag("NotWalkable")) // Assuming walls are tagged as "Wall"
-        {
-            Debug.Log("Wall collision detected");
-        }
     }
 
-    
 
 
     // This switch statement will set the current state of the NPC. And the Update function will handle the movement.
@@ -82,9 +72,11 @@ public class OverworldBehavior : MonoBehaviour
         {
             case OverworldState.CONTROLLED:
                 isEnemy = false;
+                gameObject.tag = "Player";      // This will trigger the OnTriggerEnter2D method for combat.
                 break;
             case OverworldState.FOLLOW:
                 isEnemy = false;
+                gameObject.tag = "PartyMember";
                 break;
             case OverworldState.IDLE:
                 isEnemy = false;
@@ -120,7 +112,6 @@ public class OverworldBehavior : MonoBehaviour
 
     public void Controlled()
     {
-        isEnemy = false;
         agent.enabled = false;
         // Main Camera follows the NPC
         Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
@@ -129,7 +120,6 @@ public class OverworldBehavior : MonoBehaviour
 
     public void Follow()
     {
-        isEnemy = false;
         GameObject PartyLeader = PartyManager.Instance.PartyMemberList[0].gameObject;
         if (PartyLeader == null) return;
 

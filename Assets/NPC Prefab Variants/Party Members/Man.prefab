@@ -14,10 +14,10 @@ GameObject:
   - component: {fileID: 6310863747025767029}
   - component: {fileID: 1230372379757820269}
   - component: {fileID: 6068947977338642778}
-  - component: {fileID: 2835400019395219296}
+  - component: {fileID: 7248091785612015149}
   - component: {fileID: 8904966200627716100}
   m_Layer: 0
-  m_Name: NPC_Prefab
+  m_Name: Man
   m_TagString: PartyMember
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -67,15 +67,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PartyMemberIndex: 0
-  Name: 
-  dialogueID: 0
+  Name: Man
+  dialogueID: 7
   Health: 0
-  MaxHealth: 0
+  MaxHealth: 100
   Initiative: 0
-  AvailableAttacks: []
+  AvailableAttacks:
+  - {fileID: 11400000, guid: 56200f48b9dbfa147ab23788b6cc1863, type: 2}
   Weaknesses_SO: []
   Resistances_SO: []
-  currentSpritePortait: {fileID: 0}
+  currentSpritePortait: {fileID: 21300000, guid: 8e0b8490f3c3f3e4bb188dab9ab7a472, type: 3}
 --- !u!114 &6310863747025767029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,7 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9809b64b0473a1a4688f3ab41fd06e4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Name: 
+  Name: Man
   EnemyCombatPrefab: {fileID: 0}
 --- !u!195 &1230372379757820269
 NavMeshAgent:
@@ -153,7 +154,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: f32ce90e45e5bdf4ebfe9e06e249f4e0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -164,8 +165,8 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!70 &2835400019395219296
-CapsuleCollider2D:
+--- !u!61 &7248091785612015149
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -196,9 +197,19 @@ CapsuleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.2, y: 0.2}
-  m_Direction: 0
+  m_Offset: {x: 0.0015030354, y: -0.28257036}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.57, y: 0.96}
+    newSize: {x: 0.2, y: 0.2}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.2571153, y: 0.31723666}
+  m_EdgeRadius: 0
 --- !u!50 &8904966200627716100
 Rigidbody2D:
   serializedVersion: 4

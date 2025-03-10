@@ -143,6 +143,7 @@ public class OverworldBehavior : MonoBehaviour
     public void Idle(){
     }
     public void Chase(){
+        isEnemy = true;
         if (PlayerController.Instance.playerCharacter != null){
             AI_Target = PlayerController.Instance.playerCharacter.transform;
         };

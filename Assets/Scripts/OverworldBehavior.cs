@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Security.Cryptography;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -20,6 +21,9 @@ public class OverworldBehavior : MonoBehaviour
 
     [SerializeField] Transform AI_Target;
     NavMeshAgent agent;
+    private static Queue<Vector2> positionHistory = new Queue<Vector2>();
+    private float recordInterval = 0.1f; // Record position every 0.1 seconds
+    private float lastRecordTime = 0f;
 
     void Start()
     {
@@ -115,6 +119,18 @@ public class OverworldBehavior : MonoBehaviour
         agent.enabled = false;
         // Main Camera follows the NPC
         Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
+
+        // Record position at intervals
+        if (Time.time - lastRecordTime >= recordInterval)
+        {
+            positionHistory.Enqueue(transform.position);
+            if (positionHistory.Count > 50) // Increased history size
+            {
+                positionHistory.Dequeue();
+            }
+            lastRecordTime = Time.time;
+            Debug.Log($"Recorded position {transform.position}, history size: {positionHistory.Count}");
+        }
     }
 
 
@@ -129,15 +145,10 @@ public class OverworldBehavior : MonoBehaviour
             return;
         }
 
+        // Make the NPC position equal to the last position in the positionHistory queue.
+        // and their index in the Queue is the same as their index in the PartyMemberList.
         int partyIndex = npc.PartyMemberIndex;
-        if (partyIndex <= 0) return;
-
-        GameObject npcToFollow = PartyManager.Instance.PartyMemberList[partyIndex - 1].gameObject;
-        float followDistance = 1f;
-        Vector3 directionToLeader = (npcToFollow.transform.position - transform.position).normalized;
-        Vector3 targetPosition = npcToFollow.transform.position - (directionToLeader * followDistance);
-
-        transform.position = Vector3.MoveTowards(transform.position, targetPosition, 8f * Time.deltaTime);
+        
     }
 
     public void Idle(){

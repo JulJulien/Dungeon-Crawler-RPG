@@ -34,9 +34,7 @@ public class CharacterSelect : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.H))
         {
-            Debug.Log("Hunter selected");
             SelectCharacter(Hunter);
-            Debug.Log("Hunter selected");
         }
         if (Input.GetKeyDown(KeyCode.J))
         {

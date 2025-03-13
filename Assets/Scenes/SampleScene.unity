@@ -340,6 +340,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &395148451 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7449941672558521177, guid: a905829ced94415478111ce5ac6a10ac, type: 3}
+  m_PrefabInstance: {fileID: 1249050138}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf6e99eb9bd9adb41bab910c705038ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &426823858
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -410,6 +421,17 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 8198464438124535933, guid: d2e0ed1d46363cd479a69b300387ddaa, type: 3}
   m_PrefabInstance: {fileID: 7046752848001257529}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &679960735 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3051885697607936705, guid: 56ddb9f1ebfdecc418a542ab27d0af1f, type: 3}
+  m_PrefabInstance: {fileID: 2097773036}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf6e99eb9bd9adb41bab910c705038ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &811075348
 GameObject:
   m_ObjectHideFlags: 0
@@ -551,6 +573,17 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1037812491 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4453784526399952632, guid: 60887bbb4edbd8a4eaf8e17024094014, type: 3}
+  m_PrefabInstance: {fileID: 426823858}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf6e99eb9bd9adb41bab910c705038ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1139208676
 GameObject:
   m_ObjectHideFlags: 0
@@ -698,6 +731,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1218376689}
   m_CullTransparentMesh: 1
+--- !u!114 &1242883315 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4137617277682585551, guid: b104dd0e901ea5c448d144279b279ef7, type: 3}
+  m_PrefabInstance: {fileID: 1282898690}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf6e99eb9bd9adb41bab910c705038ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1249050138
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1209,19 +1253,19 @@ PrefabInstance:
     - target: {fileID: 776887249546588820, guid: d2e0ed1d46363cd479a69b300387ddaa, type: 3}
       propertyPath: Man
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 395148451}
     - target: {fileID: 776887249546588820, guid: d2e0ed1d46363cd479a69b300387ddaa, type: 3}
       propertyPath: Girl
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1037812491}
     - target: {fileID: 776887249546588820, guid: d2e0ed1d46363cd479a69b300387ddaa, type: 3}
       propertyPath: Clown
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 679960735}
     - target: {fileID: 776887249546588820, guid: d2e0ed1d46363cd479a69b300387ddaa, type: 3}
       propertyPath: Hunter
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1242883315}
     - target: {fileID: 5630591198210705926, guid: d2e0ed1d46363cd479a69b300387ddaa, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1229,19 +1273,19 @@ PrefabInstance:
     - target: {fileID: 7044677939545395984, guid: d2e0ed1d46363cd479a69b300387ddaa, type: 3}
       propertyPath: Man
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 395148451}
     - target: {fileID: 7044677939545395984, guid: d2e0ed1d46363cd479a69b300387ddaa, type: 3}
       propertyPath: Girl
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1037812491}
     - target: {fileID: 7044677939545395984, guid: d2e0ed1d46363cd479a69b300387ddaa, type: 3}
       propertyPath: Clown
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 679960735}
     - target: {fileID: 7044677939545395984, guid: d2e0ed1d46363cd479a69b300387ddaa, type: 3}
       propertyPath: Hunter
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1242883315}
     - target: {fileID: 7925008156774324976, guid: d2e0ed1d46363cd479a69b300387ddaa, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.1763

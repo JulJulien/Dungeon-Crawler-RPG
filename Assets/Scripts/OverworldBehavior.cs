@@ -113,6 +113,7 @@ public class OverworldBehavior : MonoBehaviour
     public void Controlled()
     {
         agent.enabled = false;
+        this.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
         // Main Camera follows the NPC
         Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
     }

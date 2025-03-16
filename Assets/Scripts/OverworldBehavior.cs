@@ -6,14 +6,13 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.AI;
 
+
 // IDLE will be the default state for all NPCs. As long as it is first in this list of Enums. 
 public enum OverworldState { IDLE, CONTROLLED, FOLLOW, HOSTILECHASE, DEAD}
 public class OverworldBehavior : MonoBehaviour
 {
-
     // An NPC will only enter combat if there is an EnemyPrefab attatched in the Enemy.cs file. 
     // and if the NPC's isEnemy checkbox is set to true in the inspector.
-
     public GameObject PartyLeader;
     public int record;
     public int moveSpeed;
@@ -30,24 +29,18 @@ public class OverworldBehavior : MonoBehaviour
     float deltaX;
     float deltaY;
 
-    void Awake()
-    {
+    void Awake(){
         pos_x = new List<float>(new float[array_size]);
         pos_y = new List<float>(new float[array_size]);
     }
 
-    void Start()
-    {
+    void Start(){
         agent = GetComponent<NavMeshAgent>();
         agent.updateRotation = false;
         agent.updateUpAxis = false;
-
     }
-
-    // Update is called once per frame
     // When Player or PartyMember collides with an Enemy, the Enemy will enter combat.
-    private void OnTriggerEnter2D(Collider2D collider)
-    {
+    private void OnTriggerEnter2D(Collider2D collider){
         // Check if the Enemy collided with the Player or a PartyMember
         if (isEnemy)
         {
@@ -71,20 +64,14 @@ public class OverworldBehavior : MonoBehaviour
                     LastSceneName = SceneManager.GetActiveScene().name;
                     SceneManager.LoadScene("CombatUI");
                 }
-                else
-                {
-                    Debug.LogWarning("Missing Enemy Prefab");
-                }
+                else{Debug.LogWarning("Missing Enemy Prefab");}
             }
         }
     }
-
-
-
     // This switch statement will set the current state of the NPC. And the Update function will handle the movement.
     public void SetOverworldState(OverworldState currentState){
         switch (currentState)
-        {
+        {   
             case OverworldState.CONTROLLED:
                 isEnemy = false;
                 gameObject.tag = "Player";      // This will trigger the OnTriggerEnter2D method for combat.
@@ -112,7 +99,6 @@ public class OverworldBehavior : MonoBehaviour
                 break;
         }  
     }
-
     // Movement will be updated every frame.
     private void Update()
     {
@@ -132,7 +118,6 @@ public class OverworldBehavior : MonoBehaviour
                 break;
         }
     }
-
     public void Controlled()
     {
         agent.enabled = false;
@@ -157,10 +142,7 @@ public class OverworldBehavior : MonoBehaviour
             previousX = transform.position.x;
             previousY = transform.position.y;
         }
-
     }
-
-
     public void Follow()
     {
         GameObject PartyLeader = PartyManager.Instance.PartyMemberList[0].gameObject;
@@ -168,21 +150,15 @@ public class OverworldBehavior : MonoBehaviour
         float xTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_x[record];
         float yTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_y[record];
 
-        // if the target position is occupied by another NPC in the PartyList, then move to the next position in the trail array.   
+        // if the target position is occupied by another NPC in the PartyList, then dont move there.   
         foreach(NPC i in PartyManager.Instance.PartyMemberList){
             if (i.gameObject.transform.position == new Vector3(xTarget, yTarget, transform.position.z)){
-                xTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_x[record+1];
-                yTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_y[record+1];
-                transform.position = new Vector3(xTarget, yTarget, transform.position.z);
-            }
+                return;}
             // if the target position is not occupied, then move to the target position
             else transform.position = new Vector3(xTarget, yTarget, transform.position.z);
         }
-        
     }
-
-    public void Idle(){
-    }
+    public void Idle(){}
     public void Chase(){
         isEnemy = true;
         if (PlayerController.Instance.playerCharacter != null){
@@ -190,6 +166,5 @@ public class OverworldBehavior : MonoBehaviour
         };
         agent.SetDestination(AI_Target.position);
     }
-
 }
     

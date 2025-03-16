@@ -31,72 +31,27 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void Start(){
-        if (NPC_Rigidbody != null) {
-            SetupRigidbody();
-        }
-    }
-
-    private void SetupRigidbody() {
-        NPC_Rigidbody.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-        NPC_Rigidbody.freezeRotation = true;
-        NPC_Rigidbody.gravityScale = 0f;
-        NPC_Rigidbody.constraints = RigidbodyConstraints2D.FreezeRotation;
-
-        // Get all BoxCollider2D components on the NPC
-        BoxCollider2D[] colliders = playerCharacter.GetComponents<BoxCollider2D>();
-        
-        // If we only have one collider, create a second one for triggers
-        if (colliders.Length == 1) {
-            BoxCollider2D physicsCollider = colliders[0];
-            physicsCollider.isTrigger = false; // For wall collisions
-
-            // Add a second collider for combat triggers
-            BoxCollider2D triggerCollider = playerCharacter.gameObject.AddComponent<BoxCollider2D>();
-            triggerCollider.isTrigger = true;
-            triggerCollider.size = physicsCollider.size; // Match the size of the physical collider
-            triggerCollider.offset = physicsCollider.offset;
-        }
-        // If we already have multiple colliders, ensure one is trigger and one isn't
-        else if (colliders.Length >= 2) {
-            colliders[0].isTrigger = false; // For wall collisions
-            colliders[1].isTrigger = true;  // For combat triggers
-        }
-    }
-
     // Update TakeControlOfNPC method
     public void TakeControlOfNPC(NPC npcToControl)
     {
-        if (npcToControl == null){
-            Debug.LogWarning("NPC to control is null");
-            return;
-        } 
-
-        // If we're already controlling an NPC, return control first
-        if (playerCharacter != null)
-        {
-            ReturnToPlayerControl();
-        }
-
         // Switch control to new NPC
         playerCharacter = npcToControl;
-        // Get the Rigidbody2D component from the NPC for Movement
-        NPC_Rigidbody = playerCharacter.GetComponent<Rigidbody2D>();
-        SetupRigidbody();
+
         transform.position = npcToControl.transform.position;
         npcToControl.transform.SetParent(transform);
 
         OverworldBehavior behavior = playerCharacter.GetComponent<OverworldBehavior>();
+        PartyManager.Instance.PartyMemberList.Add(playerCharacter);
+        Debug.Log("Added NPC to party: " + playerCharacter.Name);
+
         if (behavior != null){
             Debug.Log("Setting NPC to CONTROLLED state");
             behavior.currentState = OverworldState.CONTROLLED;
+            behavior.SetOverworldState(OverworldState.CONTROLLED);
         }
-        if (PartyManager.Instance != null){
-            PartyManager.Instance.PartyMemberList.Add(playerCharacter);
-            Debug.Log("Added NPC to party: " + playerCharacter.Name);
-        }
-
+        
         canMove = true;
+        
         Debug.Log($"Now controlling: {npcToControl.Name}");
     }
 
@@ -143,11 +98,11 @@ public class PlayerController : MonoBehaviour
 
     public void MoveNPC(Vector2 direction){
         if (direction == Vector2.zero) {
-            NPC_Rigidbody.velocity = Vector2.zero;
+            playerCharacter.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
             return;
         }
 
-        Vector2 newPosition = NPC_Rigidbody.position + direction * moveSpeed * Time.fixedDeltaTime;
-        NPC_Rigidbody.MovePosition(newPosition);
+        Vector2 newPosition = playerCharacter.GetComponent<Rigidbody2D>().position + direction * moveSpeed * Time.fixedDeltaTime;
+        playerCharacter.GetComponent<Rigidbody2D>().MovePosition(newPosition);
     }
 }

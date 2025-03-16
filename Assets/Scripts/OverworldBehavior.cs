@@ -13,13 +13,28 @@ public class OverworldBehavior : MonoBehaviour
 
     // An NPC will only enter combat if there is an EnemyPrefab attatched in the Enemy.cs file. 
     // and if the NPC's isEnemy checkbox is set to true in the inspector.
+
+    public GameObject PartyLeader;
+    public int record;
     public int moveSpeed;
     [ReadOnly]public bool isEnemy;
     public OverworldState currentState;
     [ReadOnly] public static string LastSceneName;
-
     [SerializeField] Transform AI_Target;
     NavMeshAgent agent;
+    int array_size = 40; // amount of positions to record
+    public List<float> pos_x;
+    public List<float> pos_y;
+    private float previousX;
+    private float previousY;
+    float deltaX;
+    float deltaY;
+
+    void Awake()
+    {
+        pos_x = new List<float>(new float[array_size]);
+        pos_y = new List<float>(new float[array_size]);
+    }
 
     void Start()
     {
@@ -73,9 +88,17 @@ public class OverworldBehavior : MonoBehaviour
             case OverworldState.CONTROLLED:
                 isEnemy = false;
                 gameObject.tag = "Player";      // This will trigger the OnTriggerEnter2D method for combat.
+                for (var i = array_size - 1; i > 0; i--){
+                    Debug.Log("OverworldBehavior SetOverworldState pos_x[" + i + "] = " + transform.position.x);
+                    pos_x[i] = transform.position.x;
+                    pos_y[i] = transform.position.y;
+                }
+                PartyLeader = PartyManager.Instance.PartyMemberList[0].gameObject;
                 break;
             case OverworldState.FOLLOW:
                 isEnemy = false;
+                this.GetComponent<Rigidbody2D>().simulated = false;
+                record = PartyManager.Instance.PartyMemberList.IndexOf(GetComponent<NPC>())*10;
                 gameObject.tag = "PartyMember";
                 break;
             case OverworldState.IDLE:
@@ -116,29 +139,46 @@ public class OverworldBehavior : MonoBehaviour
         this.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
         // Main Camera follows the NPC
         Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
+
+        deltaX = transform.position.x - previousX;
+        deltaY = transform.position.y - previousY;
+
+        // Then check if the object has moved
+        if (deltaX != 0 || deltaY != 0) {
+            // Shift the trail array
+            for (var i = array_size - 1; i > 0; i--) {
+                pos_x[i] = pos_x[i - 1];
+                pos_y[i] = pos_y[i - 1];
+            }
+            pos_x[0] = transform.position.x;
+            pos_y[0] = transform.position.y;
+
+            // Update previous positions to the current ones
+            previousX = transform.position.x;
+            previousY = transform.position.y;
+        }
+
     }
 
 
     public void Follow()
     {
         GameObject PartyLeader = PartyManager.Instance.PartyMemberList[0].gameObject;
-        if (PartyLeader == null) return;
+        
+        float xTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_x[record];
+        float yTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_y[record];
 
-        NPC npc = GetComponent<NPC>();
-        if (npc == null || !PartyManager.Instance.PartyMemberList.Contains(npc)){
-            Debug.LogWarning("NPC is not in the party");
-            return;
+        // if the target position is occupied by another NPC in the PartyList, then move to the next position in the trail array.   
+        foreach(NPC i in PartyManager.Instance.PartyMemberList){
+            if (i.gameObject.transform.position == new Vector3(xTarget, yTarget, transform.position.z)){
+                xTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_x[record+1];
+                yTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_y[record+1];
+                transform.position = new Vector3(xTarget, yTarget, transform.position.z);
+            }
+            // if the target position is not occupied, then move to the target position
+            else transform.position = new Vector3(xTarget, yTarget, transform.position.z);
         }
-
-        int partyIndex = npc.PartyMemberIndex;
-        if (partyIndex <= 0) return;
-
-        GameObject npcToFollow = PartyManager.Instance.PartyMemberList[partyIndex - 1].gameObject;
-        float followDistance = 1f;
-        Vector3 directionToLeader = (npcToFollow.transform.position - transform.position).normalized;
-        Vector3 targetPosition = npcToFollow.transform.position - (directionToLeader * followDistance);
-
-        transform.position = Vector3.MoveTowards(transform.position, targetPosition, 8f * Time.deltaTime);
+        
     }
 
     public void Idle(){

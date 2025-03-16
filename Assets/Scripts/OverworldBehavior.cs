@@ -6,7 +6,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.AI;
 
-
 // IDLE will be the default state for all NPCs. As long as it is first in this list of Enums. 
 public enum OverworldState { IDLE, CONTROLLED, FOLLOW, HOSTILECHASE, DEAD}
 public class OverworldBehavior : MonoBehaviour
@@ -73,20 +72,10 @@ public class OverworldBehavior : MonoBehaviour
         switch (currentState)
         {   
             case OverworldState.CONTROLLED:
-                isEnemy = false;
-                gameObject.tag = "Player";      // This will trigger the OnTriggerEnter2D method for combat.
-                for (var i = array_size - 1; i > 0; i--){
-                    Debug.Log("OverworldBehavior SetOverworldState pos_x[" + i + "] = " + transform.position.x);
-                    pos_x[i] = transform.position.x;
-                    pos_y[i] = transform.position.y;
-                }
-                PartyLeader = PartyManager.Instance.PartyMemberList[0].gameObject;
+                Controlled();
                 break;
             case OverworldState.FOLLOW:
-                isEnemy = false;
-                this.GetComponent<Rigidbody2D>().simulated = false;
-                record = PartyManager.Instance.PartyMemberList.IndexOf(GetComponent<NPC>())*10;
-                gameObject.tag = "PartyMember";
+                Follow();
                 break;
             case OverworldState.IDLE:
                 isEnemy = false;
@@ -105,20 +94,14 @@ public class OverworldBehavior : MonoBehaviour
         // Update the camera position to follow the object while keeping Z at -10
         switch(currentState){
             case OverworldState.CONTROLLED:
-                Controlled();
-                break;
-            case OverworldState.FOLLOW:
-                Follow();
-                break;
-            case OverworldState.IDLE:
-                Idle();
+                ControlledUpdate();
                 break;
             case OverworldState.HOSTILECHASE:
-                Chase();
+                ChaseUpdate();
                 break;
         }
     }
-    public void Controlled()
+    public void ControlledUpdate()
     {
         agent.enabled = false;
         this.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
@@ -142,24 +125,42 @@ public class OverworldBehavior : MonoBehaviour
             previousX = transform.position.x;
             previousY = transform.position.y;
         }
-    }
-    public void Follow()
-    {
-        GameObject PartyLeader = PartyManager.Instance.PartyMemberList[0].gameObject;
-        
-        float xTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_x[record];
-        float yTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_y[record];
 
-        // if the target position is occupied by another NPC in the PartyList, then dont move there.   
-        foreach(NPC i in PartyManager.Instance.PartyMemberList){
-            if (i.gameObject.transform.position == new Vector3(xTarget, yTarget, transform.position.z)){
-                return;}
-            // if the target position is not occupied, then move to the target position
-            else transform.position = new Vector3(xTarget, yTarget, transform.position.z);
+        foreach(NPC Follower in PartyManager.Instance.PartyMemberList){
+            if(Follower == PartyManager.Instance.PartyMemberList[0])continue;
+            else{
+                float xTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_x[Follower.GetComponent<NPC>().PartyMemberIndex * 10];
+                float yTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_y[Follower.GetComponent<NPC>().PartyMemberIndex * 10];
+
+                Follower.transform.position = new Vector3(xTarget, yTarget, transform.position.z);
+            }
         }
     }
-    public void Idle(){}
-    public void Chase(){
+
+    public void Controlled(){
+        isEnemy = false;
+        gameObject.tag = "Player"; 
+        // Set the Position Array values to the current position of the NPC.
+        for (var i = array_size - 1; i > 0; i--){
+            Debug.Log("OverworldBehavior SetOverworldState pos_x[" + i + "] = " + transform.position.x);
+            pos_x[i] = transform.position.x;
+            pos_y[i] = transform.position.y;
+        }
+        PartyLeader = PartyManager.Instance.PartyMemberList[0].gameObject;
+    }
+    public void Follow(){
+        isEnemy = false;
+        this.GetComponent<Rigidbody2D>().simulated = false;
+        GetComponent<Rigidbody2D>().interpolation = RigidbodyInterpolation2D.Extrapolate;
+        gameObject.tag = "PartyMember";
+    }
+
+    public void Idle(){
+        isEnemy = false;
+        // remove party member tag
+        gameObject.tag = "";
+    }
+    public void ChaseUpdate(){
         isEnemy = true;
         if (PlayerController.Instance.playerCharacter != null){
             AI_Target = PlayerController.Instance.playerCharacter.transform;

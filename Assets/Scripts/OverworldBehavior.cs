@@ -162,6 +162,7 @@ public class OverworldBehavior : MonoBehaviour
     }
     public void ChaseUpdate(){
         isEnemy = true;
+        this.GetComponent<BoxCollider2D>().isTrigger = true;
         if (PlayerController.Instance.playerCharacter != null){
             AI_Target = PlayerController.Instance.playerCharacter.transform;
         };

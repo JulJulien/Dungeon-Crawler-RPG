@@ -223,10 +223,6 @@ public class BattleSystem : MonoBehaviour
     }
 
     #endregion
-    
-    
-
-    
     /* 
     If an NPC is next in the list, Set the state to PARTYTURN
     If an EnemyComponent is next in the list, Set the state to ENEMYTURN
@@ -304,8 +300,6 @@ public class BattleSystem : MonoBehaviour
         }
     }
     #endregion
-    
-    
     /*
     All PARTYTURN does is set the UI for the party member whose turn it is.
     From there, the player will select an action and the buttons will set the next state.
@@ -358,15 +352,12 @@ public class BattleSystem : MonoBehaviour
     }
 
     #endregion
-    
-
-
-
-
     /*
     ENEMYTURN selects a random PartyMember as the target and a random attack from the current enemy component.
     It then applies damage to the target and checks if all party members are defeated.
     */
+
+
     #region ENEMYTURN
     private NPC SelectPartyMemberTarget()
     {
@@ -404,6 +395,16 @@ public class BattleSystem : MonoBehaviour
 
         currentEnemyComponentTurn.StartFlashEffect();
         target.Health -= attack.baseDamage;
+
+        // get the party member button that corresponds to the target and decrease thier healthbar
+        foreach (var button in combatUI.partyMemberButtons)
+        {
+            if (button.GetComponent<PartyMemberButton>().NPC_PartyMemberStored == target.gameObject)
+            {
+                button.GetComponentInChildren<Slider>().value = target.Health;
+                break;
+            }
+        }
         
         // Wait for both animations to complete
         yield return StartCoroutine(combatUI.ShakeAndFlickerPartyMemberButton(target, attack.baseDamage));
@@ -507,6 +508,7 @@ public class BattleSystem : MonoBehaviour
         
         // Apply damage
         enemyComponent.CurrentHealth -= attack.baseDamage;
+        
         combatUI.DescriptionText.text = $"{enemyComponent.Name} took {attack.baseDamage} damage from {attack.attackName}. {enemyComponent.Name} has {enemyComponent.CurrentHealth} left.";
         Debug.Log($"{enemyComponent.Name} took {attack.baseDamage} damage from {attack.name}. {enemyComponent.Name} has {enemyComponent.CurrentHealth} left.");
         
@@ -527,6 +529,7 @@ public class BattleSystem : MonoBehaviour
         }
         else 
         {
+            Not_SelectableEnemyComponents();
             enemyComponent.TakeDamageEffect();
             yield return new WaitForSeconds(1.0f);
         }
@@ -668,9 +671,9 @@ public class BattleSystem : MonoBehaviour
         return false;
     }
     #endregion
-    
 
-    
+
+
 
 
 
@@ -763,6 +766,8 @@ public class BattleSystem : MonoBehaviour
 
 
 
+
+
     #region DIALOGUE
     public void Talk()
     {
@@ -781,6 +786,11 @@ public class BattleSystem : MonoBehaviour
         SetState(BattleState.DIALOGUE);
     }
     #endregion
+
+
+
+
+
 
     #region VICTORY
     public void SetIsEnemy(NPC enemy){

@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.AI;
 
 // IDLE will be the default state for all NPCs. As long as it is first in this list of Enums. 
-public enum OverworldState { IDLE, CONTROLLED, FOLLOW, HOSTILECHASE, DEAD}
+public enum OverworldState { IDLE,IDLEHOSTILE, CONTROLLED, FOLLOW, HOSTILECHASE, DEAD}
 public class OverworldBehavior : MonoBehaviour
 {
     // An NPC will only enter combat if there is an EnemyPrefab attatched in the Enemy.cs file. 
@@ -80,6 +80,9 @@ public class OverworldBehavior : MonoBehaviour
             case OverworldState.IDLE:
                 isEnemy = false;
                 break;
+            case OverworldState.IDLEHOSTILE:
+                IdleHostileUpdate();
+                break;
             case OverworldState.HOSTILECHASE:
                 isEnemy = true;
                 break;
@@ -95,6 +98,9 @@ public class OverworldBehavior : MonoBehaviour
         switch(currentState){
             case OverworldState.CONTROLLED:
                 ControlledUpdate();
+                break;
+            case OverworldState.IDLEHOSTILE:
+                IdleHostileUpdate();
                 break;
             case OverworldState.HOSTILECHASE:
                 ChaseUpdate();
@@ -129,7 +135,7 @@ public class OverworldBehavior : MonoBehaviour
         foreach(NPC Follower in PartyManager.Instance.PartyMemberList){
             if(Follower == PartyManager.Instance.PartyMemberList[0])continue;
             else{
-                float xTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_x[Follower.GetComponent<NPC>().PartyMemberIndex * 10];
+                  float xTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_x[Follower.GetComponent<NPC>().PartyMemberIndex * 10];
                 float yTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_y[Follower.GetComponent<NPC>().PartyMemberIndex * 10];
 
                 Follower.transform.position = new Vector3(xTarget, yTarget, transform.position.z);
@@ -159,6 +165,11 @@ public class OverworldBehavior : MonoBehaviour
         isEnemy = false;
         // remove party member tag
         gameObject.tag = "";
+    }
+    public void IdleHostileUpdate(){
+        this.GetComponent<BoxCollider2D>().isTrigger = true;
+        isEnemy = true;
+        gameObject.tag = "Enemy";
     }
     public void ChaseUpdate(){
         isEnemy = true;

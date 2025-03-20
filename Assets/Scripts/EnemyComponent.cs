@@ -32,6 +32,7 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public string Name;
     public float MaxHealth;
     public float CurrentHealth;
+    public int TurnIndex;
     public bool HasTurn;
     public int Initiative;
     public bool isHead;
@@ -46,23 +47,23 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        // if the component is not selectable, don't show the name or blink.
         if (canHover == false){
             componentImage.color = originalColor;
             return;
         }
-        componentNameText.GetComponent<Text>().text = Name;
-        if (blinkCoroutine == null){
-            blinkCoroutine = StartCoroutine(BlinkingEffect());
+        // if the component is selectable, show the name and blink.
+        else{
+            componentNameText.GetComponent<Text>().text = Name;
+            if (blinkCoroutine == null){
+                blinkCoroutine = StartCoroutine(BlinkingEffect());
+            }
         }
     }
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (canHover == false){
-            componentImage.color = originalColor;
-            return;
-        }
-
         componentImage.color = originalColor;
+
         if (blinkCoroutine != null){
             StopCoroutine(blinkCoroutine);
             blinkCoroutine = null;

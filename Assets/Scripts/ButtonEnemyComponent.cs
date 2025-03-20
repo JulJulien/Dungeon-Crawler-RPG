@@ -21,10 +21,11 @@ public class ButtonEnemyComponent : MonoBehaviour
     }
  
     public void OnComponentSelect(){
+        GetComponentInParent<EnemyComponent>().canHover = false;
+        BattleSystemReference.Not_SelectableEnemyComponents();
         BattleSystem.SelectedEnemyComponent = GetComponentInParent<EnemyComponent>();
         Debug.Log($"SelectedEnemyComponent= {BattleSystem.SelectedEnemyComponent}");   
 
         BattleSystemReference.SetState(BattleState.APPLYEFFECTS);
     }
-    
 }

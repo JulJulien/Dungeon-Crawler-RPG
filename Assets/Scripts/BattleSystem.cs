@@ -16,7 +16,6 @@ public class BattleSystem : MonoBehaviour
     public CombatUI combatUI;
     public PartyMemberButton PartyMemberButtonReference;
     public PartyManager PartyManagerReference;
-
     public NPC _currentNPC;
     public Enemy EnemyReference;
     public EnemyComponentManager EnemyComponentManager;
@@ -55,11 +54,12 @@ public class BattleSystem : MonoBehaviour
                 CreateTurnList();                           // Creates a list of NPCs and EnemyComponents based on their initiative
                 combatUI.SetUpPartyMemberButtons(PartyMemberTurnList);  // Set up party member buttons dynamically
                 CheckStatusEffect();
-                break;
+                break;  
             case BattleState.EDITTURNLIST:
                 Debug.Log("BattleState.EDITTURNLIST");
                 break;
             case BattleState.READTURNLIST:
+                Not_SelectableEnemyComponents();
                 Debug.Log("BattleState.READTURNLIST");
                 ReadTurnList();                             // Reads the turn list and SetsState to PartyTurn or EnemyTurn
                 break;
@@ -70,16 +70,8 @@ public class BattleSystem : MonoBehaviour
                 break;
             case BattleState.APPLYEFFECTS:
                 Debug.Log("BattleState.APPLYEFFECTS");
-                if (SelectedAttack != null && SelectedEnemyComponent != null)
-                {
-                    var targets = new List<EnemyComponent> { SelectedEnemyComponent };
-                    StartCoroutine(ApplyEffectsSequence(SelectedAttack, targets));
-                }
-                else
-                {
-                    Debug.LogError("Cannot apply effects: Attack or target is null");
-                    SetState(BattleState.READTURNLIST);
-                }
+                var targets = new List<EnemyComponent> { SelectedEnemyComponent };
+                StartCoroutine(ApplyEffectsSequence(SelectedAttack, targets));
                 break;
             case BattleState.ENEMYTURN:
                 Debug.Log("BattleState.ENEMYTURN");
@@ -279,6 +271,15 @@ public class BattleSystem : MonoBehaviour
         // Ensure current index is valid
         currentTurnIndex = Mathf.Clamp(currentTurnIndex, 0, TurnOrderList.Count - 1);
         
+        // Assign turn indices to all entities in the turn order
+        for (int i = 0; i < TurnOrderList.Count; i++)
+        {
+            if (TurnOrderList[i] is EnemyComponent enemyComponent)
+            {
+                enemyComponent.TurnIndex = i;
+            }
+        }
+        
         // Get current entity and process turn
         var currentEntity = TurnOrderList[currentTurnIndex];
 
@@ -345,10 +346,8 @@ public class BattleSystem : MonoBehaviour
         combatUI.Panel_PartyMemberChoices.SetActive(true);
         combatUI.Panel_PartySelect.SetActive(false);
         combatUI.Panel_AttackSelect.SetActive(false);
-
-        // Increment turn index and wrap around if needed
-        currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
         
+        // Remove the turn index increment from here - it should only happen after an action is taken
     }
 
     #endregion
@@ -374,25 +373,13 @@ public class BattleSystem : MonoBehaviour
         int randomIndex = Random.Range(0, validTargets.Count);
         return validTargets[randomIndex];
     }
-    private AttackSO GetComponentAttack(EnemyComponent component)
-    {
-        if (component == null){Debug.LogError("Component is null");}
-        if (component.AttackList_SO == null){Debug.LogError("Component has no attacks available!");}
-        if (component.AttackList_SO.Count == 0){Debug.LogError("Component has no attacks available!");}
-        if (component == null || component.AttackList_SO == null || component.AttackList_SO.Count == 0)
-        {
-            return null;
-        }
-
+    private AttackSO GetComponentAttack(EnemyComponent component){
         // Select random attack from component's attack list
         int randomIndex = Random.Range(0, component.AttackList_SO.Count);
         return component.AttackList_SO[randomIndex];
-    }
+    }   
     private IEnumerator DamagePartyMember(NPC target, AttackSO attack)
     {
-        Not_SelectableEnemyComponents();
-        if (target == null || attack == null) yield break;
-
         currentEnemyComponentTurn.StartFlashEffect();
         target.Health -= attack.baseDamage;
 
@@ -409,7 +396,7 @@ public class BattleSystem : MonoBehaviour
         // Wait for both animations to complete
         yield return StartCoroutine(combatUI.ShakeAndFlickerPartyMemberButton(target, attack.baseDamage));
 
-        // Increment turn index after attack is complete
+        // Only increment turn index after the entire sequence is complete
         currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
         SetState(BattleState.READTURNLIST);
     }
@@ -417,21 +404,10 @@ public class BattleSystem : MonoBehaviour
     {
         Debug.Log($"EnemyComponentAttack - Current Index: {currentTurnIndex}");
         
-        // Verify we have a valid enemy component
-        if (currentEnemyComponentTurn == null)
-        {
-            var currentEntity = TurnOrderList[currentTurnIndex];
-            if (currentEntity is EnemyComponent enemyComponent)
-            {
-                currentEnemyComponentTurn = enemyComponent;
-                Debug.Log($"Set current enemy component to {currentEnemyComponentTurn.Name}");
-            }
-            else
-            {
-                Debug.LogError($"Expected EnemyComponent but got {currentEntity.GetType()} at index {currentTurnIndex}");
-                SetState(BattleState.READTURNLIST);
-                return;
-            }
+        var currentEntity = TurnOrderList[currentTurnIndex];
+        if (currentEntity is EnemyComponent enemyComponent) {
+            currentEnemyComponentTurn = enemyComponent;
+            Debug.Log($"Set current enemy component to {currentEnemyComponentTurn.Name}");
         }
 
         // Verify the enemy is still alive
@@ -469,7 +445,7 @@ public class BattleSystem : MonoBehaviour
             SetState(BattleState.READTURNLIST);
         }
     }
-#endregion
+    #endregion
 
 
 
@@ -539,29 +515,19 @@ public class BattleSystem : MonoBehaviour
         SetState(BattleState.READTURNLIST);
     }
 
-
     public void SelectableEnemyComponents(){
         // for each bodypart in EnemyComponet make its button pressable.
         foreach (EnemyComponent bodypart in EnemyComponentManager.AllComponents){
-            Button button = bodypart.GetComponent<Button>();
-            if (button != null)
-            {
-                button.interactable = true; // Make the button selectable
-            }
+            bodypart.canHover = true;
+            bodypart.GetComponent<Button>().interactable = true; // Make the button selectable
         };
     }
 
     public void Not_SelectableEnemyComponents(){
         // for each bodypart in EnemyComponet make its button not pressable.
-        foreach (var bodypart in EnemyComponentManager.AllComponents){
-            Button button = bodypart.GetComponent<Button>();
-            if (button != null)
-            {
-                button.interactable = false; // Make the button not selectable
-            }
-            foreach (var enemyComponent in EnemyComponentManager.AllComponents){
+        foreach (var enemyComponent in EnemyComponentManager.AllComponents){
             enemyComponent.canHover = false;
-            };
+            enemyComponent.GetComponent<Button>().interactable = false;
         };
 
     }
@@ -635,8 +601,6 @@ public class BattleSystem : MonoBehaviour
             target.TakeDamageEffect();
         }
     }
-
-
 
     private void ApplyStatusEffects(EnemyComponent target, AttackSO attack)
     {

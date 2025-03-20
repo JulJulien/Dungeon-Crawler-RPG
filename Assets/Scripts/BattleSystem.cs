@@ -16,7 +16,6 @@ public class BattleSystem : MonoBehaviour
     public CombatUI combatUI;
     public PartyMemberButton PartyMemberButtonReference;
     public PartyManager PartyManagerReference;
-
     public NPC _currentNPC;
     public Enemy EnemyReference;
     public EnemyComponentManager EnemyComponentManager;
@@ -55,11 +54,12 @@ public class BattleSystem : MonoBehaviour
                 CreateTurnList();                           // Creates a list of NPCs and EnemyComponents based on their initiative
                 combatUI.SetUpPartyMemberButtons(PartyMemberTurnList);  // Set up party member buttons dynamically
                 CheckStatusEffect();
-                break;
+                break;  
             case BattleState.EDITTURNLIST:
                 Debug.Log("BattleState.EDITTURNLIST");
                 break;
             case BattleState.READTURNLIST:
+                Not_SelectableEnemyComponents();
                 Debug.Log("BattleState.READTURNLIST");
                 ReadTurnList();                             // Reads the turn list and SetsState to PartyTurn or EnemyTurn
                 break;
@@ -70,21 +70,13 @@ public class BattleSystem : MonoBehaviour
                 break;
             case BattleState.APPLYEFFECTS:
                 Debug.Log("BattleState.APPLYEFFECTS");
-                if (SelectedAttack != null && SelectedEnemyComponent != null)
-                {
-                    var targets = new List<EnemyComponent> { SelectedEnemyComponent };
-                    StartCoroutine(ApplyEffectsSequence(SelectedAttack, targets));
-                }
-                else
-                {
-                    Debug.LogError("Cannot apply effects: Attack or target is null");
-                    SetState(BattleState.READTURNLIST);
-                }
+                var targets = new List<EnemyComponent> { SelectedEnemyComponent };
+                StartCoroutine(ApplyEffectsSequence(SelectedAttack, targets));
                 break;
             case BattleState.ENEMYTURN:
                 Debug.Log("BattleState.ENEMYTURN");
                 combatUI.ShowPartyMembers();                 // Displays PartyMemberButtons panel (removes player choices during enemy turn)
-                Invoke("EnemyComponentAttack", 6f);         // Starts Enemies turn after 2 seconds of looking at the Party Members
+                Invoke("EnemyComponentAttack", 0.1f);       // Starts Enemies turn after 1 seconds of looking at the Party Members
                 break;
             case BattleState.PMATTACK:
                 Debug.Log("BattleState.PMATTACK");
@@ -223,10 +215,6 @@ public class BattleSystem : MonoBehaviour
     }
 
     #endregion
-    
-    
-
-    
     /* 
     If an NPC is next in the list, Set the state to PARTYTURN
     If an EnemyComponent is next in the list, Set the state to ENEMYTURN
@@ -283,6 +271,15 @@ public class BattleSystem : MonoBehaviour
         // Ensure current index is valid
         currentTurnIndex = Mathf.Clamp(currentTurnIndex, 0, TurnOrderList.Count - 1);
         
+        // Assign turn indices to all entities in the turn order
+        for (int i = 0; i < TurnOrderList.Count; i++)
+        {
+            if (TurnOrderList[i] is EnemyComponent enemyComponent)
+            {
+                enemyComponent.TurnIndex = i;
+            }
+        }
+        
         // Get current entity and process turn
         var currentEntity = TurnOrderList[currentTurnIndex];
 
@@ -304,8 +301,6 @@ public class BattleSystem : MonoBehaviour
         }
     }
     #endregion
-    
-    
     /*
     All PARTYTURN does is set the UI for the party member whose turn it is.
     From there, the player will select an action and the buttons will set the next state.
@@ -351,22 +346,17 @@ public class BattleSystem : MonoBehaviour
         combatUI.Panel_PartyMemberChoices.SetActive(true);
         combatUI.Panel_PartySelect.SetActive(false);
         combatUI.Panel_AttackSelect.SetActive(false);
-
-        // Increment turn index and wrap around if needed
-        currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
         
+        // Remove the turn index increment from here - it should only happen after an action is taken
     }
 
     #endregion
-    
-
-
-
-
     /*
     ENEMYTURN selects a random PartyMember as the target and a random attack from the current enemy component.
     It then applies damage to the target and checks if all party members are defeated.
     */
+
+
     #region ENEMYTURN
     private NPC SelectPartyMemberTarget()
     {
@@ -383,92 +373,86 @@ public class BattleSystem : MonoBehaviour
         int randomIndex = Random.Range(0, validTargets.Count);
         return validTargets[randomIndex];
     }
-    private AttackSO GetComponentAttack(EnemyComponent component)
-    {
-        if (component == null){Debug.LogError("Component is null");}
-        if (component.AttackList_SO == null){Debug.LogError("Component has no attacks available!");}
-        if (component.AttackList_SO.Count == 0){Debug.LogError("Component has no attacks available!");}
-        if (component == null || component.AttackList_SO == null || component.AttackList_SO.Count == 0)
-        {
-            return null;
-        }
-
+    public AttackSO GetComponentAttack(EnemyComponent component){
         // Select random attack from component's attack list
         int randomIndex = Random.Range(0, component.AttackList_SO.Count);
         return component.AttackList_SO[randomIndex];
-    }
+    }   
     private IEnumerator DamagePartyMember(NPC target, AttackSO attack)
     {
-        Not_SelectableEnemyComponents();
-        if (target == null || attack == null) yield break;
-
-        currentEnemyComponentTurn.StartFlashEffect();
         target.Health -= attack.baseDamage;
+
+        // get the party member button that corresponds to the target and decrease thier healthbar
+        foreach (var button in combatUI.partyMemberButtons)
+        {
+            if (button.GetComponent<PartyMemberButton>().NPC_PartyMemberStored == target.gameObject)
+            {
+                button.GetComponentInChildren<Slider>().value = target.Health;
+                break;
+            }
+        }
         
         // Wait for both animations to complete
         yield return StartCoroutine(combatUI.ShakeAndFlickerPartyMemberButton(target, attack.baseDamage));
 
-        // Increment turn index after attack is complete
+        // Only increment turn index after the entire sequence is complete
         currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
         SetState(BattleState.READTURNLIST);
     }
-    void EnemyComponentAttack()
+    public void EnemyComponentAttack()
     {
         Debug.Log($"EnemyComponentAttack - Current Index: {currentTurnIndex}");
         
-        // Verify we have a valid enemy component
-        if (currentEnemyComponentTurn == null)
-        {
-            var currentEntity = TurnOrderList[currentTurnIndex];
-            if (currentEntity is EnemyComponent enemyComponent)
+        var currentEntity = TurnOrderList[currentTurnIndex];
+        if (currentEntity is EnemyComponent enemyComponent) {
+            currentEnemyComponentTurn = enemyComponent;
+            Debug.Log($"Set current enemy component to {currentEnemyComponentTurn.Name}");
+            
+            // Verify the enemy is still alive
+            if (currentEnemyComponentTurn.CurrentHealth <= 0)
             {
-                currentEnemyComponentTurn = enemyComponent;
-                Debug.Log($"Set current enemy component to {currentEnemyComponentTurn.Name}");
-            }
-            else
-            {
-                Debug.LogError($"Expected EnemyComponent but got {currentEntity.GetType()} at index {currentTurnIndex}");
+                Debug.Log($"Enemy {currentEnemyComponentTurn.Name} is defeated, skipping turn");
+                currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
                 SetState(BattleState.READTURNLIST);
                 return;
             }
-        }
 
-        // Verify the enemy is still alive
-        if (currentEnemyComponentTurn.CurrentHealth <= 0)
-        {
-            Debug.Log($"Enemy {currentEnemyComponentTurn.Name} is defeated, skipping turn");
-            currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
-            SetState(BattleState.READTURNLIST);
-            return;
-        }
-        
-        NPC target = SelectPartyMemberTarget();
-        AttackSO attack = GetComponentAttack(currentEnemyComponentTurn);
-        
-        Debug.Log($"Enemy {currentEnemyComponentTurn.Name} attacking. Selected target: {target?.name}, selected attack: {attack?.attackName}");
-
-        if (target != null && attack != null)
-        {
-            StartCoroutine(DamagePartyMember(target, attack));
-            Not_SelectableEnemyComponents();
-            
-            // Check if all party members are defeated
-            if (PartyMemberList.All(member => member.Health <= 0))
-            {
-                combatUI.DescriptionText.text = "All party members defeated.";
-                Debug.Log("All party members defeated.");
-                SetState(BattleState.LOST);
-                return;
-            }
-        }
-        else
-        {
-            Debug.LogError($"Could not process enemy turn - target: {target}, attack: {attack}");
-            currentTurnIndex = (currentTurnIndex + 1) % TurnOrderList.Count;
-            SetState(BattleState.READTURNLIST);
+            // Start the attack sequence
+            StartCoroutine(EnemyAttackSequence());
         }
     }
-#endregion
+
+    private IEnumerator EnemyAttackSequence()
+    {
+        // Wait 2 seconds before flashing
+        yield return new WaitForSeconds(2f);
+
+        // Flash the component for 1 second
+        currentEnemyComponentTurn.StartFlashEffect();
+        yield return new WaitForSeconds(1f);
+
+        // Now execute the attack
+        NPC target = SelectPartyMemberTarget();
+        AttackSO attack = GetComponentAttack(currentEnemyComponentTurn);
+        Debug.Log($"Enemy {currentEnemyComponentTurn.Name} attacking. Selected target: {target?.name}, selected attack: {attack?.attackName}");
+
+        // Wait 1 more seconds before attacking
+        yield return new WaitForSeconds(1f);
+
+        StartCoroutine(DamagePartyMember(target, attack));
+        Not_SelectableEnemyComponents();
+        
+        // Check if all party members are defeated
+        if (PartyMemberList.All(member => member.Health <= 0))
+        {
+            combatUI.DescriptionText.text = "All party members defeated.";
+            Debug.Log("All party members defeated.");
+            SetState(BattleState.LOST);
+            yield break;
+        }
+        currentEnemyComponentTurn.ResetComponentNameText();
+    }
+    #endregion
 
 
 
@@ -507,6 +491,7 @@ public class BattleSystem : MonoBehaviour
         
         // Apply damage
         enemyComponent.CurrentHealth -= attack.baseDamage;
+        
         combatUI.DescriptionText.text = $"{enemyComponent.Name} took {attack.baseDamage} damage from {attack.attackName}. {enemyComponent.Name} has {enemyComponent.CurrentHealth} left.";
         Debug.Log($"{enemyComponent.Name} took {attack.baseDamage} damage from {attack.name}. {enemyComponent.Name} has {enemyComponent.CurrentHealth} left.");
         
@@ -527,6 +512,7 @@ public class BattleSystem : MonoBehaviour
         }
         else 
         {
+            Not_SelectableEnemyComponents();
             enemyComponent.TakeDamageEffect();
             yield return new WaitForSeconds(1.0f);
         }
@@ -536,29 +522,19 @@ public class BattleSystem : MonoBehaviour
         SetState(BattleState.READTURNLIST);
     }
 
-
     public void SelectableEnemyComponents(){
         // for each bodypart in EnemyComponet make its button pressable.
         foreach (EnemyComponent bodypart in EnemyComponentManager.AllComponents){
-            Button button = bodypart.GetComponent<Button>();
-            if (button != null)
-            {
-                button.interactable = true; // Make the button selectable
-            }
+            bodypart.canHover = true;
+            bodypart.GetComponent<Button>().interactable = true; // Make the button selectable
         };
     }
 
     public void Not_SelectableEnemyComponents(){
         // for each bodypart in EnemyComponet make its button not pressable.
-        foreach (var bodypart in EnemyComponentManager.AllComponents){
-            Button button = bodypart.GetComponent<Button>();
-            if (button != null)
-            {
-                button.interactable = false; // Make the button not selectable
-            }
-            foreach (var enemyComponent in EnemyComponentManager.AllComponents){
+        foreach (var enemyComponent in EnemyComponentManager.AllComponents){
             enemyComponent.canHover = false;
-            };
+            enemyComponent.GetComponent<Button>().interactable = false;
         };
 
     }
@@ -633,8 +609,6 @@ public class BattleSystem : MonoBehaviour
         }
     }
 
-
-
     private void ApplyStatusEffects(EnemyComponent target, AttackSO attack)
     {
         if (target == null || attack == null || attack.statusEffects == null) return;
@@ -668,9 +642,9 @@ public class BattleSystem : MonoBehaviour
         return false;
     }
     #endregion
-    
 
-    
+
+
 
 
 
@@ -763,6 +737,8 @@ public class BattleSystem : MonoBehaviour
 
 
 
+
+
     #region DIALOGUE
     public void Talk()
     {
@@ -781,6 +757,11 @@ public class BattleSystem : MonoBehaviour
         SetState(BattleState.DIALOGUE);
     }
     #endregion
+
+
+
+
+
 
     #region VICTORY
     public void SetIsEnemy(NPC enemy){

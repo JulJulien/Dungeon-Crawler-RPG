@@ -208,4 +208,5 @@ public class CombatUI: MonoBehaviour{
         // Reset color
         currentShakingImage.color = originalButtonColor;
     }
+
 }

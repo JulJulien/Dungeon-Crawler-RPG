@@ -19,5 +19,4 @@ public class AttackButton: MonoBehaviour{
 
         BattleSystemReference.SelectEnemyComponent();
     }
-
 }

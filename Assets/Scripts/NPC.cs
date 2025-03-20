@@ -25,13 +25,16 @@ public class NPC: MonoBehaviour
    
     void Awake()
     {
+        Debug.Log("NPC Awake");
         // Check if this NPC already exists in the scene
         NPC[] npcsInScene = FindObjectsOfType<NPC>();
         foreach (NPC npc in npcsInScene)
         {
+            Debug.Log("NPC Awake: " + npc.Name);
             if (npc != this && npc.Name == this.Name)
             {
                 Destroy(gameObject);
+                Debug.Log("NPC Awake: Destroyed duplicate NPC");
                 return;
             }
         }

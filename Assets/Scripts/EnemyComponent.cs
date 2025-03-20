@@ -13,11 +13,13 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     private Button componentButton;
     private Color originalColor;
     private Coroutine blinkCoroutine;  // Store reference to coroutine
+    private CombatUI combatUI;
     
     void Awake()
     {
         battleSystem = FindObjectOfType<BattleSystem>();  // Use the new variable name
         componentNameText = GameObject.Find("Text Component Name");
+        combatUI = FindObjectOfType<CombatUI>();
         CurrentHealth = MaxHealth;  
         componentImage = GetComponent<Image>();
         componentButton = GetComponent<Button>();
@@ -63,7 +65,6 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public void OnPointerExit(PointerEventData eventData)
     {
         componentImage.color = originalColor;
-
         if (blinkCoroutine != null){
             StopCoroutine(blinkCoroutine);
             blinkCoroutine = null;
@@ -79,10 +80,10 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             yield return new WaitForSeconds(0.25f);
             componentImage.color = originalColor;
             yield return new WaitForSeconds(0.25f);
+             // Ensure color resets to original once the coroutine stops
+            componentImage.color = originalColor;
         }
-        
-        // Ensure color resets to original once the coroutine stops
-        componentImage.color = originalColor;
+    
         blinkCoroutine = null; // Reset coroutine reference
     }
     public void StartFlashEffect()
@@ -92,28 +93,34 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             StopCoroutine(blinkCoroutine);
             blinkCoroutine = null;
         }
-        Invoke("FlashEffect", 0.2f);
+        StartCoroutine(FlashEffect());
     }
     private IEnumerator FlashEffect(){
+        // Get the attack that will be used
+        AttackSO attack = battleSystem.GetComponentAttack(this);
+        componentNameText.GetComponent<Text>().text = attack.attackName;
+        
         componentImage.color = Color.white*0.7f;
         yield return new WaitForSeconds(1f);
         componentImage.color = originalColor;
     }
+    
 
-    public void TakeDamageEffect()
+    public void TakeDamageEffect()    
     {
         canHover = false;
         componentImage.color = Color.white * 0.5f;
-        Invoke("ResetColor", 0.2f);
+        Invoke("ResetColor", 0.1f);
+        Invoke("FlashWhite", 0.2f);
+        Invoke("ResetColor", 0.3f);
         Invoke("FlashWhite", 0.4f);
-        Invoke("ResetColor", 0.6f);
-        Invoke("FlashWhite", 0.8f);
-        Invoke("FinalReset", 1.0f);
+        Invoke("FinalReset", 0.5f);   
     }
 
     private void FlashWhite()
     {
-        componentImage.color = Color.white * 0.5f;
+        componentImage.color = Color.black;
+        Debug.Log("FlashWhite");
     }
 
     private void ResetColor()
@@ -187,4 +194,9 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         // Remove the effect when duration is over
         activeStatusEffects.Remove(effect);
     }
-}  
+
+    public void ResetComponentNameText()
+    {
+        componentNameText.GetComponent<Text>().text = "";
+    }
+}

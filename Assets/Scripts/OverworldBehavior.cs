@@ -131,13 +131,15 @@ public class OverworldBehavior : MonoBehaviour
             previousX = transform.position.x;
             previousY = transform.position.y;
         }
-
+        // Update the position of all followers
         foreach(NPC Follower in PartyManager.Instance.PartyMemberList){
             if(Follower == PartyManager.Instance.PartyMemberList[0])continue;
             else{
-                  float xTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_x[Follower.GetComponent<NPC>().PartyMemberIndex * 10];
+                   // Get the target position of the follower
+                float xTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_x[Follower.GetComponent<NPC>().PartyMemberIndex * 10];
                 float yTarget = PartyLeader.GetComponent<OverworldBehavior>().pos_y[Follower.GetComponent<NPC>().PartyMemberIndex * 10];
 
+                // Move the follower to the target position
                 Follower.transform.position = new Vector3(xTarget, yTarget, transform.position.z);
             }
         }

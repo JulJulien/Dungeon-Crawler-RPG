@@ -82,9 +82,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  componentTexture: {fileID: -8328923581568760697, guid: 7b147e7559cb38645b49527f164ba313, type: 3}
   Name: Body
   MaxHealth: 500
   CurrentHealth: 0
+  TurnIndex: 0
   HasTurn: 0
   Initiative: 5
   isHead: 0
@@ -253,9 +255,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  componentTexture: {fileID: -8328923581568760697, guid: 7b147e7559cb38645b49527f164ba313, type: 3}
   Name: Left Arm
   MaxHealth: 100
   CurrentHealth: 0
+  TurnIndex: 0
   HasTurn: 1
   Initiative: 7
   isHead: 0
@@ -425,9 +429,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  componentTexture: {fileID: -8328923581568760697, guid: 7b147e7559cb38645b49527f164ba313, type: 3}
   Name: Right Arm
   MaxHealth: 100
   CurrentHealth: 0
+  TurnIndex: 0
   HasTurn: 1
   Initiative: 6
   isHead: 0
@@ -597,9 +603,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  componentTexture: {fileID: -8328923581568760697, guid: 7b147e7559cb38645b49527f164ba313, type: 3}
   Name: Head
   MaxHealth: 100
   CurrentHealth: 0
+  TurnIndex: 0
   HasTurn: 0
   Initiative: 4
   isHead: 1
@@ -768,9 +776,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  componentTexture: {fileID: -8328923581568760697, guid: 7b147e7559cb38645b49527f164ba313, type: 3}
   Name: Left Arm
   MaxHealth: 100
   CurrentHealth: 0
+  TurnIndex: 0
   HasTurn: 1
   Initiative: 6
   isHead: 0
@@ -940,9 +950,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  componentTexture: {fileID: -8328923581568760697, guid: 7b147e7559cb38645b49527f164ba313, type: 3}
   Name: Right Arm
   MaxHealth: 100
   CurrentHealth: 0
+  TurnIndex: 0
   HasTurn: 1
   Initiative: 6
   isHead: 0

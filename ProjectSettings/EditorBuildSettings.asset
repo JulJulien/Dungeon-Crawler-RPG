@@ -11,4 +11,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CombatUI.unity
     guid: 6a2de8c5ae7cd95498aebaa6022bc829
+  - enabled: 1
+    path: Assets/Scenes/AI Testing.unity
+    guid: 2481526de69a68a478187c6741695677
+  - enabled: 1
+    path: Assets/Scenes/Scene1.unity
+    guid: 78234d175876c2c418bf1343f66b1c7a
   m_configObjects: {}

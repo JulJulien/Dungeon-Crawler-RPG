@@ -150,7 +150,6 @@ public class OverworldBehavior : MonoBehaviour
         gameObject.tag = "Player"; 
         // Set the Position Array values to the current position of the NPC.
         for (var i = array_size - 1; i > 0; i--){
-            Debug.Log("OverworldBehavior SetOverworldState pos_x[" + i + "] = " + transform.position.x);
             pos_x[i] = transform.position.x;
             pos_y[i] = transform.position.y;
         }

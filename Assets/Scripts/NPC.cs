@@ -21,6 +21,13 @@ public class NPC: MonoBehaviour
     public List<DamageTypeSO> Weaknesses_SO;
     public List<DamageTypeSO> Resistances_SO;
     public Sprite currentSpritePortait;
+    
+    [Header("Interaction")]
+    [Tooltip("Child object with the interaction trigger collider")]
+    public Transform interactionTrigger;
+    [Tooltip("Optional UI element to show when player is in range")]
+    public GameObject interactionPrompt;
+    
     private bool playerInRange = false;
    
     void Awake()
@@ -52,7 +59,20 @@ public class NPC: MonoBehaviour
                 }
             }
         }
+        
         Health = MaxHealth;
+        
+        // Find interaction trigger if not set
+        if (interactionTrigger == null)
+        {
+            interactionTrigger = transform.Find("interactionTrigger");
+        }
+        
+        // Hide interaction prompt initially if it exists
+        if (interactionPrompt != null)
+        {
+            interactionPrompt.SetActive(false);
+        }
     }
 
     void Update()
@@ -65,12 +85,29 @@ public class NPC: MonoBehaviour
         }
     }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            playerInRange = true;
+            // Show interaction prompt if it exists
+            if (interactionPrompt != null)
+            {
+                interactionPrompt.SetActive(true);
+            }
+        }
+    }
+
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
             playerInRange = false;
-            // (Optional) Hide the interaction prompt.
+            // Hide interaction prompt if it exists
+            if (interactionPrompt != null)
+            {
+                interactionPrompt.SetActive(false);
+            }
         }
     }
 }

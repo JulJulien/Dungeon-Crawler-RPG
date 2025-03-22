@@ -21,6 +21,7 @@ public class DialogueManager : MonoBehaviour
         : CSVLoader.Instance.mainDialogues.entries;
 
     private NPC _currentNPC;                   // the NPC who triggered the dialogue
+    private NPC _playerNPC;                    // reference to player-controlled NPC during dialogue
     private DialogueEntry _currentEntry;       // the current CSV line data
     private int _sentenceIndex;
     private bool _endingSoon;
@@ -84,6 +85,9 @@ public class DialogueManager : MonoBehaviour
         int highestPriority = -1;
 
         var collection = isCombatDialogue ? CSVLoader.Instance.combatDialogues : CSVLoader.Instance.mainDialogues;
+
+        // Store reference to player-controlled NPC
+         _playerNPC = PlayerController.Instance?.playerCharacter;
 
         // Search all entries for ones that match this speaker
         foreach (var kvp in collection.entries)
@@ -305,7 +309,11 @@ public class DialogueManager : MonoBehaviour
             PartyManager pm = PartyManager.Instance;
             if (pm != null && _currentNPC != null)
             {
-                pm.AddSpecificPartyMember(_currentNPC);
+                // Add to party, but don't create duplicate
+                if (!pm.PartyMemberList.Contains(_currentNPC))
+                {
+                    pm.AddSpecificPartyMember(_currentNPC);
+                }
                 // If in battle, sets the state to WON
                 FindObjectOfType<BattleSystem>()?.SetState(BattleState.WON);
             }

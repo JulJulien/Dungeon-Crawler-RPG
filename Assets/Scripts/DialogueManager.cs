@@ -12,6 +12,7 @@ public class DialogueManager : MonoBehaviour
     public GameObject dialoguePanel;       // The panel that holds the dialogue UI
     public Text speakerNameText;           // To show who is speaking
     public Text dialogueText;              // The text component for sentences
+    public Image npcPortraitImage;         // Image component to display the NPC's portrait
     public GameObject clickToContinueText; // A small UI "Press Space to Continue"
     public GameObject choiceButtonPrefab;  // Prefab for a choice button
     public Transform choicesContainer;     // Parent transform for dynamically generated buttons
@@ -152,6 +153,17 @@ public class DialogueManager : MonoBehaviour
         // Show speaker name from CSV
         if (speakerNameText != null)
             speakerNameText.text = _currentEntry.speaker;
+            
+        // Set the NPC portrait if available
+        if (npcPortraitImage != null && npc != null && npc.currentSpritePortait != null)
+        {
+            npcPortraitImage.sprite = npc.currentSpritePortait;
+            npcPortraitImage.gameObject.SetActive(true);
+        }
+        else if (npcPortraitImage != null)
+        {
+            npcPortraitImage.gameObject.SetActive(false);
+        }
 
         DisplayCurrentSentence();
     }

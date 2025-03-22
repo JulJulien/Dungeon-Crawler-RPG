@@ -6559,11 +6559,6 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 1640277510}
---- !u!4 &1780443063 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2714809007761479607, guid: ab16021fccf19a44e9c5b35b074ff81b, type: 3}
-  m_PrefabInstance: {fileID: 3819218509364754763}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1893075009
 GameObject:
   m_ObjectHideFlags: 0
@@ -26441,11 +26436,6 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 1987534779}
---- !u!4 &2102013995 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2741656034994507794, guid: 00fe8a59c23ae474ea6de9f9c739864e, type: 3}
-  m_PrefabInstance: {fileID: 5294556206301898406}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &732730966780189324
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26671,10 +26661,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 2714809007761479607, guid: ab16021fccf19a44e9c5b35b074ff81b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2102013995}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ab16021fccf19a44e9c5b35b074ff81b, type: 3}
 --- !u!1001 &5294556206301898406
@@ -26683,7 +26670,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1780443063}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 592805713118095383, guid: 00fe8a59c23ae474ea6de9f9c739864e, type: 3}
       propertyPath: m_Name
@@ -26691,15 +26678,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2741656034994507794, guid: 00fe8a59c23ae474ea6de9f9c739864e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.4744463
+      value: 8.727165
       objectReference: {fileID: 0}
     - target: {fileID: 2741656034994507794, guid: 00fe8a59c23ae474ea6de9f9c739864e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6.8572197
+      value: -3.0692306
       objectReference: {fileID: 0}
     - target: {fileID: 2741656034994507794, guid: 00fe8a59c23ae474ea6de9f9c739864e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9.084494
+      value: 0.018399239
       objectReference: {fileID: 0}
     - target: {fileID: 2741656034994507794, guid: 00fe8a59c23ae474ea6de9f9c739864e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -26745,6 +26732,7 @@ SceneRoots:
   - {fileID: 3144102680851671983}
   - {fileID: 732730966780189324}
   - {fileID: 3819218509364754763}
+  - {fileID: 5294556206301898406}
   - {fileID: 275182174}
   - {fileID: 772865590}
   - {fileID: 1206278752}

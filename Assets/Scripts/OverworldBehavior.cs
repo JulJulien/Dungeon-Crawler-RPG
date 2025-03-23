@@ -111,6 +111,7 @@ public class OverworldBehavior : MonoBehaviour
     {
         agent.enabled = false;
         this.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+
         // Main Camera follows the NPC
         Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
 
@@ -148,9 +149,9 @@ public class OverworldBehavior : MonoBehaviour
     public void Controlled(){
         isEnemy = false;
         gameObject.tag = "Player"; 
+       
         // Set the Position Array values to the current position of the NPC.
         for (var i = array_size - 1; i > 0; i--){
-            Debug.Log("OverworldBehavior SetOverworldState pos_x[" + i + "] = " + transform.position.x);
             pos_x[i] = transform.position.x;
             pos_y[i] = transform.position.y;
         }

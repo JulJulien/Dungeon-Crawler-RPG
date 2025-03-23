@@ -33,8 +33,8 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     public string Name;
     public float MaxHealth;
-    public float CurrentHealth;
-    public int TurnIndex;
+    [ReadOnly] public float CurrentHealth;
+    [ReadOnly] public int TurnIndex;
     public bool HasTurn;
     public int Initiative;
     public bool isHead;

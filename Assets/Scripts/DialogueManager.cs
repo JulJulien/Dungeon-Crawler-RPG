@@ -25,7 +25,6 @@ public class DialogueManager : MonoBehaviour
     private NPC _playerNPC;                    // reference to player-controlled NPC during dialogue
     private DialogueEntry _currentEntry;       // the current CSV line data
     private int _sentenceIndex;
-    private bool _endingSoon;
     private bool _isCombatDialogue;
 
     private void Awake()
@@ -137,7 +136,6 @@ public class DialogueManager : MonoBehaviour
         _currentEntry = entry;
         _currentNPC = npc;
         _sentenceIndex = 0;
-        _endingSoon = false;
 
         // Check if the condition is satisfied.
         if (!GameFlags.Instance.EvaluateCondition(_currentEntry.condition))
@@ -183,22 +181,34 @@ public class DialogueManager : MonoBehaviour
             dialogueText.text = _currentEntry.sentences[_sentenceIndex].Trim();
             _sentenceIndex++;
 
-            // Show continue text only if there are more sentences and no choices
-            clickToContinueText.SetActive(_sentenceIndex < _currentEntry.sentences.Length);
+            // Show continue text only if there are more sentences
+            clickToContinueText.SetActive(true);
+            
+            // Check if this is the last sentence and there are no choices
+            bool isLastSentence = _sentenceIndex >= _currentEntry.sentences.Length;
+            bool hasNoChoices = _currentEntry.choices == null || _currentEntry.choices.Count == 0;
+            
+            if (isLastSentence && hasNoChoices)
+            {
+                // End dialogue automatically after displaying the last sentence
+                EndDialogue();
+                return;
+            }
         }
         else
         {
             // No more sentences in this entry, check for choices
             if (_currentEntry.choices != null && _currentEntry.choices.Count > 0)
             {
+                // Clear the dialogue text before showing choices
+                dialogueText.text = "";
                 GenerateChoiceButtons(_currentEntry.choices);
                 clickToContinueText.SetActive(false);
             }
             else
             {
-                // No choices => next click ends dialogue
-                clickToContinueText.SetActive(true);
-                _endingSoon = true;
+                // No choices => end dialogue immediately
+                EndDialogue();
             }
         }
     }
@@ -237,6 +247,7 @@ public class DialogueManager : MonoBehaviour
             GameObject btnObj = Instantiate(choiceButtonPrefab, choicesContainer);
             Button btn = btnObj.GetComponent<Button>();
             Text btnText = btnObj.GetComponentInChildren<Text>();
+            RectTransform btnRect = btnObj.GetComponent<RectTransform>();
 
             if (btn == null)
             {
@@ -250,6 +261,16 @@ public class DialogueManager : MonoBehaviour
                 continue;
             }
 
+            // Set the button height to 75
+            if (btnRect != null)
+            {
+                // Set a fixed height of 75
+                btnRect.sizeDelta = new Vector2(btnRect.sizeDelta.x, 75);
+                
+                // Note: Width expansion should be controlled by the Vertical Layout Group
+                // with "Control Child Size Width" and "Child Force Expand Width" both checked
+            }
+
             btnText.text = choice.choiceText;
             Debug.Log($"Created button with text: {choice.choiceText} and action: {choice.action}");
 
@@ -261,12 +282,8 @@ public class DialogueManager : MonoBehaviour
 
     private void OnClickOrPressToContinue()
     {
-        // If we're already waiting to end, then end
-        if (_endingSoon)
-        {
-            EndDialogue();
-            return;
-        }
+        // _endingSoon is no longer needed since we end dialogue automatically
+        // at the last sentence
 
         // If we have choices displayed, don't advance
         if (choicesContainer.childCount > 0)
@@ -360,7 +377,6 @@ public class DialogueManager : MonoBehaviour
         _currentEntry = null;
         _currentNPC = null;
         _sentenceIndex = 0;
-        _endingSoon = false;
         ClearChoices();
 
         // Only resume battle flow if we're in a battle scene

@@ -12,7 +12,7 @@ public class SceneChanger : MonoBehaviour
     private void Start()
     {
         if(SceneConnect.ActivateConnection == sceneConnect){
-            var playerObject = GameObject.Find("Player");
+            var playerObject = GameObject.Find("PlayerObject");
             // get the child of the player object   
             var playerNPC = playerObject.transform.GetChild(1);
             playerObject.transform.position = spawnPoint.position;

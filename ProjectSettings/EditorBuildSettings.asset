@@ -17,4 +17,16 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SceneTemplate.unity
     guid: 78234d175876c2c418bf1343f66b1c7a
+  - enabled: 1
+    path: Assets/Scenes/Forest-Scenes/ForestExit.unity
+    guid: 13d82e418039a9e489372de2779aee55
+  - enabled: 1
+    path: Assets/Scenes/Dungeon Scenes/Dungeon1.unity
+    guid: c40d429fc5225bb42b7d5b3c7b238b25
+  - enabled: 1
+    path: Assets/Scenes/Dungeon Scenes/Dungeon2.unity
+    guid: a7e2c3c5ecc259340abaaa84dc0eaf70
+  - enabled: 1
+    path: Assets/Scenes/Library Scenes/Library1.unity
+    guid: 78954f48ced7e8c4bbf8b6fa14d58903
   m_configObjects: {}

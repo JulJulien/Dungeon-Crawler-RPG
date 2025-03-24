@@ -11,7 +11,7 @@ public class CSVLoader : MonoBehaviour
     public class DialogueCollection
     {
         public string csvFileName;
-        public Dictionary<int, DialogueEntry> entries = new Dictionary<int, DialogueEntry>();
+        public Dictionary<int, List<DialogueEntry>> entries = new Dictionary<int, List<DialogueEntry>>();
     }
 
     public DialogueCollection mainDialogues = new DialogueCollection();
@@ -35,11 +35,18 @@ public class CSVLoader : MonoBehaviour
         LoadDialogueCollection(combatDialogues);
     }
 
-    // Get dialogue entry from specific collection
-    public DialogueEntry GetDialogueEntry(int index, bool isCombatDialogue = false)
+    // Get dialogue entries with matching index from specific collection
+    public List<DialogueEntry> GetDialogueEntries(int index, bool isCombatDialogue = false)
     {
         var collection = isCombatDialogue ? combatDialogues : mainDialogues;
-        return collection.entries.TryGetValue(index, out DialogueEntry entry) ? entry : null;
+        return collection.entries.TryGetValue(index, out List<DialogueEntry> entries) ? entries : new List<DialogueEntry>();
+    }
+
+    // For backwards compatibility - gets first dialogue entry with matching index
+    public DialogueEntry GetDialogueEntry(int index, bool isCombatDialogue = false)
+    {
+        var entries = GetDialogueEntries(index, isCombatDialogue);
+        return entries.Count > 0 ? entries[0] : null;
     }
 
     private void LoadDialogueCollection(DialogueCollection collection)
@@ -88,6 +95,7 @@ public class CSVLoader : MonoBehaviour
             string dialogueRaw = parts[3].Trim();
             // For safety, if there's no dialogue column, skip
             // if (string.IsNullOrEmpty(dialogueRaw)) continue;
+
             string[] sentenceArray = dialogueRaw.Split(';');
 
             // 5) Choices - might not exist if parts.Length < 5
@@ -120,13 +128,15 @@ public class CSVLoader : MonoBehaviour
                 choices = choices
             };
 
+            // Add entry to the collection
             if (!collection.entries.ContainsKey(index))
             {
-                collection.entries.Add(index, entry);
+                collection.entries.Add(index, new List<DialogueEntry> { entry });
             }
             else
             {
-                Debug.LogWarning($"Duplicate dialogue index {index} found in {collection.csvFileName}!");
+                collection.entries[index].Add(entry);
+                Debug.Log($"Added an additional dialogue entry for index {index} in {collection.csvFileName}.");
             }
         }
     }

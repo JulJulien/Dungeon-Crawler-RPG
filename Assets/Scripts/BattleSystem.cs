@@ -83,7 +83,7 @@ public class BattleSystem : MonoBehaviour
                 break;
             case BattleState.DIALOGUE:
                 Debug.Log("BattleState.DIALOGUE");
-                DialogueManager.Instance.StartDialogueBySpeaker(_currentNPC.Name, _currentNPC, true);
+                DialogueManager.Instance.StartDialogue(_currentNPC.dialogueID, _currentNPC, true);
                 break;
             case BattleState.WON:
                 // Won logic

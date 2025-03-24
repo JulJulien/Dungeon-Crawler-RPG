@@ -17,10 +17,6 @@ public class DialogueManager : MonoBehaviour
     public GameObject choiceButtonPrefab;  // Prefab for a choice button
     public Transform choicesContainer;     // Parent transform for dynamically generated buttons
 
-    private Dictionary<int, DialogueEntry> _entries => _isCombatDialogue 
-        ? CSVLoader.Instance.combatDialogues.entries 
-        : CSVLoader.Instance.mainDialogues.entries;
-
     private NPC _currentNPC;                   // the NPC who triggered the dialogue
     private NPC _playerNPC;                    // reference to player-controlled NPC during dialogue
     private DialogueEntry _currentEntry;       // the current CSV line data
@@ -74,96 +70,98 @@ public class DialogueManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Picks the appropriate dialogue line for a given speaker, 
-    /// based on which row's condition is currently satisfied.
-    /// If multiple lines are valid, picks the first it finds.
+    /// Start the dialogue by ID, for a given NPC.
+    /// If multiple entries have the same ID, checks conditions and picks the most appropriate one.
     /// </summary>
-    public void StartDialogueBySpeaker(string speakerName, NPC npc, bool isCombatDialogue = false)
+    public void StartDialogue(int dialogueID, NPC npc, bool isCombatDialogue = false)
     {
         _isCombatDialogue = isCombatDialogue;
-        DialogueEntry validEntry = null;
-        int highestPriority = -1;
-
-        var collection = isCombatDialogue ? CSVLoader.Instance.combatDialogues : CSVLoader.Instance.mainDialogues;
-
-        // Store reference to player-controlled NPC
-         _playerNPC = PlayerController.Instance?.playerCharacter;
-
-        // Search all entries for ones that match this speaker
-        foreach (var kvp in collection.entries)
-        {
-            DialogueEntry entry = kvp.Value;
-            if (entry.speaker == speakerName)
-            {
-                // Check if condition is met
-                if (GameFlags.Instance.EvaluateCondition(entry.condition))
-                {
-                    // Prioritize entries with conditions over those without
-                    int currentPriority = !string.IsNullOrEmpty(entry.condition) ? 1 : 0;
-                    if (currentPriority > highestPriority)
-                    {
-                        validEntry = entry;
-                        highestPriority = currentPriority;
-                    }
-                }
-            }
-        }
-
-        if (validEntry != null)
-        {
-            StartDialogue(validEntry.index, npc);
-        }
-        else
-        {
-            Debug.LogWarning($"No valid dialogue found for speaker '{speakerName}' under current conditions.");
-            StartDialogue(npc.dialogueID, npc); // Fallback to default dialogue
-        }
-    }
-
-    /// <summary>
-    /// Start the dialogue by ID, for a given NPC.
-    /// </summary>
-    public void StartDialogue(int dialogueID, NPC npc)
-    {
-        var entry = CSVLoader.Instance.GetDialogueEntry(dialogueID, _isCombatDialogue);
-        if (entry == null)
+        
+        // Store reference to player-controlled NPC for condition evaluation
+        _playerNPC = PlayerController.Instance?.playerCharacter;
+        
+        // Get all entries with matching ID from the correct dialogue collection
+        List<DialogueEntry> matchingEntries = CSVLoader.Instance.GetDialogueEntries(dialogueID, isCombatDialogue);
+        
+        // If no matching entries, log a warning and return
+        if (matchingEntries.Count == 0)
         {
             Debug.LogWarning($"Dialogue ID {dialogueID} not found!");
             return;
         }
-
-        // Store references
-        _currentEntry = entry;
-        _currentNPC = npc;
-        _sentenceIndex = 0;
-
-        // Check if the condition is satisfied.
-        if (!GameFlags.Instance.EvaluateCondition(_currentEntry.condition))
+        
+        // Find the entry with valid conditions and highest count of conditions
+        DialogueEntry validEntry = null;
+        int highestConditionCount = -1;
+        DialogueEntry defaultEntry = null;
+        
+        foreach (DialogueEntry entry in matchingEntries)
         {
-            Debug.LogWarning($"Condition not met for Dialogue ID {dialogueID}: {_currentEntry.condition}");
-            EndDialogue();
-            return;
-        }
-
-        dialoguePanel.SetActive(true);
-        clickToContinueText.SetActive(false);
-
-        // Show speaker name from CSV
-        if (speakerNameText != null)
-            speakerNameText.text = _currentEntry.speaker;
+            // If entry has no condition, it's a potential default case
+            if (string.IsNullOrEmpty(entry.condition))
+            {
+                defaultEntry = entry;
+                continue;
+            }
             
-        // Set the NPC portrait if available
-        if (npcPortraitImage != null && npc != null && npc.currentSpritePortait != null)
-        {
-            npcPortraitImage.sprite = npc.currentSpritePortait;
-            npcPortraitImage.gameObject.SetActive(true);
+            // Check if this entry's conditions are met
+            if (GameFlags.Instance.EvaluateCondition(entry.condition))
+            {
+                // Count how many individual conditions are in this entry
+                // We'll use '&' as delimiter to count individual conditions
+                int conditionCount = 1;
+                if (!string.IsNullOrEmpty(entry.condition))
+                {
+                    conditionCount = entry.condition.Split('&').Length;
+                }
+                
+                // If this entry has more conditions than current best, or we have no valid entry yet
+                if (conditionCount > highestConditionCount || validEntry == null)
+                {
+                    validEntry = entry;
+                    highestConditionCount = conditionCount;
+                }
+            }
         }
-        else if (npcPortraitImage != null)
+        
+        // If no entry with valid conditions was found, use default (if available)
+        if (validEntry == null)
         {
-            npcPortraitImage.gameObject.SetActive(false);
+            validEntry = defaultEntry;
         }
-
-        DisplayCurrentSentence();
+        
+        // If we have a valid entry, start the dialogue
+        if (validEntry != null)
+        {
+            // Store references
+            _currentEntry = validEntry;
+            _currentNPC = npc;
+            _sentenceIndex = 0;
+            
+            dialoguePanel.SetActive(true);
+            clickToContinueText.SetActive(false);
+            
+            // Show speaker name from CSV
+            if (speakerNameText != null)
+                speakerNameText.text = _currentEntry.speaker;
+                
+            // Set the NPC portrait if available
+            if (npcPortraitImage != null && npc != null && npc.currentSpritePortait != null)
+            {
+                npcPortraitImage.sprite = npc.currentSpritePortait;
+                npcPortraitImage.gameObject.SetActive(true);
+            }
+            else if (npcPortraitImage != null)
+            {
+                npcPortraitImage.gameObject.SetActive(false);
+            }
+            
+            DisplayCurrentSentence();
+        }
+        else
+        {
+            Debug.LogWarning($"No valid dialogue entry found for ID {dialogueID} under current conditions.");
+        }
     }
 
     private void DisplayCurrentSentence()
@@ -320,7 +318,7 @@ public class DialogueManager : MonoBehaviour
             // Try to parse as an integer for next dialogue ID
             if (int.TryParse(choice.action, out int nextID))
             {
-                StartDialogue(nextID, _currentNPC);
+                StartDialogue(nextID, _currentNPC, _isCombatDialogue);
             }
             else
             {

@@ -83,14 +83,16 @@ public class BattleSystem : MonoBehaviour
                 break;
             case BattleState.DIALOGUE:
                 Debug.Log("BattleState.DIALOGUE");
-                DialogueManager.Instance.StartDialogueBySpeaker(_currentNPC.Name, _currentNPC, true);
+                DialogueManager.Instance.StartDialogue(_currentNPC.dialogueID, _currentNPC, true);
                 break;
             case BattleState.WON:
                 // Won logic
                 Debug.Log("VICTORY");
                 SetDead(_currentNPC);
-                GameFlags.Instance.SetFlag("needlesResolved", true);
-                Debug.Log("needlesResolved flag set to true");
+                // Only mark the enemy as defeated through combat if it wasn't resolved through dialogue
+                if (_currentNPC != null && !GameFlags.Instance.IsNpcResolved(_currentNPC.Name)) {
+                    GameFlags.Instance.MarkEnemyAsDefeated(_currentNPC.Name);
+                }
                 // Unload the scene
                 SceneManager.UnloadSceneAsync("CombatUI");
                 break;

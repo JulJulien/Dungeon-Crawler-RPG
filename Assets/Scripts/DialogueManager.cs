@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
+    #region Singleton and Variables
     // Make this a singleton for easy access.
     public static DialogueManager Instance;
 
@@ -12,21 +13,19 @@ public class DialogueManager : MonoBehaviour
     public GameObject dialoguePanel;       // The panel that holds the dialogue UI
     public Text speakerNameText;           // To show who is speaking
     public Text dialogueText;              // The text component for sentences
+    public Image npcPortraitImage;         // Image component to display the NPC's portrait
     public GameObject clickToContinueText; // A small UI "Press Space to Continue"
     public GameObject choiceButtonPrefab;  // Prefab for a choice button
     public Transform choicesContainer;     // Parent transform for dynamically generated buttons
-
-    private Dictionary<int, DialogueEntry> _entries => _isCombatDialogue 
-        ? CSVLoader.Instance.combatDialogues.entries 
-        : CSVLoader.Instance.mainDialogues.entries;
 
     private NPC _currentNPC;                   // the NPC who triggered the dialogue
     private NPC _playerNPC;                    // reference to player-controlled NPC during dialogue
     private DialogueEntry _currentEntry;       // the current CSV line data
     private int _sentenceIndex;
-    private bool _endingSoon;
     private bool _isCombatDialogue;
+    #endregion
 
+    #region Unity Lifecycle
     private void Awake()
     {
         if (FindObjectOfType<UnityEngine.EventSystems.EventSystem>() == null)
@@ -72,88 +71,103 @@ public class DialogueManager : MonoBehaviour
             }
         }
     }
+    #endregion
 
-    /// <summary>
-    /// Picks the appropriate dialogue line for a given speaker, 
-    /// based on which row's condition is currently satisfied.
-    /// If multiple lines are valid, picks the first it finds.
-    /// </summary>
-    public void StartDialogueBySpeaker(string speakerName, NPC npc, bool isCombatDialogue = false)
-    {
-        _isCombatDialogue = isCombatDialogue;
-        DialogueEntry validEntry = null;
-        int highestPriority = -1;
-
-        var collection = isCombatDialogue ? CSVLoader.Instance.combatDialogues : CSVLoader.Instance.mainDialogues;
-
-        // Store reference to player-controlled NPC
-         _playerNPC = PlayerController.Instance?.playerCharacter;
-
-        // Search all entries for ones that match this speaker
-        foreach (var kvp in collection.entries)
-        {
-            DialogueEntry entry = kvp.Value;
-            if (entry.speaker == speakerName)
-            {
-                // Check if condition is met
-                if (GameFlags.Instance.EvaluateCondition(entry.condition))
-                {
-                    // Prioritize entries with conditions over those without
-                    int currentPriority = !string.IsNullOrEmpty(entry.condition) ? 1 : 0;
-                    if (currentPriority > highestPriority)
-                    {
-                        validEntry = entry;
-                        highestPriority = currentPriority;
-                    }
-                }
-            }
-        }
-
-        if (validEntry != null)
-        {
-            StartDialogue(validEntry.index, npc);
-        }
-        else
-        {
-            // Debug.LogWarning($"No valid dialogue found for speaker '{speakerName}' under current conditions.");
-            StartDialogue(npc.dialogueID, npc); // Fallback to default dialogue
-        }
-    }
-
+    #region Dialogue Core
     /// <summary>
     /// Start the dialogue by ID, for a given NPC.
+    /// If multiple entries have the same ID, checks conditions and picks the most appropriate one.
     /// </summary>
-    public void StartDialogue(int dialogueID, NPC npc)
+    public void StartDialogue(int dialogueID, NPC npc, bool isCombatDialogue = false)
     {
-        var entry = CSVLoader.Instance.GetDialogueEntry(dialogueID, _isCombatDialogue);
-        if (entry == null)
+        _isCombatDialogue = isCombatDialogue;
+        
+        // Store reference to player-controlled NPC for condition evaluation
+        _playerNPC = PlayerController.Instance?.playerCharacter;
+        
+        // Get all entries with matching ID from the correct dialogue collection
+        List<DialogueEntry> matchingEntries = CSVLoader.Instance.GetDialogueEntries(dialogueID, isCombatDialogue);
+        
+        // If no matching entries, log a warning and return
+        if (matchingEntries.Count == 0)
         {
             Debug.LogWarning($"Dialogue ID {dialogueID} not found!");
             return;
         }
-
-        // Store references
-        _currentEntry = entry;
-        _currentNPC = npc;
-        _sentenceIndex = 0;
-        _endingSoon = false;
-
-        // Check if the condition is satisfied.
-        if (!GameFlags.Instance.EvaluateCondition(_currentEntry.condition))
+        
+        // Find the entry with valid conditions and highest complexity
+        DialogueEntry validEntry = null;
+        int highestComplexity = -1;
+        DialogueEntry defaultEntry = null;
+        
+        foreach (DialogueEntry entry in matchingEntries)
         {
-            Debug.LogWarning($"Condition not met for Dialogue ID {dialogueID}: {_currentEntry.condition}");
-            EndDialogue();
-            return;
+            // If entry has no condition, it's a potential default case
+            if (string.IsNullOrEmpty(entry.condition))
+            {
+                defaultEntry = entry;
+                continue;
+            }
+            
+            // Check if this entry's conditions are met using our enhanced condition system
+            if (GameFlags.Instance.EvaluateCondition(entry.condition))
+            {
+                Debug.Log($"Condition '{entry.condition}' evaluates to TRUE");
+                
+                // Calculate the complexity of this condition for specificity ranking
+                int complexity = CalculateConditionComplexity(entry.condition);
+                
+                // If this entry has more complex conditions than current best, use it
+                if (complexity > highestComplexity || validEntry == null)
+                {
+                    validEntry = entry;
+                    highestComplexity = complexity;
+                }
+            }
+            else
+            {
+                Debug.Log($"Condition '{entry.condition}' evaluates to FALSE");
+            }
         }
-
-        dialoguePanel.SetActive(true);
-        clickToContinueText.SetActive(false);
-
-        // Show speaker name from CSV
-        if (speakerNameText != null)
-            speakerNameText.text = _currentEntry.speaker;
-
-        DisplayCurrentSentence();
+        
+        // If no entry with valid conditions was found, use default (if available)
+        if (validEntry == null)
+        {
+            validEntry = defaultEntry;
+        }
+        
+        // If we have a valid entry, start the dialogue
+        if (validEntry != null)
+        {
+            // Store references
+            _currentEntry = validEntry;
+            _currentNPC = npc;
+            _sentenceIndex = 0;
+            
+            dialoguePanel.SetActive(true);
+            clickToContinueText.SetActive(false);
+            
+            // Show speaker name from CSV
+            if (speakerNameText != null)
+                speakerNameText.text = _currentEntry.speaker;
+                
+            // Set the NPC portrait if available
+            if (npcPortraitImage != null && npc != null && npc.currentSpritePortait != null)
+            {
+                npcPortraitImage.sprite = npc.currentSpritePortait;
+                npcPortraitImage.gameObject.SetActive(true);
+            }
+            else if (npcPortraitImage != null)
+            {
+                npcPortraitImage.gameObject.SetActive(false);
+            }
+            
+            DisplayCurrentSentence();
+        }
+        else
+        {
+            Debug.LogWarning($"No valid dialogue entry found for ID {dialogueID} under current conditions.");
+        }
     }
 
     private void DisplayCurrentSentence()
@@ -171,26 +185,87 @@ public class DialogueManager : MonoBehaviour
             dialogueText.text = _currentEntry.sentences[_sentenceIndex].Trim();
             _sentenceIndex++;
 
-            // Show continue text only if there are more sentences and no choices
-            clickToContinueText.SetActive(_sentenceIndex < _currentEntry.sentences.Length);
+            // Show continue text only if there are more sentences
+            clickToContinueText.SetActive(true);
+            
+            // Check if this is the last sentence and there are no choices
+            bool isLastSentence = _sentenceIndex >= _currentEntry.sentences.Length;
+            bool hasNoChoices = _currentEntry.choices == null || _currentEntry.choices.Count == 0;
+            
+            if (isLastSentence && hasNoChoices)
+            {
+                // End dialogue automatically after displaying the last sentence
+                EndDialogue();
+                return;
+            }
         }
         else
         {
             // No more sentences in this entry, check for choices
             if (_currentEntry.choices != null && _currentEntry.choices.Count > 0)
             {
+                // Clear the dialogue text before showing choices
+                dialogueText.text = "";
                 GenerateChoiceButtons(_currentEntry.choices);
                 clickToContinueText.SetActive(false);
             }
             else
             {
-                // No choices => next click ends dialogue
-                clickToContinueText.SetActive(true);
-                _endingSoon = true;
+                // No choices => end dialogue immediately
+                EndDialogue();
             }
         }
     }
+    #endregion
 
+    #region Condition Handling
+    // Helper method to calculate condition complexity for prioritization
+    private int CalculateConditionComplexity(string condition)
+    {
+        if (string.IsNullOrEmpty(condition))
+            return 0;
+            
+        int complexity = 0;
+        
+        // Count logical operators
+        complexity += CountOccurrences(condition, "&&");
+        complexity += CountOccurrences(condition, "||");
+        complexity += CountOccurrences(condition, "!");
+        
+        // Count single & for backward compatibility
+        complexity += CountOccurrences(condition, "&") - (2 * CountOccurrences(condition, "&&")); // Adjust for double-counting
+        
+        // Count special condition tokens
+        if (condition.Contains("JOINED:")) complexity += 2;
+        if (condition.Contains("PLAYER_IS:")) complexity += 2;
+        if (condition.Contains("PLAYER_NOT:")) complexity += 2;
+        if (condition.Contains("DEFEATED:")) complexity += 2;
+        if (condition.Contains("RESOLVED:")) complexity += 2;
+        if (condition.Contains("HAS:")) complexity += 2;
+        
+        // Count parentheses groups
+        complexity += CountOccurrences(condition, "(");
+        
+        return complexity;
+    }
+    
+    // Helper method to count occurrences of a substring
+    private int CountOccurrences(string source, string substring)
+    {
+        int count = 0;
+        int index = 0;
+        
+        while ((index = source.IndexOf(substring, index)) != -1)
+        {
+            count++;
+            index += substring.Length;
+        }
+        
+        return count;
+    }
+    #endregion
+
+    #region UI Management
     private void GenerateChoiceButtons(List<DialogueChoice> choices)
     {
         if (choicesContainer == null)
@@ -225,6 +300,7 @@ public class DialogueManager : MonoBehaviour
             GameObject btnObj = Instantiate(choiceButtonPrefab, choicesContainer);
             Button btn = btnObj.GetComponent<Button>();
             Text btnText = btnObj.GetComponentInChildren<Text>();
+            RectTransform btnRect = btnObj.GetComponent<RectTransform>();
 
             if (btn == null)
             {
@@ -238,6 +314,16 @@ public class DialogueManager : MonoBehaviour
                 continue;
             }
 
+            // Set the button height to 75
+            if (btnRect != null)
+            {
+                // Set a fixed height of 75
+                btnRect.sizeDelta = new Vector2(btnRect.sizeDelta.x, 75);
+                
+                // Note: Width expansion should be controlled by the Vertical Layout Group
+                // with "Control Child Size Width" and "Child Force Expand Width" both checked
+            }
+
             btnText.text = choice.choiceText;
             Debug.Log($"Created button with text: {choice.choiceText} and action: {choice.action}");
 
@@ -247,14 +333,20 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
+    private void ClearChoices()
+    {
+        for (int i = choicesContainer.childCount - 1; i >= 0; i--)
+        {
+            Destroy(choicesContainer.GetChild(i).gameObject);
+        }
+    }
+    #endregion
+
+    #region Dialogue Flow Control
     private void OnClickOrPressToContinue()
     {
-        // If we're already waiting to end, then end
-        if (_endingSoon)
-        {
-            EndDialogue();
-            return;
-        }
+        // _endingSoon is no longer needed since we end dialogue automatically
+        // at the last sentence
 
         // If we have choices displayed, don't advance
         if (choicesContainer.childCount > 0)
@@ -266,6 +358,20 @@ public class DialogueManager : MonoBehaviour
         DisplayCurrentSentence();
     }
 
+    private void EndDialogue()
+    {
+        dialoguePanel.SetActive(false);
+        _currentEntry = null;
+        _currentNPC = null;
+        _sentenceIndex = 0;
+        ClearChoices();
+
+        // Only resume battle flow if we're in a battle scene
+        FindObjectOfType<BattleSystem>()?.SetState(BattleState.READTURNLIST);
+    }
+    #endregion
+
+    #region Choice Handling
     public void HandleChoiceSelection(DialogueChoice choice)
     {
         Debug.Log("HandleChoiceSelection called for choice: " + choice.choiceText);
@@ -291,7 +397,7 @@ public class DialogueManager : MonoBehaviour
             // Try to parse as an integer for next dialogue ID
             if (int.TryParse(choice.action, out int nextID))
             {
-                StartDialogue(nextID, _currentNPC);
+                StartDialogue(nextID, _currentNPC, _isCombatDialogue);
             }
             else
             {
@@ -314,6 +420,13 @@ public class DialogueManager : MonoBehaviour
                 {
                     pm.AddSpecificPartyMember(_currentNPC);
                 }
+                
+                // Mark the NPC as resolved through dialogue rather than combat
+                if (GameFlags.Instance != null && _currentNPC != null)
+                {
+                    GameFlags.Instance.MarkNpcAsResolved(_currentNPC.Name);
+                }
+                
                 // If in battle, sets the state to WON
                 FindObjectOfType<BattleSystem>()?.SetState(BattleState.WON);
             }
@@ -324,6 +437,12 @@ public class DialogueManager : MonoBehaviour
         }
         else if (functionName == "PacifyEnemy")
         {
+            // Mark the NPC as resolved through dialogue
+            if (GameFlags.Instance != null && _currentNPC != null)
+            {
+                GameFlags.Instance.MarkNpcAsResolved(_currentNPC.Name);
+            }
+            
             // This triggers the victory logic
             BattleSystem BattleSystemReference = FindObjectOfType<BattleSystem>();
             BattleSystemReference.SetState(BattleState.WON);
@@ -333,27 +452,7 @@ public class DialogueManager : MonoBehaviour
             Debug.Log($"Function call not recognized: {functionName}");
         }
     }
-
-    private void ClearChoices()
-    {
-        for (int i = choicesContainer.childCount - 1; i >= 0; i--)
-        {
-            Destroy(choicesContainer.GetChild(i).gameObject);
-        }
-    }
-    
-    private void EndDialogue()
-    {
-        dialoguePanel.SetActive(false);
-        _currentEntry = null;
-        _currentNPC = null;
-        _sentenceIndex = 0;
-        _endingSoon = false;
-        ClearChoices();
-
-        // Only resume battle flow if we're in a battle scene
-        FindObjectOfType<BattleSystem>()?.SetState(BattleState.READTURNLIST);
-    }
+    #endregion
 }
 
     /* Called when the player clicks "Join Party".

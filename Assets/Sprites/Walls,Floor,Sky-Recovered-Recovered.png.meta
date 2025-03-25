@@ -1,0 +1,2380 @@
+fileFormatVersion: 2
+guid: ae58d1960f37b1b40acc217c09269bf8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 30
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53cb88680fada854ab8d85aafac36d11
+      internalID: -1703352668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_1
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38ed7f5f21dfe554ab4bc49e65984487
+      internalID: 461635801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_2
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e557f86c75de149418860922cb2fa18c
+      internalID: -65990896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_3
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5d5fc69b1864fc41ace7b400f265cca
+      internalID: -1606708731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_4
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b35d2068b8b75ec48a0a3e5af6ff73f2
+      internalID: 1358152243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_5
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09446a06919665e4fbf226b2bd7c54ed
+      internalID: -1517980199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_6
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a69d4eb1fe53e54981f5a323fbf7fe2
+      internalID: 1517703867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_7
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9c307db186a51645b5369e0a25c28ec
+      internalID: 1583411427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_8
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6592ee97f606df94b98ae4760876b3f9
+      internalID: -457209682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_9
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ceaffc6215271fb40ae60fc1bb42985d
+      internalID: 913968366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_10
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f88d25fee65d57d459d65bf57f9152c3
+      internalID: 1975180251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_11
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4723064a8a37f504796f6554f459200b
+      internalID: -648972288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_12
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2751fcebe09b0e4d855d49e2220c664
+      internalID: -1510578778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_13
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58c0cc1978e793f4c8b010103ac6aa4f
+      internalID: -872761031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_14
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3efe6b7c8fd751d47b27b88268cce4a5
+      internalID: -381773198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_15
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 470
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8714af7984db6e84790bfa90c420af5d
+      internalID: -1555360489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21fb827a6450fbf4d9d39e14078fcf0e
+      internalID: 440713053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_17
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5009b65e02828e24d82fef24b278906f
+      internalID: 1877879499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_18
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcb35bfcea211f94482335dd35526940
+      internalID: 383275270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_19
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd3f21a408aaf2e44a957c21fd6780ee
+      internalID: 1763444244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_20
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 476303e04d07b0f44ae8608418e8a797
+      internalID: 1725940549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_21
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a188b30fd42ca884e96e851f27b12694
+      internalID: 77397467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_22
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d6d400319eb5384ba8a7bcbd82937b9
+      internalID: 929913442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_23
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19e4a27db1c31474d8fa15370c2b7ee6
+      internalID: -1444704281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_24
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b232f3a9cc9e2647b041bc59ff6b167
+      internalID: 1660460115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_25
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f426a0ce9f6ce5349aab7f3a81eb49e1
+      internalID: -1524533433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_26
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bc9eba8f6041bd458ba423223a92b4a
+      internalID: 1947234921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_27
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9da89b882eee2684da03fb535e6deeba
+      internalID: 882235387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_28
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afcaf39f787a5b54996f1995603a937a
+      internalID: -2067565682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_29
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20d55b00f3f86c94e9fdf4199597ab02
+      internalID: -1737378006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_30
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 440
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef468eb618ec9574a90a4f511ddd349a
+      internalID: -841978628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 942095f5869dbeb4aa74667e69aaa5d2
+      internalID: 213096033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_32
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1744117c9e0eb8549a388bb8a7e790b2
+      internalID: 2060622707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_33
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab884be4cacf89947b46a0269b607197
+      internalID: -1074107644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_34
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57c0a9e69f68c894fac00913866435b1
+      internalID: -1162859149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_35
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd77b2a4e3d57f440a4a99eacdd92bad
+      internalID: 2116350537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_36
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0848c1c62cc09f47904d3bbc5d552d1
+      internalID: 613969478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_37
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95abe5147f8972f4f89b89c704b58964
+      internalID: 1276371137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_38
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4492322a60cae2a45adc3561d61e5284
+      internalID: 659404366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_39
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d3e9329411c34940ba1f751efb233d8
+      internalID: 399505354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_40
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cc5f60924fd056468bb2e97ff5981eb
+      internalID: -1075800979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_41
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86da6a04adaf13441bf836c37b43e513
+      internalID: -969877464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_42
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 167dc67611a64c04a97326a1066ab289
+      internalID: -466049602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_43
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 425d9fe1a9183a04483c23639dd7888e
+      internalID: 1276050195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_44
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 410
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de516887f12e53c42b647291682aa1e2
+      internalID: 1657387706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_45
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 380
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eab937f9e1734994db3cf88865a03580
+      internalID: 726241095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_46
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 380
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 807e196f6f2195e45b07e22d08e1b861
+      internalID: 725110039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_47
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 380
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eed7c81842aa27247b22d99d86fdd36a
+      internalID: 394198769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_48
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 380
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7822ca81cf946e4f8e3631ce4624fbf
+      internalID: 2053955471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_49
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 380
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86a903900b945494b97b977d11e1b12f
+      internalID: 2045680566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_50
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 380
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5ceaa51f1859934babdd6b6e5e3f669
+      internalID: -1697642027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_51
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 380
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed9bb99afea707b47beb9b0170e21f5c
+      internalID: -1476943811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_52
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 350
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4aae0348400b4d54c95260f45266cb78
+      internalID: -1437104071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_53
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 350
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efe54d34a22339d4d9b163467f393372
+      internalID: -166694214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_54
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 350
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f4b12156f471634590df736a1550e07
+      internalID: 741702944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_55
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 350
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 613961ec09b69ab4cba353350d9ac807
+      internalID: -607163438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_56
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 350
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17b1617cff17ae94ebb67f3dfc3a20e0
+      internalID: -361407269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_57
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 350
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a16ba575a87a7a439a4ac1446662cd4
+      internalID: 192880328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_58
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 350
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b204738cc776aea449538de24c9e2abc
+      internalID: -1808540669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_59
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 350
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae1fbce1302018d409609c0b0bcf9732
+      internalID: 1693924457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_60
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 350
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cb6110da5cb8ad49b741b2c7da19542
+      internalID: -237028174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_61
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69b26a7e3f0aa9e49b70673781b0b381
+      internalID: 7924968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_62
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 320
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da963b7343166da4c8318a02e907ee4d
+      internalID: -343876273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_63
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 320
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff943445c4631244aa53c0e01fdcb45d
+      internalID: 1123796276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_64
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 320
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6188be15f571a5042a0cbb33ccf560d0
+      internalID: 272399087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_65
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 320
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12bad9a1316c61b40a74822e8c8a59e8
+      internalID: 479071750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_66
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 320
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1b38e509b71a7546a5f9084537ae862
+      internalID: -1641366978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_67
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 320
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c90b1bb9d2319342b4c8e5ba2abd3b6
+      internalID: -1399771556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_68
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 320
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dd1aa617dfdcfb45acc76bc014bb4b3
+      internalID: 1747855542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_69
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 320
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c06a34ef98073e9489b1195bc0003ee3
+      internalID: -1430430471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_70
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 320
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7580308fd1813004ca739b6277934be7
+      internalID: -132343587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_71
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 320
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6ebe0e40823cb74fbe8d6e847ee79ea
+      internalID: 1153207769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 290
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b552cdaf7acffa64e9ce349d558dba0b
+      internalID: 1332902491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_73
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 290
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e75ca62ae55bbd4bac873aed3fa31b3
+      internalID: 922815470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_74
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 290
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fcb678b2c80e7940930c0b8fbb97b78
+      internalID: 1952100263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_75
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 290
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 531f734f193490b4f9d42b12cb84d84c
+      internalID: 732374415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_76
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 290
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f10d71fdda4fabe4ca3c7f8ffcabe36d
+      internalID: 1759755853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_77
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 290
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ccb49a12c77f5044a12b1743c2f09c6
+      internalID: 2011879800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_78
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 290
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35705c3e8d10ac348a76f74b5bcf1b0e
+      internalID: -1248190406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_79
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 290
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69c4efdc68d71604a9dd779d5801e42c
+      internalID: 1730115263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_80
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 290
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 219ea1550a812934fb72a5d36c19ed36
+      internalID: -2085704929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_81
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 290
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fdf28d94aabb1c438d578a29ae4d614
+      internalID: 1458617731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_82
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 290
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cec9a6d841d81644b5c1715015eebe8
+      internalID: -1691237406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_83
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 264886c5a52c8fa478edf2bb2c00fc0e
+      internalID: 597465401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_84
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 260
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46849999d58688c4fa84b9f38be06027
+      internalID: -541378454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_85
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 260
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ed5b5612a7fa4c4790a327b96ee0e04
+      internalID: -797134696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_86
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 260
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ec1fbe4c594402498ba1dc3e139cf05
+      internalID: 1314200192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_87
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 260
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de032096af3d22a4e8d7a1a1da0c8d4d
+      internalID: -30628056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_88
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 260
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c16a4dd73a4f6b742a6020e841e02845
+      internalID: 1134549945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_89
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 260
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe1241ee4064634489c0152f94eb868d
+      internalID: 744396494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_90
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 260
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbe33abd7b4c14c46bfa03b7bb5f9dc5
+      internalID: -1003715167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_91
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 230
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7f11d87f4fb85d4d8011327e7ab9a44
+      internalID: -293786788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_92
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 230
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47b4b6bfcbb372348aef846a5ed0fa0e
+      internalID: -2012826507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_93
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 230
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 846523d4203d92442b6c26b2ecf4b452
+      internalID: 254552094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_94
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 200
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d86bc2dc8d97a344896ecf7d93b3c647
+      internalID: -933459240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_95
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 200
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52995405ccd87a4459c90c99e1278916
+      internalID: 1455700530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_96
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 200
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a8a4234de3cfac4eb8cc0a253ad1f9f
+      internalID: -929776165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_97
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 170
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2007622b834029a48879d548eaccd855
+      internalID: 59201828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_98
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 170
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 932bb0d365cb7174fb68744d9acbf09f
+      internalID: -1642936543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_99
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 170
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9662fdcd4257cd843baf16d31b23d329
+      internalID: -1091067129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_100
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 140
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32c5545e8699f8343af412fabe499cc9
+      internalID: 767532971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_101
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 140
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21187004f9d853442be18d7f133c7539
+      internalID: -1623861930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walls,Floor,Sky-Recovered-Recovered_102
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 140
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22142b5c594b3474f8a181e6ec235eeb
+      internalID: 987339954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Walls,Floor,Sky-Recovered-Recovered_0: -1703352668
+      Walls,Floor,Sky-Recovered-Recovered_1: 461635801
+      Walls,Floor,Sky-Recovered-Recovered_10: 1975180251
+      Walls,Floor,Sky-Recovered-Recovered_100: 767532971
+      Walls,Floor,Sky-Recovered-Recovered_101: -1623861930
+      Walls,Floor,Sky-Recovered-Recovered_102: 987339954
+      Walls,Floor,Sky-Recovered-Recovered_11: -648972288
+      Walls,Floor,Sky-Recovered-Recovered_12: -1510578778
+      Walls,Floor,Sky-Recovered-Recovered_13: -872761031
+      Walls,Floor,Sky-Recovered-Recovered_14: -381773198
+      Walls,Floor,Sky-Recovered-Recovered_15: -1555360489
+      Walls,Floor,Sky-Recovered-Recovered_16: 440713053
+      Walls,Floor,Sky-Recovered-Recovered_17: 1877879499
+      Walls,Floor,Sky-Recovered-Recovered_18: 383275270
+      Walls,Floor,Sky-Recovered-Recovered_19: 1763444244
+      Walls,Floor,Sky-Recovered-Recovered_2: -65990896
+      Walls,Floor,Sky-Recovered-Recovered_20: 1725940549
+      Walls,Floor,Sky-Recovered-Recovered_21: 77397467
+      Walls,Floor,Sky-Recovered-Recovered_22: 929913442
+      Walls,Floor,Sky-Recovered-Recovered_23: -1444704281
+      Walls,Floor,Sky-Recovered-Recovered_24: 1660460115
+      Walls,Floor,Sky-Recovered-Recovered_25: -1524533433
+      Walls,Floor,Sky-Recovered-Recovered_26: 1947234921
+      Walls,Floor,Sky-Recovered-Recovered_27: 882235387
+      Walls,Floor,Sky-Recovered-Recovered_28: -2067565682
+      Walls,Floor,Sky-Recovered-Recovered_29: -1737378006
+      Walls,Floor,Sky-Recovered-Recovered_3: -1606708731
+      Walls,Floor,Sky-Recovered-Recovered_30: -841978628
+      Walls,Floor,Sky-Recovered-Recovered_31: 213096033
+      Walls,Floor,Sky-Recovered-Recovered_32: 2060622707
+      Walls,Floor,Sky-Recovered-Recovered_33: -1074107644
+      Walls,Floor,Sky-Recovered-Recovered_34: -1162859149
+      Walls,Floor,Sky-Recovered-Recovered_35: 2116350537
+      Walls,Floor,Sky-Recovered-Recovered_36: 613969478
+      Walls,Floor,Sky-Recovered-Recovered_37: 1276371137
+      Walls,Floor,Sky-Recovered-Recovered_38: 659404366
+      Walls,Floor,Sky-Recovered-Recovered_39: 399505354
+      Walls,Floor,Sky-Recovered-Recovered_4: 1358152243
+      Walls,Floor,Sky-Recovered-Recovered_40: -1075800979
+      Walls,Floor,Sky-Recovered-Recovered_41: -969877464
+      Walls,Floor,Sky-Recovered-Recovered_42: -466049602
+      Walls,Floor,Sky-Recovered-Recovered_43: 1276050195
+      Walls,Floor,Sky-Recovered-Recovered_44: 1657387706
+      Walls,Floor,Sky-Recovered-Recovered_45: 726241095
+      Walls,Floor,Sky-Recovered-Recovered_46: 725110039
+      Walls,Floor,Sky-Recovered-Recovered_47: 394198769
+      Walls,Floor,Sky-Recovered-Recovered_48: 2053955471
+      Walls,Floor,Sky-Recovered-Recovered_49: 2045680566
+      Walls,Floor,Sky-Recovered-Recovered_5: -1517980199
+      Walls,Floor,Sky-Recovered-Recovered_50: -1697642027
+      Walls,Floor,Sky-Recovered-Recovered_51: -1476943811
+      Walls,Floor,Sky-Recovered-Recovered_52: -1437104071
+      Walls,Floor,Sky-Recovered-Recovered_53: -166694214
+      Walls,Floor,Sky-Recovered-Recovered_54: 741702944
+      Walls,Floor,Sky-Recovered-Recovered_55: -607163438
+      Walls,Floor,Sky-Recovered-Recovered_56: -361407269
+      Walls,Floor,Sky-Recovered-Recovered_57: 192880328
+      Walls,Floor,Sky-Recovered-Recovered_58: -1808540669
+      Walls,Floor,Sky-Recovered-Recovered_59: 1693924457
+      Walls,Floor,Sky-Recovered-Recovered_6: 1517703867
+      Walls,Floor,Sky-Recovered-Recovered_60: -237028174
+      Walls,Floor,Sky-Recovered-Recovered_61: 7924968
+      Walls,Floor,Sky-Recovered-Recovered_62: -343876273
+      Walls,Floor,Sky-Recovered-Recovered_63: 1123796276
+      Walls,Floor,Sky-Recovered-Recovered_64: 272399087
+      Walls,Floor,Sky-Recovered-Recovered_65: 479071750
+      Walls,Floor,Sky-Recovered-Recovered_66: -1641366978
+      Walls,Floor,Sky-Recovered-Recovered_67: -1399771556
+      Walls,Floor,Sky-Recovered-Recovered_68: 1747855542
+      Walls,Floor,Sky-Recovered-Recovered_69: -1430430471
+      Walls,Floor,Sky-Recovered-Recovered_7: 1583411427
+      Walls,Floor,Sky-Recovered-Recovered_70: -132343587
+      Walls,Floor,Sky-Recovered-Recovered_71: 1153207769
+      Walls,Floor,Sky-Recovered-Recovered_72: 1332902491
+      Walls,Floor,Sky-Recovered-Recovered_73: 922815470
+      Walls,Floor,Sky-Recovered-Recovered_74: 1952100263
+      Walls,Floor,Sky-Recovered-Recovered_75: 732374415
+      Walls,Floor,Sky-Recovered-Recovered_76: 1759755853
+      Walls,Floor,Sky-Recovered-Recovered_77: 2011879800
+      Walls,Floor,Sky-Recovered-Recovered_78: -1248190406
+      Walls,Floor,Sky-Recovered-Recovered_79: 1730115263
+      Walls,Floor,Sky-Recovered-Recovered_8: -457209682
+      Walls,Floor,Sky-Recovered-Recovered_80: -2085704929
+      Walls,Floor,Sky-Recovered-Recovered_81: 1458617731
+      Walls,Floor,Sky-Recovered-Recovered_82: -1691237406
+      Walls,Floor,Sky-Recovered-Recovered_83: 597465401
+      Walls,Floor,Sky-Recovered-Recovered_84: -541378454
+      Walls,Floor,Sky-Recovered-Recovered_85: -797134696
+      Walls,Floor,Sky-Recovered-Recovered_86: 1314200192
+      Walls,Floor,Sky-Recovered-Recovered_87: -30628056
+      Walls,Floor,Sky-Recovered-Recovered_88: 1134549945
+      Walls,Floor,Sky-Recovered-Recovered_89: 744396494
+      Walls,Floor,Sky-Recovered-Recovered_9: 913968366
+      Walls,Floor,Sky-Recovered-Recovered_90: -1003715167
+      Walls,Floor,Sky-Recovered-Recovered_91: -293786788
+      Walls,Floor,Sky-Recovered-Recovered_92: -2012826507
+      Walls,Floor,Sky-Recovered-Recovered_93: 254552094
+      Walls,Floor,Sky-Recovered-Recovered_94: -933459240
+      Walls,Floor,Sky-Recovered-Recovered_95: 1455700530
+      Walls,Floor,Sky-Recovered-Recovered_96: -929776165
+      Walls,Floor,Sky-Recovered-Recovered_97: 59201828
+      Walls,Floor,Sky-Recovered-Recovered_98: -1642936543
+      Walls,Floor,Sky-Recovered-Recovered_99: -1091067129
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

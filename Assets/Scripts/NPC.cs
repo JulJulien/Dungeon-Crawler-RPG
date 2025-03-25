@@ -42,6 +42,7 @@ public class NPC: MonoBehaviour
             {
                 Destroy(gameObject);
                 Debug.Log("NPC Awake: Destroyed duplicate NPC");
+                Debug.Log("NPC Awake: " + this.Name);
                 return;
             }
         }

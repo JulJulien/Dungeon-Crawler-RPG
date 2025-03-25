@@ -27,6 +27,7 @@ public class OverworldBehavior : MonoBehaviour
     private float previousY;
     float deltaX;
     float deltaY;
+    private static bool isInCombat = false;
 
     void Awake(){
         pos_x = new List<float>(new float[array_size]);
@@ -41,7 +42,7 @@ public class OverworldBehavior : MonoBehaviour
     // When Player or PartyMember collides with an Enemy, the Enemy will enter combat.
     private void OnTriggerEnter2D(Collider2D collider){
         // Check if the Enemy collided with the Player or a PartyMember
-        if (isEnemy)
+        if (isEnemy && !isInCombat)
         {
             Debug.Log("OverworldBehavior OnTriggerEnter2D");
             if (collider.CompareTag("Player") || collider.CompareTag("PartyMember"))
@@ -50,6 +51,7 @@ public class OverworldBehavior : MonoBehaviour
                 Enemy enemy = GetComponent<Enemy>();
                 if (enemy.EnemyCombatPrefab != null)
                 {
+                    isInCombat = true;
                     Debug.Log("OverworldBehavior OnTriggerEnter2D Enemy");
                     GameManager.GameManagerReference.SetPartyMemberList(PartyManager.Instance.PartyMemberList);
                     GameManager.GameManagerReference.SetEnemyObject(enemy.gameObject);
@@ -61,12 +63,34 @@ public class OverworldBehavior : MonoBehaviour
                     Debug.Log("Player has entered " + enemyPrefab.name + " trigger... Loading CombatUI");
 
                     LastSceneName = SceneManager.GetActiveScene().name;
-                    SceneManager.LoadScene("CombatUI");
+                    StartCoroutine(LoadCombatScene());
                 }
                 else{Debug.LogWarning("Missing Enemy Prefab");}
             }
         }
     }
+
+    private IEnumerator LoadCombatScene()
+    {
+        // Check if combat scene is already loaded
+        if (SceneManager.GetSceneByName("CombatUI").isLoaded)
+        {
+            Debug.LogWarning("Combat scene is already loaded!");
+            yield break;
+        }
+
+        // Load the combat scene additively
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("CombatUI", LoadSceneMode.Additive);
+        while (!asyncLoad.isDone)
+        {
+            yield return null;
+        }
+
+        // Set the combat scene as active
+        Scene combatScene = SceneManager.GetSceneByName("CombatUI");
+        SceneManager.SetActiveScene(combatScene);
+    }
+
     // This switch statement will set the current state of the NPC. And the Update function will handle the movement.
     public void SetOverworldState(OverworldState currentState){
         switch (currentState)
@@ -87,6 +111,7 @@ public class OverworldBehavior : MonoBehaviour
                 isEnemy = true;
                 break;
             case OverworldState.DEAD:
+                Debug.Log("OverworldBehavior SetOverworldState DEAD");
                 isEnemy = false;
                 break;
         }  

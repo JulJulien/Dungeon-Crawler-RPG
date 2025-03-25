@@ -15,6 +15,8 @@ public class PlayerController : MonoBehaviour
     public float moveSpeed = 5f;
     public float sprintSpeedMultiplier =2f;
     private Vector3 lastControlledPosition;
+    [SerializeField] public List<string> scenes;
+
 
     private void Awake()
     {

@@ -32,9 +32,6 @@ public class GameManager : MonoBehaviour
 
     public void SetEnemyNPC(NPC enemyNPC){
         EnemyNPC = enemyNPC;
-        if (enemyNPC != null) {
-            DontDestroyOnLoad(enemyNPC.gameObject);
-        }
         Debug.Log("CombatManager: Current NPC: " + EnemyNPC);
     }
 

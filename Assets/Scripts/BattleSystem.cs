@@ -88,10 +88,11 @@ public class BattleSystem : MonoBehaviour
             case BattleState.WON:
                 // Won logic
                 Debug.Log("VICTORY");
-                SetIsEnemy(_currentNPC);
+                SetDead(_currentNPC);
                 GameFlags.Instance.SetFlag("needlesResolved", true);
                 Debug.Log("needlesResolved flag set to true");
-                SceneManager.LoadScene(OverworldBehavior.LastSceneName);
+                // Unload the scene
+                SceneManager.UnloadSceneAsync("CombatUI");
                 break;
             case BattleState.LOST:
                 Debug.Log("YOU LOOSE");
@@ -764,9 +765,25 @@ public class BattleSystem : MonoBehaviour
 
 
     #region VICTORY
-    public void SetIsEnemy(NPC enemy){
-        enemy.GetComponent<OverworldBehavior>().isEnemy = false;
-        Debug.Log("SetIsEnemy: " + enemy.Name + " is now an enemy: " + enemy.GetComponent<OverworldBehavior>().isEnemy);
+    public void SetDead(NPC enemy)
+    {
+        // Get the original enemy from the overworld scene
+        Scene overworldScene = SceneManager.GetSceneByName(OverworldBehavior.LastSceneName);
+        SceneManager.SetActiveScene(overworldScene);
+        
+        // Find the original enemy in the overworld scene
+        var originalEnemy = GameManager.GameManagerReference.EnemyObject;
+        if (originalEnemy != null)
+        {
+            var overworldBehavior = originalEnemy.GetComponent<OverworldBehavior>();
+            if (overworldBehavior != null)
+            {
+                overworldBehavior.currentState = OverworldState.DEAD;
+                overworldBehavior.SetOverworldState(OverworldState.DEAD);
+                Debug.Log($"Set {enemy.Name} state to DEAD in overworld");
+            }
+        }
     }
     #endregion
+
 }

@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
+    #region Singleton and Variables
     // Make this a singleton for easy access.
     public static DialogueManager Instance;
 
@@ -22,7 +23,9 @@ public class DialogueManager : MonoBehaviour
     private DialogueEntry _currentEntry;       // the current CSV line data
     private int _sentenceIndex;
     private bool _isCombatDialogue;
+    #endregion
 
+    #region Unity Lifecycle
     private void Awake()
     {
         if (FindObjectOfType<UnityEngine.EventSystems.EventSystem>() == null)
@@ -68,7 +71,9 @@ public class DialogueManager : MonoBehaviour
             }
         }
     }
+    #endregion
 
+    #region Dialogue Core
     /// <summary>
     /// Start the dialogue by ID, for a given NPC.
     /// If multiple entries have the same ID, checks conditions and picks the most appropriate one.
@@ -90,9 +95,9 @@ public class DialogueManager : MonoBehaviour
             return;
         }
         
-        // Find the entry with valid conditions and highest count of conditions
+        // Find the entry with valid conditions and highest complexity
         DialogueEntry validEntry = null;
-        int highestConditionCount = -1;
+        int highestComplexity = -1;
         DialogueEntry defaultEntry = null;
         
         foreach (DialogueEntry entry in matchingEntries)
@@ -104,23 +109,24 @@ public class DialogueManager : MonoBehaviour
                 continue;
             }
             
-            // Check if this entry's conditions are met
+            // Check if this entry's conditions are met using our enhanced condition system
             if (GameFlags.Instance.EvaluateCondition(entry.condition))
             {
-                // Count how many individual conditions are in this entry
-                // We'll use '&' as delimiter to count individual conditions
-                int conditionCount = 1;
-                if (!string.IsNullOrEmpty(entry.condition))
-                {
-                    conditionCount = entry.condition.Split('&').Length;
-                }
+                Debug.Log($"Condition '{entry.condition}' evaluates to TRUE");
                 
-                // If this entry has more conditions than current best, or we have no valid entry yet
-                if (conditionCount > highestConditionCount || validEntry == null)
+                // Calculate the complexity of this condition for specificity ranking
+                int complexity = CalculateConditionComplexity(entry.condition);
+                
+                // If this entry has more complex conditions than current best, use it
+                if (complexity > highestComplexity || validEntry == null)
                 {
                     validEntry = entry;
-                    highestConditionCount = conditionCount;
+                    highestComplexity = complexity;
                 }
+            }
+            else
+            {
+                Debug.Log($"Condition '{entry.condition}' evaluates to FALSE");
             }
         }
         
@@ -210,7 +216,56 @@ public class DialogueManager : MonoBehaviour
             }
         }
     }
+    #endregion
 
+    #region Condition Handling
+    // Helper method to calculate condition complexity for prioritization
+    private int CalculateConditionComplexity(string condition)
+    {
+        if (string.IsNullOrEmpty(condition))
+            return 0;
+            
+        int complexity = 0;
+        
+        // Count logical operators
+        complexity += CountOccurrences(condition, "&&");
+        complexity += CountOccurrences(condition, "||");
+        complexity += CountOccurrences(condition, "!");
+        
+        // Count single & for backward compatibility
+        complexity += CountOccurrences(condition, "&") - (2 * CountOccurrences(condition, "&&")); // Adjust for double-counting
+        
+        // Count special condition tokens
+        if (condition.Contains("JOINED:")) complexity += 2;
+        if (condition.Contains("PLAYER_IS:")) complexity += 2;
+        if (condition.Contains("PLAYER_NOT:")) complexity += 2;
+        if (condition.Contains("DEFEATED:")) complexity += 2;
+        if (condition.Contains("RESOLVED:")) complexity += 2;
+        if (condition.Contains("HAS:")) complexity += 2;
+        
+        // Count parentheses groups
+        complexity += CountOccurrences(condition, "(");
+        
+        return complexity;
+    }
+    
+    // Helper method to count occurrences of a substring
+    private int CountOccurrences(string source, string substring)
+    {
+        int count = 0;
+        int index = 0;
+        
+        while ((index = source.IndexOf(substring, index)) != -1)
+        {
+            count++;
+            index += substring.Length;
+        }
+        
+        return count;
+    }
+    #endregion
+
+    #region UI Management
     private void GenerateChoiceButtons(List<DialogueChoice> choices)
     {
         if (choicesContainer == null)
@@ -278,6 +333,16 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
+    private void ClearChoices()
+    {
+        for (int i = choicesContainer.childCount - 1; i >= 0; i--)
+        {
+            Destroy(choicesContainer.GetChild(i).gameObject);
+        }
+    }
+    #endregion
+
+    #region Dialogue Flow Control
     private void OnClickOrPressToContinue()
     {
         // _endingSoon is no longer needed since we end dialogue automatically
@@ -293,6 +358,20 @@ public class DialogueManager : MonoBehaviour
         DisplayCurrentSentence();
     }
 
+    private void EndDialogue()
+    {
+        dialoguePanel.SetActive(false);
+        _currentEntry = null;
+        _currentNPC = null;
+        _sentenceIndex = 0;
+        ClearChoices();
+
+        // Only resume battle flow if we're in a battle scene
+        FindObjectOfType<BattleSystem>()?.SetState(BattleState.READTURNLIST);
+    }
+    #endregion
+
+    #region Choice Handling
     public void HandleChoiceSelection(DialogueChoice choice)
     {
         Debug.Log("HandleChoiceSelection called for choice: " + choice.choiceText);
@@ -341,6 +420,13 @@ public class DialogueManager : MonoBehaviour
                 {
                     pm.AddSpecificPartyMember(_currentNPC);
                 }
+                
+                // Mark the NPC as resolved through dialogue rather than combat
+                if (GameFlags.Instance != null && _currentNPC != null)
+                {
+                    GameFlags.Instance.MarkNpcAsResolved(_currentNPC.Name);
+                }
+                
                 // If in battle, sets the state to WON
                 FindObjectOfType<BattleSystem>()?.SetState(BattleState.WON);
             }
@@ -351,6 +437,12 @@ public class DialogueManager : MonoBehaviour
         }
         else if (functionName == "PacifyEnemy")
         {
+            // Mark the NPC as resolved through dialogue
+            if (GameFlags.Instance != null && _currentNPC != null)
+            {
+                GameFlags.Instance.MarkNpcAsResolved(_currentNPC.Name);
+            }
+            
             // This triggers the victory logic
             BattleSystem BattleSystemReference = FindObjectOfType<BattleSystem>();
             BattleSystemReference.SetState(BattleState.WON);
@@ -360,26 +452,7 @@ public class DialogueManager : MonoBehaviour
             Debug.Log($"Function call not recognized: {functionName}");
         }
     }
-
-    private void ClearChoices()
-    {
-        for (int i = choicesContainer.childCount - 1; i >= 0; i--)
-        {
-            Destroy(choicesContainer.GetChild(i).gameObject);
-        }
-    }
-    
-    private void EndDialogue()
-    {
-        dialoguePanel.SetActive(false);
-        _currentEntry = null;
-        _currentNPC = null;
-        _sentenceIndex = 0;
-        ClearChoices();
-
-        // Only resume battle flow if we're in a battle scene
-        FindObjectOfType<BattleSystem>()?.SetState(BattleState.READTURNLIST);
-    }
+    #endregion
 }
 
     /* Called when the player clicks "Join Party".

@@ -81,7 +81,7 @@ public class NPC: MonoBehaviour
         if (playerInRange && Input.GetKeyDown(KeyCode.E))
         {
             // Start the dialogue by ID, passing this NPC reference
-            DialogueManager.Instance.StartDialogueBySpeaker(Name, this);
+            DialogueManager.Instance.StartDialogue(dialogueID, this);
         }
     }
 

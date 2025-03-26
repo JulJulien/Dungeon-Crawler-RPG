@@ -7,6 +7,7 @@ using System;
 
 public class GameFlags : MonoBehaviour
 {
+    #region Singleton and Initialization
     public static GameFlags Instance;
 
     // Dictionary to store all game flags
@@ -38,7 +39,9 @@ public class GameFlags : MonoBehaviour
         // flags["etc"] = false; 
         // Add more flags as needed
     }
+    #endregion
 
+    #region Basic Flag Operations
     public bool GetFlag(string flagName)
     {
         return flags.ContainsKey(flagName) && flags[flagName];
@@ -51,7 +54,9 @@ public class GameFlags : MonoBehaviour
         else
             Debug.LogWarning($"Attempting to set undefined flag: {flagName}");
     }
+    #endregion
     
+    #region Enemy and NPC Status Tracking
     // Methods to track defeated enemies (through combat)
     public void MarkEnemyAsDefeated(string enemyName)
     {
@@ -97,7 +102,9 @@ public class GameFlags : MonoBehaviour
         
         return inSets || inParty;
     }
+    #endregion
 
+    #region Condition Evaluation System
     // Helper method to evaluate complex conditions with support for && (AND), || (OR), ! (NOT), and parentheses
     public bool EvaluateCondition(string condition)
     {
@@ -186,7 +193,9 @@ public class GameFlags : MonoBehaviour
         // Handle 'true' and 'false' literals (from parentheses substitution)
         if (expression == "true") return true;
         if (expression == "false") return false;
+    #endregion
 
+    #region Special Condition Handlers
         // Handle special conditions
         if (expression.StartsWith("PLAYER_IS:"))
         {
@@ -257,7 +266,9 @@ public class GameFlags : MonoBehaviour
         // Fall back to simple flag checking
         return GetFlag(expression);
     }
+    #endregion
 
+    #region Helper Methods
     private string[] SplitExpressionByOperator(string expression, string op)
     {
         // This handles splitting by operators while respecting nested expressions
@@ -287,4 +298,5 @@ public class GameFlags : MonoBehaviour
         parts.Add(expression.Substring(startIndex).Trim());
         return parts.ToArray();
     }
+    #endregion
 }

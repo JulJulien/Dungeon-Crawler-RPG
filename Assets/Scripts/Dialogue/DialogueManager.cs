@@ -454,12 +454,3 @@ public class DialogueManager : MonoBehaviour
     }
     #endregion
 }
-
-    /* Called when the player clicks "Join Party".
-    private void OnJoinClicked()
-    {
-        PartyManager PartyManagerReference = FindObjectOfType<PartyManager>();
-        // Call the party manager to add the NPC.
-        PartyManagerReference.AddSpecificPartyMember(currentNPC);
-        EndDialogue();
-    }*/

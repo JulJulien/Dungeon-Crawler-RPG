@@ -1,12 +1,17 @@
+#region Imports
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+#endregion
 
 public class CSVLoader : MonoBehaviour
 {
+    #region Singleton
     public static CSVLoader Instance;
+    #endregion
 
+    #region Data Structures
     [System.Serializable]
     public class DialogueCollection
     {
@@ -16,7 +21,9 @@ public class CSVLoader : MonoBehaviour
 
     public DialogueCollection mainDialogues = new DialogueCollection();
     public DialogueCollection combatDialogues = new DialogueCollection();
+    #endregion
 
+    #region Unity Lifecycle Methods
     private void Awake()
     {
         // Set up singleton instance.
@@ -34,7 +41,9 @@ public class CSVLoader : MonoBehaviour
         LoadDialogueCollection(mainDialogues);
         LoadDialogueCollection(combatDialogues);
     }
+    #endregion
 
+    #region Public Methods
     // Get dialogue entries with matching index from specific collection
     public List<DialogueEntry> GetDialogueEntries(int index, bool isCombatDialogue = false)
     {
@@ -48,7 +57,9 @@ public class CSVLoader : MonoBehaviour
         var entries = GetDialogueEntries(index, isCombatDialogue);
         return entries.Count > 0 ? entries[0] : null;
     }
+    #endregion
 
+    #region Private Methods
     private void LoadDialogueCollection(DialogueCollection collection)
     {
         string filePath = Path.Combine(Application.streamingAssetsPath, collection.csvFileName);
@@ -140,4 +151,5 @@ public class CSVLoader : MonoBehaviour
             }
         }
     }
+    #endregion
 }

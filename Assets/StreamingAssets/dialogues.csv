@@ -7,3 +7,5 @@ Index,Speaker,Condition,Dialogue,Choices,Notes
 3,Girl,JOINED:Needles,EWWWW!; WHY IS HE IN YOUR PARTY!; LEAVE ME ALONE!,,
 3,Girl,DEFEATED:Needles,Wow you made it out of the fight in one piece!; I wasn't much use out here.; But from here on out I would like to join you all in your adventures!,Join me$CALL:JoinParty;Never mind$END,
 4,Man,,Ah a fellow traveler. You look mighty sharp being a checkmark; You would make a strong fighter; Might I join you in your travels?,Join me$CALL:JoinParty;Never mind$END,
+5,Girl,,Hey Traveler. I am so hungry.; Do you have a food item I can have?,Sorry. No I don't$END,
+5,Girl,HAS:Mango,You have a mango!; Gimme and I'll join you!,Yes I do. Here you go.$CALL:JoinParty; Nah it's mine$END,

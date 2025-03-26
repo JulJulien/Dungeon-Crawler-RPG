@@ -19,11 +19,20 @@ public class CharacterSelect : MonoBehaviour
     {
         playerController = FindObjectOfType<PlayerController>();
         partyManager = FindObjectOfType<PartyManager>();
-
     }
 
     public void SelectCharacter(NPC playerNPC){
         playerController.TakeControlOfNPC(playerNPC);
+        // destroy all other NPCs
+        foreach (NPC npc in FindObjectsOfType<NPC>())
+        {
+            if (npc != playerNPC)
+            {
+                Destroy(npc.gameObject);
+            }
+        }
+        // destroy the object called "CharacterSelectUI"
+        Destroy(GameObject.Find("CharacterSelectUI"));
     }
     
     void Update()

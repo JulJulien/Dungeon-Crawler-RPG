@@ -13,7 +13,7 @@ public class PlayerController : MonoBehaviour
     private bool sprint;
     private bool interact;
     public bool canMove = true;
-    public float moveSpeed = 5f;
+    public float moveSpeed = 2f;
     public float sprintSpeedMultiplier =2f;
     private Vector3 lastControlledPosition;
     [SerializeField] public List<string> scenes;

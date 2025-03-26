@@ -19,14 +19,16 @@ public class SceneChanger : MonoBehaviour
             TransformPlayer();
         }else{Debug.Log("SceneChanger: No connection found");};
 
-        // if this scene is not in the list, add it
-        if(!PlayerController.Instance.scenes.Contains(SceneManager.GetActiveScene().name)){
-            PlayerController.Instance.scenes.Add(SceneManager.GetActiveScene().name);
-        }
+        if(PlayerController.Instance != null){
+            // if this scene is not in the list, add it
+            if(!PlayerController.Instance.scenes.Contains(SceneManager.GetActiveScene().name)){
+                PlayerController.Instance.scenes.Add(SceneManager.GetActiveScene().name);
+            }
 
-        // if this scene is not in the list, add it
-        if(!PlayerController.Instance.scenes.Contains(SceneManager.GetActiveScene().name)){
-            PlayerController.Instance.scenes.Add(SceneManager.GetActiveScene().name);
+            // if this scene is not in the list, add it
+            if(!PlayerController.Instance.scenes.Contains(SceneManager.GetActiveScene().name)){
+                PlayerController.Instance.scenes.Add(SceneManager.GetActiveScene().name);
+            }
         }
     }
 

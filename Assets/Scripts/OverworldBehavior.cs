@@ -27,7 +27,6 @@ public class OverworldBehavior : MonoBehaviour
     private float previousY;
     float deltaX;
     float deltaY;
-    private static bool isInCombat = false;
 
     void Awake(){
         pos_x = new List<float>(new float[array_size]);
@@ -42,7 +41,8 @@ public class OverworldBehavior : MonoBehaviour
     // When Player or PartyMember collides with an Enemy, the Enemy will enter combat.
     private void OnTriggerEnter2D(Collider2D collider){
         // Check if the Enemy collided with the Player or a PartyMember
-        if (isEnemy && !isInCombat)
+        Debug.Log("OverworldBehavior OnTriggerEnter2D isInCombat: ");
+        if (isEnemy)
         {
             Debug.Log("OverworldBehavior OnTriggerEnter2D");
             if (collider.CompareTag("Player") || collider.CompareTag("PartyMember"))
@@ -51,7 +51,6 @@ public class OverworldBehavior : MonoBehaviour
                 Enemy enemy = GetComponent<Enemy>();
                 if (enemy.EnemyCombatPrefab != null)
                 {
-                    isInCombat = true;
                     Debug.Log("OverworldBehavior OnTriggerEnter2D Enemy");
                     GameManager.GameManagerReference.SetPartyMemberList(PartyManager.Instance.PartyMemberList);
                     GameManager.GameManagerReference.SetEnemyObject(enemy.gameObject);

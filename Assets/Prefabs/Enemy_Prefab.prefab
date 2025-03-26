@@ -253,7 +253,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  componentTexture: {fileID: 10305, guid: 0000000000000000f000000000000000, type: 0}
   Name: 
   MaxHealth: 0
   CurrentHealth: 0

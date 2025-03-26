@@ -184,7 +184,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4453784526399952632, guid: 60887bbb4edbd8a4eaf8e17024094014, type: 3}
       propertyPath: dialogueID
-      value: 5
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19669,7 +19669,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 26
-      m_TileSpriteIndex: 26
+      m_TileSpriteIndex: 34
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -19779,7 +19779,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 15
-      m_TileSpriteIndex: 15
+      m_TileSpriteIndex: 26
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -22319,7 +22319,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 13
-      m_TileSpriteIndex: 13
+      m_TileSpriteIndex: 15
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -22579,7 +22579,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 4
-      m_TileSpriteIndex: 4
+      m_TileSpriteIndex: 13
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -23859,7 +23859,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 2
-      m_TileSpriteIndex: 2
+      m_TileSpriteIndex: 4
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -25634,12 +25634,12 @@ Tilemap:
     m_Data: {fileID: 1877879499, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: 461635801, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: -1703352668, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 3
     m_Data: {fileID: 440713053, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 213096033, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
+    m_Data: {fileID: -1703352668, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: 2060622707, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 2
@@ -25657,11 +25657,11 @@ Tilemap:
   - m_RefCount: 35
     m_Data: {fileID: 1276371137, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -466049602, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
+    m_Data: {fileID: 213096033, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 8
     m_Data: {fileID: 929913442, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 613969478, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
+    m_Data: {fileID: -466049602, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: -872761031, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 10
@@ -25683,7 +25683,7 @@ Tilemap:
   - m_RefCount: 4
     m_Data: {fileID: -1524533433, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 399505354, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
+    m_Data: {fileID: 613969478, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 12
     m_Data: {fileID: -1075800979, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 4
@@ -25698,8 +25698,8 @@ Tilemap:
     m_Data: {fileID: 1970993689, guid: 54de89399b21cd445940056ee1408b4c, type: 3}
   - m_RefCount: 23
     m_Data: {fileID: 200878379, guid: 54de89399b21cd445940056ee1408b4c, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 399505354, guid: ae58d1960f37b1b40acc217c09269bf8, type: 3}
   - m_RefCount: 18
     m_Data: {fileID: -2065701455, guid: 54de89399b21cd445940056ee1408b4c, type: 3}
   - m_RefCount: 6
@@ -31910,6 +31910,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1936871391015259365, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: itemName
+      value: Book
+      objectReference: {fileID: 0}
     - target: {fileID: 3336278138289295888, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.54

@@ -1,11 +1,20 @@
 Index,Speaker,Condition,Dialogue,Choices,Notes
-0,GENERIC,,I am a NPC,,
-1,Clown,!(JOINED:Hunter || PLAYER_IS:Hunter),A clown like me has no buisness being on an empty scene like this.; I'd join you in battle if we had stronger fighters with us.; I myself am weak.,,
-1,Clown,(JOINED:Hunter || PLAYER_IS:Hunter),Here we go!; A Hunter on your team will no doubt increase our odds of victory.; Lets do this!,Join me$CALL:JoinParty;Never mind$END,
-2,Hunter,,Ahh!; You startled me.; You can't be too cautious out here.; Just over there is a mad man.; He looks formidable.; I say we join forces and fight him!,Join me$CALL:JoinParty;Never mind$END,
-3,Girl,!RESOLVED:Needles,Do you see that doctor over there?; He's awfully creepy!; I wouldnt touch him with a ten foot pole.,,
-3,Girl,JOINED:Needles,EWWWW!; WHY IS HE IN YOUR PARTY!; LEAVE ME ALONE!,,
-3,Girl,DEFEATED:Needles,Wow you made it out of the fight in one piece!; I wasn't much use out here.; But from here on out I would like to join you all in your adventures!,Join me$CALL:JoinParty;Never mind$END,
-4,Man,,Ah a fellow traveler. You look mighty sharp being a checkmark; You would make a strong fighter; Might I join you in your travels?,Join me$CALL:JoinParty;Never mind$END,
-5,Girl,,Hey Traveler. I am so hungry.; Do you have a food item I can have?,Sorry. No I don't$END,
-5,Girl,HAS:Mango,You have a mango!; Gimme and I'll join you!,Yes I do. Here you go.$CALL:JoinParty; Nah it's mine$END,
+1,Hunter,PLAYER_IS:Hunter,*Practicing archery*; Always good to keep your skills sharp.; The woods are especially dangerous lately.,Take care$END,Hunter ambient when player
+1,Hunter,!PLAYER_IS:Hunter & JOINED:Guard,*Drawing bow at a distant target*; These woods are dangerous.; I've been tracking a Guard who's been causing trouble.; I'd join you...; but I see he's already with you...,Never mind$END,Hunter when Guard is in party
+1,Hunter,!PLAYER_IS:Hunter & !JOINED:Guard,*Drawing bow at a distant target*; These woods are dangerous.; I've been tracking a Guard who's been causing trouble.; With my archery skills; I could help keep you safe.,Join me$CALL:JoinParty;Not now$END,Hunter joins if no Guard
+1,Hunter,,*Drawing bow at a distant target*; These woods are dangerous.; Many threats lurk in the shadows.,Take care$END,Default Hunter dialogue
+
+2,Girl,PLAYER_IS:Girl,*Reading intently*; Knowledge is power.; I should share what I've learned with others.,Continue studying$END,Girl ambient when player
+2,Girl,!PLAYER_IS:Girl & HAS:Book,*Eyes lighting up*; You found it!; This is exactly what I was looking for!; I'd love to join you on your journey.; We could learn so much together!,Join me$CALL:JoinParty;Keep the book$END,Girl joins with book
+2,Girl,!PLAYER_IS:Girl,*Frantically searching through library shelves*; Oh! Hello there.; I've been looking everywhere for this particular book.; It's supposed to contain ancient knowledge.; Would you help me look for it?,I'll keep an eye out$END,Initial Girl encounter
+2,Girl,,*Reading quietly*; So many books so little time.,Goodbye$END,Default Girl dialogue
+
+3,Man,PLAYER_IS:Man,*Training with sword*; Stay vigilant.; There are both friends and foes among us.,Carry on$END,Man ambient when player
+3,Man,!PLAYER_IS:Man & DEFEATED:Knives,*Examining his sword*; I saw your fight with Knives.; Sometimes violence is necessary.; You seem like a capable warrior.,Join me$CALL:JoinParty;Not interested$END,Man after Knives defeated
+3,Man,!PLAYER_IS:Man & RESOLVED:Knives,*Sheathing his sword*; Impressive how you handled Knives peacefully.; It takes strength to show mercy.; I'd be honored to join your cause.,Join me$CALL:JoinParty;Not interested$END,Man after Knives resolved
+3,Man,,*Training with determination*; A warrior must always be prepared.,Farewell$END,Default Man dialogue
+
+4,Clown,PLAYER_IS:Clown,*Performing tricks*; The show must go on!; Even in these troubled times we need laughter.,Keep entertaining$END,Clown ambient when player
+4,Clown,!PLAYER_IS:Clown & HAS:Key,*Stops juggling*; Is that...? The key to my prison!; You're a lifesaver!; With this I can finally leave this place.; Let me join you - I promise to keep things entertaining!,Join me$CALL:JoinParty;Keep practicing$END,Clown joins with key
+4,Clown,!PLAYER_IS:Clown,*Juggling colorful balls*; Ohoho! Welcome to my little show!; I'd love to join your merry band...; But I'm locked in here.; If only someone had the key to free me...,Good luck$END,Initial Clown encounter
+4,Clown,,*Juggling absently*; The life of a performer is never dull.,See you later$END,Default Clown dialogue

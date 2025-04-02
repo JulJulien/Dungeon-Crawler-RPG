@@ -17,6 +17,7 @@ public class AttackButton: MonoBehaviour{
         BattleSystem.SelectedAttack = attack;
         Debug.Log($"SelectedAttack = {attack}");
 
-        BattleSystemReference.SelectEnemyComponent();
+        BattleSystemReference.PMATTACK.SelectEnemyComponent();
     }
+
 }

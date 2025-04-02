@@ -97,7 +97,7 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     }
     private IEnumerator FlashEffect(){
         // Get the attack that will be used
-        AttackSO attack = battleSystem.GetComponentAttack(this);
+        AttackSO attack = GetComponentAttack(this);
         componentNameText.GetComponent<Text>().text = attack.attackName;
         
         componentImage.color = Color.white*0.7f;
@@ -158,7 +158,7 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     private void StartFade()
     {
         componentImage.color = Color.clear;
-        battleSystem.DeactivateEnemyComponents();
+        battleSystem.PMATTACK.DeactivateEnemyComponents();
     }
 
     public void ApplyStatusEffect(ConditionSO effect)
@@ -199,4 +199,10 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         componentNameText.GetComponent<Text>().text = "";
     }
+
+    public AttackSO GetComponentAttack(EnemyComponent component){
+        // Select random attack from component's attack list
+        int randomIndex = Random.Range(0, component.AttackList_SO.Count);
+        return component.AttackList_SO[randomIndex];
+    }   
 }

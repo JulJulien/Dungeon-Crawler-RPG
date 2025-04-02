@@ -6,7 +6,6 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using JetBrains.Annotations;
 using EventSystem = UnityEngine.EventSystems.EventSystem;
 

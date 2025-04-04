@@ -6,30 +6,30 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
+    path: Assets/Scenes/Testing (Old)/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
     path: Assets/Scenes/CombatUI.unity
     guid: 6a2de8c5ae7cd95498aebaa6022bc829
   - enabled: 1
-    path: Assets/Scenes/AI Testing.unity
+    path: Assets/Scenes/Testing (Old)/AI Testing.unity
     guid: 2481526de69a68a478187c6741695677
   - enabled: 1
     path: Assets/Scenes/SceneTemplate.unity
     guid: 78234d175876c2c418bf1343f66b1c7a
   - enabled: 1
-    path: Assets/Scenes/PlayableScenes/ForestExit.unity
+    path: Assets/Scenes/MidTerm/ForestExit.unity
     guid: 13d82e418039a9e489372de2779aee55
   - enabled: 1
-    path: Assets/Scenes/PlayableScenes/Dungeon1.unity
+    path: Assets/Scenes/MidTerm/Dungeon1.unity
     guid: c40d429fc5225bb42b7d5b3c7b238b25
   - enabled: 1
-    path: Assets/Scenes/PlayableScenes/Dungeon2.unity
+    path: Assets/Scenes/MidTerm/Dungeon2.unity
     guid: a7e2c3c5ecc259340abaaa84dc0eaf70
   - enabled: 1
-    path: Assets/Scenes/PlayableScenes/Library1.unity
+    path: Assets/Scenes/MidTerm/Library1.unity
     guid: 78954f48ced7e8c4bbf8b6fa14d58903
   - enabled: 1
-    path: Assets/Scenes/PlayableScenes/Jail.unity
+    path: Assets/Scenes/MidTerm/Jail.unity
     guid: 40fc87824b3567f438b789437b69653b
   m_configObjects: {}

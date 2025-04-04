@@ -16,7 +16,7 @@ TagManager:
   - Water
   - UI
   - 
-  - Player
+  - 
   - 
   - 
   - 
@@ -45,6 +45,27 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Player
+  - name: Ground Floor
     uniqueID: 3256493669
+    locked: 0
+  - name: Ground Detail
+    uniqueID: 3861890845
+    locked: 0
+  - name: Walk Infront
+    uniqueID: 4292680391
+    locked: 0
+  - name: Colliders
+    uniqueID: 1099038711
+    locked: 0
+  - name: Player Layer
+    uniqueID: 3455972643
+    locked: 0
+  - name: Walk Behind
+    uniqueID: 2511161643
+    locked: 0
+  - name: Decor
+    uniqueID: 2011824997
+    locked: 0
+  - name: Black Space
+    uniqueID: 4221854719
     locked: 0

@@ -29,4 +29,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/PlayableScenes/Library1.unity
     guid: 78954f48ced7e8c4bbf8b6fa14d58903
+  - enabled: 1
+    path: Assets/Scenes/PlayableScenes/Jail.unity
+    guid: 40fc87824b3567f438b789437b69653b
   m_configObjects: {}

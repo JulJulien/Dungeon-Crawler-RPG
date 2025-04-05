@@ -26,8 +26,6 @@ public class CharacterSelect : MonoBehaviour
         // destroy all other NPCs
 
         // if the scene is called ForestExist, destroy all NPCs that are not the playerNPC
-        if (SceneManager.GetActiveScene().name == "ForestExit")
-        {
         foreach (NPC npc in FindObjectsOfType<NPC>())
         {
             if (npc != playerNPC)
@@ -37,7 +35,6 @@ public class CharacterSelect : MonoBehaviour
         }
         // destroy the object called "CharacterSelectUI"
         Destroy(GameObject.Find("CharacterSelectUI"));
-        }
     }       
     
     void Update()

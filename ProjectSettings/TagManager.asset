@@ -16,7 +16,7 @@ TagManager:
   - Water
   - UI
   - 
-  - Player
+  - 
   - 
   - 
   - 
@@ -45,6 +45,12 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Player
+  - name: Floor
     uniqueID: 3256493669
+    locked: 0
+  - name: Depth Layer
+    uniqueID: 2712435067
+    locked: 0
+  - name: Above
+    uniqueID: 1870073243
     locked: 0

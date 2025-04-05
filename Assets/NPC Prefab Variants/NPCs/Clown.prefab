@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_SpriteTilingProperty.adaptiveTilingThreshold
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: -4520743732228970051, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: currentState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -402882525829314641, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: Name
       value: Clown
@@ -143,6 +147,10 @@ PrefabInstance:
     - target: {fileID: 7815344671363655423, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: m_Name
       value: Clown
+      objectReference: {fileID: 0}
+    - target: {fileID: 7815344671363655423, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_TagString
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: Name

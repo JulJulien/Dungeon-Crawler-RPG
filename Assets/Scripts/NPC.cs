@@ -28,9 +28,11 @@ public class NPC: MonoBehaviour
     public GameObject interactionPrompt;
     
     private bool playerInRange = false;
+    private SpriteRenderer spriteRenderer;
    
     void Awake()
     {
+        spriteRenderer = GetComponent<SpriteRenderer>();
         Debug.Log("NPC Awake");
         // Check if this NPC already exists in the scene
         NPC[] npcsInScene = FindObjectsOfType<NPC>();
@@ -110,4 +112,5 @@ public class NPC: MonoBehaviour
             }
         }
     }
+
 }

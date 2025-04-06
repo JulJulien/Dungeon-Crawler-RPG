@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: SawCleaver
   m_EditorClassIdentifier: 
   attackName: Saw Cleaver
-  damageType: 
+  damageType: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   baseDamage: 50
   additionalDamage: 0
-  attackDescription: 
-  attackCondition: {fileID: 0}
+  nTargets: 1

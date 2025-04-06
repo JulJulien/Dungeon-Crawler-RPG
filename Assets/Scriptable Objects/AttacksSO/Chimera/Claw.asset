@@ -13,13 +13,7 @@ MonoBehaviour:
   m_Name: Claw
   m_EditorClassIdentifier: 
   attackName: Claw
-  damageType: 
+  damageType: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   baseDamage: 10
   additionalDamage: 0
-  attackDescription: 
   nTargets: 1
-  canTargetSelf: 0
-  canTargetAllies: 0
-  canTargetEnemies: 0
-  statusEffects: []
-  effectChance: 1

@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Slash
   m_EditorClassIdentifier: 
   attackName: Slash
-  damageType: Physical
+  damageType: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   baseDamage: 50
   additionalDamage: 20
-  attackDescription: 'slashes at '
-  attackCondition: {fileID: 11400000, guid: 265faea848dea014a92b73497a0b4f15, type: 2}
+  nTargets: 1

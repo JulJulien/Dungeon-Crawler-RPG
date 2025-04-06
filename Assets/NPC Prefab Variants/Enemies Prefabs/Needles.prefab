@@ -91,8 +91,7 @@ MonoBehaviour:
   isHead: 0
   isCore: 0
   AttackList_SO: []
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &1946688676833972190
 MonoBehaviour:
@@ -264,8 +263,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: ea438f4cb9612e747a133a0c2c535373, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &2338490634179141432
 MonoBehaviour:
@@ -437,8 +435,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: 0804710dba299f34f856521d91466371, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &2583596431608034340
 MonoBehaviour:
@@ -609,8 +606,7 @@ MonoBehaviour:
   isHead: 1
   isCore: 0
   AttackList_SO: []
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &967110959092474061
 MonoBehaviour:
@@ -782,8 +778,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: 0804710dba299f34f856521d91466371, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &2548023816293242853
 MonoBehaviour:
@@ -955,8 +950,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: c593d11433bba7640ad5a56818fe9f91, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &5565538525227814127
 MonoBehaviour:
@@ -1290,7 +1284,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_PresetInfoIsWorld
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_ReferenceResolution.y

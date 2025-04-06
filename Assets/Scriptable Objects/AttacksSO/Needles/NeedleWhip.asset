@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: NeedleWhip
   m_EditorClassIdentifier: 
   attackName: Needle Whip
-  damageType: 
+  damageType: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   baseDamage: 70
   additionalDamage: 0
-  attackDescription: Needles whips you with his syeringes.
-  attackCondition: {fileID: 0}
+  nTargets: 1

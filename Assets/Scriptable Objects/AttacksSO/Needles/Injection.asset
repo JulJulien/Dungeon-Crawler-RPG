@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Injection
   m_EditorClassIdentifier: 
   attackName: Injection
-  damageType: 
+  damageType: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   baseDamage: 20
   additionalDamage: 0
-  attackDescription: Needles injects you with a black substance.
-  attackCondition: {fileID: 0}
+  nTargets: 1

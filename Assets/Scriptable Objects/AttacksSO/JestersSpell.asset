@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: JestersSpell
   m_EditorClassIdentifier: 
   attackName: Jesters Spell
-  damageType: 
+  damageType: {fileID: 11400000, guid: 0a904f37f28cc53499dd16732f0cdcfb, type: 2}
   baseDamage: 60
   additionalDamage: 0
-  attackDescription: 
-  attackCondition: {fileID: 0}
+  nTargets: 1

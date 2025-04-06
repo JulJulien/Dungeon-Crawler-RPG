@@ -40,11 +40,8 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public bool isHead;
     public bool isCore;
     public List<AttackSO> AttackList_SO;
-    public List<DamageTypeSO> Weaknesses_SO;
-    public List<DamageTypeSO> Resistances_SO;
-
+    public DamageTypeSO Type;
     public bool canHover = false;
-
     public bool IsDefeated => CurrentHealth <= 0;
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -159,40 +156,6 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         componentImage.color = Color.clear;
         battleSystem.PMATTACK.DeactivateEnemyComponents();
-    }
-
-    public void ApplyStatusEffect(ConditionSO effect)
-    {
-        // Add the status effect to a list of active effects
-        if (!activeStatusEffects.Contains(effect))
-        {
-            activeStatusEffects.Add(effect);
-            StartCoroutine(HandleStatusEffect(effect));
-        }
-    }
-
-    private List<ConditionSO> activeStatusEffects = new List<ConditionSO>();
-
-    private IEnumerator HandleStatusEffect(ConditionSO effect)
-    {
-        int remainingTurns = effect.duration;
-
-        while (remainingTurns > 0)
-        {
-            // Apply effect damage/healing
-            if (effect.damagePerTurn != 0)
-            {
-                CurrentHealth -= effect.damagePerTurn;
-                TakeDamageEffect();
-            }
-
-            // Wait for next turn
-            yield return new WaitForSeconds(1f);
-            remainingTurns--;
-        }
-
-        // Remove the effect when duration is over
-        activeStatusEffects.Remove(effect);
     }
 
     public void ResetComponentNameText()

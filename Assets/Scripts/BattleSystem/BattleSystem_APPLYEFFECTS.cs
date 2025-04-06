@@ -12,7 +12,7 @@ public class BattleSystem_APPLYEFFECTS: MonoBehaviour
         foreach (var target in targets)
         {
             // Apply damage
-            float totalDamage = CalculateDamage(attack);
+            float totalDamage = CalculateDamage(attack, target);
             target.CurrentHealth -= totalDamage;
             Debug.Log($"Applied {totalDamage} damage to {target.Name}");
 
@@ -28,20 +28,6 @@ public class BattleSystem_APPLYEFFECTS: MonoBehaviour
             {
                 target.TakeDamageEffect();
                 yield return new WaitForSeconds(1.0f);
-            }
-
-            // Apply status effects if any
-            if (attack.statusEffects != null && attack.statusEffects.Count > 0)
-            {
-                foreach (var effect in attack.statusEffects)
-                {
-                    if (Random.value <= attack.effectChance)
-                    {
-                        target.ApplyStatusEffect(effect);
-                        BattleSystemReference.combatUI.DescriptionText.text = $"{target.Name} was affected by {effect.name}!";
-                        yield return new WaitForSeconds(0.5f);
-                    }
-                }
             }
         }
 
@@ -84,6 +70,7 @@ public class BattleSystem_APPLYEFFECTS: MonoBehaviour
         {
             if ((component.isHead || component.isCore) && component.CurrentHealth <= 0)
             {
+                Debug.Log("Component Name: " + component.Name + " Component Health: " + component.CurrentHealth);
                 return true;
             }
         }
@@ -114,11 +101,43 @@ public class BattleSystem_APPLYEFFECTS: MonoBehaviour
 
         return false;
     }
-
-    private float CalculateDamage(AttackSO attack)
+    private float CalculateDamage(AttackSO attack, EnemyComponent target)
     {
         // Base damage calculation with random variation
-        float damageVariation = Random.Range(-attack.additionalDamage, attack.additionalDamage);
-        return attack.baseDamage + damageVariation;
+        float bonusDamage = Random.Range(-attack.additionalDamage, attack.additionalDamage);
+        Debug.Log($"Attack Type: {attack.damageType?.typeName}, Target Type: {target.Type?.typeName}");
+        float typeDamageBonus = DamageTypeMultiplier(attack.damageType, target.Type);
+        float damage = (attack.baseDamage + bonusDamage) * typeDamageBonus;
+        Debug.Log($"damage: {damage} bonusDamage: {bonusDamage} attack.baseDamage: {attack.baseDamage} attack.additionalDamage: {attack.additionalDamage} typeDamageBonus: {typeDamageBonus}");
+        return damage;
+    }
+    private float DamageTypeMultiplier(DamageTypeSO damageType, DamageTypeSO targetType){
+        switch(damageType.typeName) {
+            case "Physical":
+                if(targetType.typeName == "AntiArcane") {
+                    Debug.Log("Physical damage deals 25% additional damage to AntiArcane types");
+                    return 1.25f;
+                }
+                break;
+            case "Arcane":
+                if(targetType.typeName == "Physical") {
+                    Debug.Log("Arcane damage deals 25% additional damage to Physical types");
+                    return 1.25f;
+                }
+                break;
+            case "AntiArcane":
+                if(targetType.typeName == "Arcane") {
+                    Debug.Log("AntiArcane damage deals 25% additional damage to Arcane types");
+                    return 1.25f;
+                }
+                break;
+            case "Magic":
+                Debug.Log("Magic damage deals 50% additional damage to all types");
+                return 1.5f;
+            default:
+                return 1f;
+        }
+        Debug.Log("Default return for cases that fall through");
+        return 1f; // Default return for cases that fall through
     }
 }

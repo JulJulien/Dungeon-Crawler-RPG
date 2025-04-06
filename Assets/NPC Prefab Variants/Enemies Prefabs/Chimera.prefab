@@ -92,8 +92,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: 198da6cd8045fc64ca4cd1e3697d2cfe, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &5807270150166828165
 MonoBehaviour:
@@ -264,8 +263,7 @@ MonoBehaviour:
   isHead: 0
   isCore: 1
   AttackList_SO: []
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &2441950911163145294
 MonoBehaviour:
@@ -437,8 +435,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: 4b57321a5b5559f4e87cddae79a08600, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &1433938405610577978
 MonoBehaviour:
@@ -610,8 +607,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: c384d31e62f298640822407576ad3994, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &6543364334911051629
 MonoBehaviour:
@@ -782,8 +778,7 @@ MonoBehaviour:
   isHead: 0
   isCore: 0
   AttackList_SO: []
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &2386335591351122120
 MonoBehaviour:
@@ -955,8 +950,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: 6f2fa60e7a9002e44ae913b0aee3c79f, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &443186880612859676
 MonoBehaviour:
@@ -1127,8 +1121,7 @@ MonoBehaviour:
   isHead: 0
   isCore: 0
   AttackList_SO: []
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &7692151187358270162
 MonoBehaviour:
@@ -1300,8 +1293,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: c384d31e62f298640822407576ad3994, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &8611132081512110952
 MonoBehaviour:
@@ -1473,8 +1465,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: e5cfccdf6df06984693d26b38827606b, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &9059527010298803560
 MonoBehaviour:
@@ -1698,6 +1689,10 @@ PrefabInstance:
       propertyPath: Name
       value: Dragon Head
       objectReference: {fileID: 0}
+    - target: {fileID: 6272756542666676140, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: Type
+      value: 
+      objectReference: {fileID: 11400000, guid: 0a904f37f28cc53499dd16732f0cdcfb, type: 2}
     - target: {fileID: 6272756542666676140, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: isHead
       value: 0

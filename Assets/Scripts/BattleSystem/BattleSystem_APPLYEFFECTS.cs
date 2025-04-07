@@ -31,12 +31,15 @@ public class BattleSystem_APPLYEFFECTS: MonoBehaviour
             }
         }
 
+        // Clear the AttackTargets list
+        BattleSystem.AttackTargets.Clear();
+        BattleSystem.AttackTargetCount = 0;
+
         // Check victory conditions
         if (CheckVictoryConditions())
         {
             yield break; // Exit if battle is over
         }
-
 
         // Move to next turn
         BattleSystemReference.currentTurnIndex = (BattleSystemReference.currentTurnIndex + 1) % BattleSystemReference.TurnOrderList.Count;
@@ -64,7 +67,7 @@ public class BattleSystem_APPLYEFFECTS: MonoBehaviour
         }
     }
 
-     public bool IsEnemyCriticalComponentDefeated()
+    public bool IsEnemyCriticalComponentDefeated()
     {
         foreach (var component in BattleSystemReference.EnemyComponentManager.AllComponents)
         {

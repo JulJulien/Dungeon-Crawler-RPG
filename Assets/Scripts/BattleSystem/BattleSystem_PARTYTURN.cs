@@ -12,7 +12,7 @@ public class BattleSystem_PARTYTURN: MonoBehaviour
     See AttackButton.cs for more details.
     */
     public BattleSystem BattleSystemReference;
-    public void SetPartyMemberUI()
+    public void SetPartyMemberUI()  
     {
         Debug.Log("PartyTurn: " + BattleSystemReference.currentPartyMemebrsTurn);
 
@@ -36,7 +36,7 @@ public class BattleSystem_PARTYTURN: MonoBehaviour
             else
             {
                 BattleSystemReference.combatUI.attackButtons[i].GetComponent<AttackButton>().attack = BattleSystemReference.currentPartyMemebrsTurn.AvailableAttacks[i];
-                BattleSystemReference.combatUI.attackButtons[i].GetComponent<AttackButton>().SetAttackButton(BattleSystemReference.currentPartyMemebrsTurn.AvailableAttacks[i]);
+                BattleSystemReference.combatUI.attackButtons[i].GetComponent<AttackButton>().SetAttackButtonUI(BattleSystemReference.currentPartyMemebrsTurn.AvailableAttacks[i]);
                 Debug.Log("AttackButtonUI: attack = " + BattleSystemReference.combatUI.attackButtons[i].GetComponent<AttackButton>().attack);
             }
         }

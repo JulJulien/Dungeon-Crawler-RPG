@@ -168,7 +168,7 @@ public class BattleSystem_PMATTACK: MonoBehaviour
         return false;
     }
 
-        public bool CheckVictoryConditions()
+    public bool CheckVictoryConditions()
     {
         // Check if all enemies are defeated
         bool allEnemiesDefeated = BattleSystemReference.EnemyComponentManager.ActiveComponents.Count == 0 || 

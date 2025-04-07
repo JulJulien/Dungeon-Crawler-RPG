@@ -25,11 +25,14 @@ public class AttackButton: MonoBehaviour{
         BattleSystem.SelectedAttack = attack;
         Debug.Log($"SelectedAttack = {attack}");
 
+        BattleSystem.AttackTargetCount = attack.nTargets;
+        Debug.Log("AttackButton: AttackTargetCount = " + BattleSystem.AttackTargetCount);
+
         BattleSystemReference.PMATTACK.SelectEnemyComponent();
     }
 
     // OnClick Event calls the AttackButton
-    public void SetAttackButton(AttackSO attack)
+    public void SetAttackButtonUI(AttackSO attack)
     {
         Debug.Log("AttackSO: " + attack);
         Debug.Log("AttackButtonUI: OnEnable");

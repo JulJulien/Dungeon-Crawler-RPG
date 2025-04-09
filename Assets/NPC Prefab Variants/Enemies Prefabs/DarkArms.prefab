@@ -82,6 +82,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Left Knife
   MaxHealth: 20
   CurrentHealth: 0
@@ -254,6 +260,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Left Arm
   MaxHealth: 20
   CurrentHealth: 0
@@ -426,6 +438,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Body
   MaxHealth: 200
   CurrentHealth: 0
@@ -597,6 +615,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Knife
   MaxHealth: 10
   CurrentHealth: 0
@@ -769,6 +793,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Upper Left Arm
   MaxHealth: 20
   CurrentHealth: 0
@@ -941,6 +971,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Lower Right Knife
   MaxHealth: 20
   CurrentHealth: 0
@@ -1113,6 +1149,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Upper Right Arm
   MaxHealth: 20
   CurrentHealth: 0
@@ -1285,6 +1327,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Right Knife
   MaxHealth: 20
   CurrentHealth: 0
@@ -1685,7 +1733,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_PresetInfoIsWorld
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355570274963751692, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_Name

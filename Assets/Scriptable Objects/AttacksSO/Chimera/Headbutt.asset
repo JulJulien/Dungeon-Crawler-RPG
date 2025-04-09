@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Headbutt
   m_EditorClassIdentifier: 
   attackName: 
-  damageType: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
+  damageType: {fileID: 11400000, guid: 0d7e7bb4092d5e3469bd7e40cbc7cd97, type: 2}
   baseDamage: 30
   additionalDamage: 0
   nTargets: 1

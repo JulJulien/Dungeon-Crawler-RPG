@@ -16,4 +16,4 @@ MonoBehaviour:
   damageType: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   baseDamage: 60
   additionalDamage: 0
-  nTargets: 1
+  nTargets: 3

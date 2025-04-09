@@ -4,32 +4,39 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System.Collections;
 using System.Reflection;
-
+using TMPro;
 public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     private BattleSystem battleSystem;  // Changed to private and camelCase
-    private GameObject componentNameText;
+    public GameObject OverheadText;
+    public GameObject OverheadImage;
     private Image componentImage;
     private Button componentButton;
-    private Color originalColor;
+    private Color VisibleColor;
+    private Color InvisibleColor;
     private Coroutine blinkCoroutine;  // Store reference to coroutine
     private CombatUI combatUI;
+    public Sprite Physical;
+    public Sprite Magic;
+    public Sprite Arcane;
+    public Sprite AntiArcane;
+
+
     
     void Awake()
     {
         battleSystem = FindObjectOfType<BattleSystem>();  // Use the new variable name
-        componentNameText = GameObject.Find("Text Component Name");
         combatUI = FindObjectOfType<CombatUI>();
         CurrentHealth = MaxHealth;  
         componentImage = GetComponent<Image>();
         componentButton = GetComponent<Button>();
-        originalColor = componentImage.color;
+        VisibleColor = new Color(1, 1, 1, 1);
+        InvisibleColor = new Color(1, 1, 1, 0);
+        OverheadImage = combatUI.OverheadImage;
+
+        OverheadImage.GetComponent<Image>().color = InvisibleColor;
     }
-    
-    void Start()
-    {
-        componentImage = GetComponent<Image>();
-    }
+
 
     public string Name;
     public float MaxHealth;
@@ -48,12 +55,26 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         // if the component is not selectable, don't show the name or blink.
         if (canHover == false){
-            componentImage.color = originalColor;
+            componentImage.color = VisibleColor;
             return;
         }
         // if the component is selectable, show the name and blink.
         else{
-            componentNameText.GetComponent<Text>().text = Name;
+            combatUI.OverheadText.GetComponent<TextMeshProUGUI>().text = Name;
+            OverheadImage.GetComponent<Image>().color = VisibleColor;
+            string damageType = Type.ToString();
+            Debug.Log("DamageType: " + damageType);
+            if (damageType == "Arcane (DamageTypeSO)"){
+                combatUI.OverheadImage.GetComponent<Image>().sprite = Arcane;
+            }
+            else if (damageType == "AntiArcane (DamageTypeSO)"){
+                combatUI.OverheadImage.GetComponent<Image>().sprite = AntiArcane;
+            }
+            else if (damageType == "Physical (DamageTypeSO)"){
+            }
+            else if (damageType == "Magic (DamageTypeSO)"){
+                combatUI.OverheadImage.GetComponent<Image>().sprite = Magic;
+            }
             if (blinkCoroutine == null){
                 blinkCoroutine = StartCoroutine(BlinkingEffect());
             }
@@ -61,12 +82,14 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     }
     public void OnPointerExit(PointerEventData eventData)
     {
-        componentImage.color = originalColor;
+        componentImage.color = VisibleColor;
         if (blinkCoroutine != null){
             StopCoroutine(blinkCoroutine);
             blinkCoroutine = null;
         }
-         componentNameText.GetComponent<Text>().text = null;; // Hide text when not hovered
+        combatUI.OverheadText.GetComponent<TextMeshProUGUI>().text = ""; // Hide text when not hovered
+        combatUI.OverheadImage.GetComponent<Image>().sprite = null;
+        OverheadImage.GetComponent<Image>().color = InvisibleColor;
     }
     
     private IEnumerator BlinkingEffect()
@@ -75,10 +98,10 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         {
             componentImage.color = Color.white * 0.7f;
             yield return new WaitForSeconds(0.25f);
-            componentImage.color = originalColor;
+            componentImage.color = VisibleColor;
             yield return new WaitForSeconds(0.25f);
              // Ensure color resets to original once the coroutine stops
-            componentImage.color = originalColor;
+            componentImage.color = VisibleColor;
         }
     
         blinkCoroutine = null; // Reset coroutine reference
@@ -92,14 +115,28 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         }
         StartCoroutine(FlashEffect());
     }
+
     private IEnumerator FlashEffect(){
         // Get the attack that will be used
+        Debug.Log("FlashEffect");
         AttackSO attack = GetComponentAttack(this);
-        componentNameText.GetComponent<Text>().text = attack.attackName;
-        
+        combatUI.OverheadText.GetComponent<TextMeshProUGUI>().text = attack.attackName;
+        OverheadImage.GetComponent<Image>().color = VisibleColor;
+        string attackType = attack.damageType.ToString();
+        Debug.Log("DamageType: " + attackType);
+        if (attackType == "Arcane (DamageTypeSO)"){
+        else if (attackType == "AntiArcane (DamageTypeSO)"){
+            combatUI.OverheadImage.GetComponent<Image>().sprite = AntiArcane;
+        }
+        else if (attackType == "Physical (DamageTypeSO)"){
+            combatUI.OverheadImage.GetComponent<Image>().sprite = Physical;
+        }
+        else if (attackType == "Magic (DamageTypeSO)"){
+            combatUI.OverheadImage.GetComponent<Image>().sprite = Magic;
+        }
         componentImage.color = Color.white*0.7f;
         yield return new WaitForSeconds(1f);
-        componentImage.color = originalColor;
+        componentImage.color = VisibleColor;
     }
     
 
@@ -122,12 +159,12 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     private void ResetColor()
     {
-        componentImage.color = originalColor;
+        componentImage.color = VisibleColor;
     }
 
     private void FinalReset()
     {
-        componentImage.color = originalColor;
+        componentImage.color = VisibleColor;
         canHover = true;
     }
 
@@ -160,7 +197,8 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     public void ResetComponentNameText()
     {
-        componentNameText.GetComponent<Text>().text = "";
+        OverheadImage.GetComponent<Image>().color = InvisibleColor;
+        combatUI.OverheadText.GetComponent<TextMeshProUGUI>().text = "";
     }
 
     public AttackSO GetComponentAttack(EnemyComponent component){

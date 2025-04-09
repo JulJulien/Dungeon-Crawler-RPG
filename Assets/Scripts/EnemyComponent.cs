@@ -71,6 +71,7 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
                 combatUI.OverheadImage.GetComponent<Image>().sprite = AntiArcane;
             }
             else if (damageType == "Physical (DamageTypeSO)"){
+                combatUI.OverheadImage.GetComponent<Image>().sprite = Physical;
             }
             else if (damageType == "Magic (DamageTypeSO)"){
                 combatUI.OverheadImage.GetComponent<Image>().sprite = Magic;
@@ -125,6 +126,8 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         string attackType = attack.damageType.ToString();
         Debug.Log("DamageType: " + attackType);
         if (attackType == "Arcane (DamageTypeSO)"){
+            combatUI.OverheadImage.GetComponent<Image>().sprite = Arcane;
+        }
         else if (attackType == "AntiArcane (DamageTypeSO)"){
             combatUI.OverheadImage.GetComponent<Image>().sprite = AntiArcane;
         }

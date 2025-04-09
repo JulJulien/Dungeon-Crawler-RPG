@@ -145,6 +145,10 @@ PrefabInstance:
       value: Girl
       objectReference: {fileID: 0}
     - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: Type
+      value: 
+      objectReference: {fileID: 11400000, guid: 0a904f37f28cc53499dd16732f0cdcfb, type: 2}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: MaxHealth
       value: 100
       objectReference: {fileID: 0}

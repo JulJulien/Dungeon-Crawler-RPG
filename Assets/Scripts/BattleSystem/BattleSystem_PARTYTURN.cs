@@ -12,7 +12,7 @@ public class BattleSystem_PARTYTURN: MonoBehaviour
     See AttackButton.cs for more details.
     */
     public BattleSystem BattleSystemReference;
-    public void SetPartyMemberUI()
+    public void SetPartyMemberUI()  
     {
         Debug.Log("PartyTurn: " + BattleSystemReference.currentPartyMemebrsTurn);
 
@@ -36,14 +36,14 @@ public class BattleSystem_PARTYTURN: MonoBehaviour
             else
             {
                 BattleSystemReference.combatUI.attackButtons[i].GetComponent<AttackButton>().attack = BattleSystemReference.currentPartyMemebrsTurn.AvailableAttacks[i];
-                BattleSystemReference.combatUI.attackButtons[i].GetComponentInChildren<Text>().text = BattleSystemReference.currentPartyMemebrsTurn.AvailableAttacks[i].attackName;
+                BattleSystemReference.combatUI.attackButtons[i].GetComponent<AttackButton>().SetAttackButtonUI(BattleSystemReference.currentPartyMemebrsTurn.AvailableAttacks[i]);
+                Debug.Log("AttackButtonUI: attack = " + BattleSystemReference.combatUI.attackButtons[i].GetComponent<AttackButton>().attack);
             }
         }
 
         // Clear any remaining buttons that are not assigned an attack
         for (int i = attackCount; i < BattleSystemReference.combatUI.attackButtons.Length; i++)
         {
-            BattleSystemReference.combatUI.attackButtons[i].GetComponentInChildren<Text>().text = "";
             BattleSystemReference.combatUI.attackButtons[i].GetComponent<AttackButton>().attack = null; // Optional: prevent outdated attacks
         }
 

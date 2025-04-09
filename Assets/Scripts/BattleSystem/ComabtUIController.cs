@@ -19,12 +19,13 @@ public class CombatUI: MonoBehaviour{
     public EnemyComponentManager EnemyComponentManagerReference;
     public PartyMemberButton PartyMemberButtonReference;
     [SerializeField] private Transform scrollViewContent;  // Scroll view content where buttons will be instantiated
-
     [SerializeField] private GameObject ButtonPrefab;  // Prefab of the button to instantiate for each party member
 
     // Initialize UI components
     // Buttons in the array are in specified in the Canvas Inspector
-    public Text ComponentNameText;
+    public GameObject OverheadText; 
+    public GameObject OverheadImage;
+    public TextMeshProUGUI ComponentNameText;
     public Text DescriptionText;
     public List<Button> partyMemberButtons;
     public Button[] attackButtons;
@@ -41,14 +42,11 @@ public class CombatUI: MonoBehaviour{
     public GameObject Panel_PartyMemberChoices;
     public GameObject Panel_AttackSelect;
     public GameObject Panel_OtherSelect;
-
     public object SelectedPartyMemberButton { get; internal set; }
-
     private Button currentShakingButton;
     private Image currentShakingImage;
     private Vector3 originalButtonPosition;
     private Color originalButtonColor;
-
     #endregion
 
     void Start(){
@@ -77,7 +75,7 @@ public class CombatUI: MonoBehaviour{
                 // Log the name of the EnemyComponent
                 //Debug.Log("Currently Selected Enemy Component: " + enemyComponent.Name);
                 // Update the ComponentNameText UI with the enemy's name
-                ComponentNameText.text = enemyComponent.Name;
+                OverheadText.GetComponent<TextMeshProUGUI>().text = enemyComponent.Name;
             }
         }
     }

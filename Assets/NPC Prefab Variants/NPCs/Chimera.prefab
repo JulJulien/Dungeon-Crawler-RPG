@@ -109,6 +109,10 @@ PrefabInstance:
       value: Chimera
       objectReference: {fileID: 0}
     - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: Type
+      value: 
+      objectReference: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: Health
       value: 0
       objectReference: {fileID: 0}

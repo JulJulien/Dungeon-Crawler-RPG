@@ -108,11 +108,7 @@ public class BattleSystem_PMATTACK: MonoBehaviour
             // Apply damage
             yield return new WaitForSeconds(0.5f);
             ApplyDamage(target, attack);
-            
-            // Apply status effects
-            yield return new WaitForSeconds(0.5f);
-            ApplyStatusEffects(target, attack);
-            
+                        
             // Show animations
             yield return new WaitForSeconds(1f);
             ShowEffectAnimations(target);
@@ -155,22 +151,6 @@ public class BattleSystem_PMATTACK: MonoBehaviour
         }
     }
 
-    private void ApplyStatusEffects(EnemyComponent target, AttackSO attack)
-    {
-        if (target == null || attack == null || attack.statusEffects == null) return;
-
-        foreach (var effect in attack.statusEffects)
-        {
-            if (Random.value <= attack.effectChance)
-            {
-                target.ApplyStatusEffect(effect);
-                string effectText = $"{target.Name} was affected by {effect.name}!";
-                BattleSystemReference.combatUI.DescriptionText.text = effectText;
-                Debug.Log(effectText);
-            }
-        }
-    }
-
     public void ShowEffectAnimations(EnemyComponent target)
     {
         target.TakeDamageEffect();
@@ -188,7 +168,7 @@ public class BattleSystem_PMATTACK: MonoBehaviour
         return false;
     }
 
-        public bool CheckVictoryConditions()
+    public bool CheckVictoryConditions()
     {
         // Check if all enemies are defeated
         bool allEnemiesDefeated = BattleSystemReference.EnemyComponentManager.ActiveComponents.Count == 0 || 

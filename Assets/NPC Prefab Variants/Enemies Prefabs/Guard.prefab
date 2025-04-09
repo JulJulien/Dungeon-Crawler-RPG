@@ -82,6 +82,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Scythe
   MaxHealth: 20
   CurrentHealth: 0
@@ -92,8 +98,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: 9c7b01d8d7e8c444c8da4ab848e93466, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &694498515136232369
 MonoBehaviour:
@@ -255,6 +260,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Left Arm
   MaxHealth: 20
   CurrentHealth: 0
@@ -264,8 +275,7 @@ MonoBehaviour:
   isHead: 0
   isCore: 0
   AttackList_SO: []
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &1082164392173879836
 MonoBehaviour:
@@ -427,6 +437,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Body
   MaxHealth: 100
   CurrentHealth: 0
@@ -436,8 +452,7 @@ MonoBehaviour:
   isHead: 0
   isCore: 1
   AttackList_SO: []
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &1122985422050204179
 MonoBehaviour:
@@ -599,6 +614,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Right Arm
   MaxHealth: 20
   CurrentHealth: 0
@@ -608,8 +629,7 @@ MonoBehaviour:
   isHead: 0
   isCore: 0
   AttackList_SO: []
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &7655317599757326956
 MonoBehaviour:
@@ -793,6 +813,10 @@ PrefabInstance:
       propertyPath: Name
       value: Head
       objectReference: {fileID: 0}
+    - target: {fileID: 6272756542666676140, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: Type
+      value: 
+      objectReference: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
     - target: {fileID: 6272756542666676140, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: isHead
       value: 1

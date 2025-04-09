@@ -141,6 +141,10 @@ PrefabInstance:
       value: Man
       objectReference: {fileID: 0}
     - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: Type
+      value: 
+      objectReference: {fileID: 11400000, guid: 0d7e7bb4092d5e3469bd7e40cbc7cd97, type: 2}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: MaxHealth
       value: 100
       objectReference: {fileID: 0}

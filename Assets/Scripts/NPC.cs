@@ -16,9 +16,8 @@ public class NPC: MonoBehaviour
     public int Health;
     public int MaxHealth;
     public int Initiative;
+    public DamageTypeSO Type;
     public List<AttackSO> AvailableAttacks;
-    public List<DamageTypeSO> Weaknesses_SO;
-    public List<DamageTypeSO> Resistances_SO;
     public Sprite currentSpritePortait;
     
     [Header("Interaction")]

@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: MagicDance
   m_EditorClassIdentifier: 
   attackName: Magic Dance
-  damageType: Arcane
+  damageType: {fileID: 11400000, guid: 0a904f37f28cc53499dd16732f0cdcfb, type: 2}
   baseDamage: 40
   additionalDamage: 20
-  attackDescription: does a strange dance
-  attackCondition: {fileID: 11400000, guid: e5e577c584bd9d441ba096835685301d, type: 2}
+  nTargets: 1

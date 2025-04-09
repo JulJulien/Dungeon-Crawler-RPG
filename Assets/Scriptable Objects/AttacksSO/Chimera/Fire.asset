@@ -13,13 +13,7 @@ MonoBehaviour:
   m_Name: Fire
   m_EditorClassIdentifier: 
   attackName: 
-  damageType: 
+  damageType: {fileID: 11400000, guid: 0a904f37f28cc53499dd16732f0cdcfb, type: 2}
   baseDamage: 40
   additionalDamage: 0
-  attackDescription: 
   nTargets: 1
-  canTargetSelf: 0
-  canTargetAllies: 0
-  canTargetEnemies: 0
-  statusEffects: []
-  effectChance: 1

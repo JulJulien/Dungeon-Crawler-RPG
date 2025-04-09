@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 5983095907154633223}
   - component: {fileID: 546675481024777730}
   m_Layer: 0
-  m_Name: SceneChanger
+  m_Name: SceneChangerPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -82,6 +82,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Lion Head
   MaxHealth: 100
   CurrentHealth: 0
@@ -92,8 +98,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: 198da6cd8045fc64ca4cd1e3697d2cfe, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &5807270150166828165
 MonoBehaviour:
@@ -255,6 +260,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Body
   MaxHealth: 100
   CurrentHealth: 0
@@ -264,8 +275,7 @@ MonoBehaviour:
   isHead: 0
   isCore: 1
   AttackList_SO: []
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &2441950911163145294
 MonoBehaviour:
@@ -427,6 +437,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Ram Head
   MaxHealth: 50
   CurrentHealth: 0
@@ -437,8 +453,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: 4b57321a5b5559f4e87cddae79a08600, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &1433938405610577978
 MonoBehaviour:
@@ -600,6 +615,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Right Paw
   MaxHealth: 40
   CurrentHealth: 0
@@ -610,8 +631,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: c384d31e62f298640822407576ad3994, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &6543364334911051629
 MonoBehaviour:
@@ -773,6 +793,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Right Wing
   MaxHealth: 30
   CurrentHealth: 0
@@ -782,8 +808,7 @@ MonoBehaviour:
   isHead: 0
   isCore: 0
   AttackList_SO: []
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &2386335591351122120
 MonoBehaviour:
@@ -945,6 +970,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Back Hoof
   MaxHealth: 30
   CurrentHealth: 0
@@ -955,8 +986,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: 6f2fa60e7a9002e44ae913b0aee3c79f, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &443186880612859676
 MonoBehaviour:
@@ -1118,6 +1148,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Left Wing
   MaxHealth: 30
   CurrentHealth: 0
@@ -1127,8 +1163,7 @@ MonoBehaviour:
   isHead: 0
   isCore: 0
   AttackList_SO: []
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &7692151187358270162
 MonoBehaviour:
@@ -1290,6 +1325,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Left Paw
   MaxHealth: 40
   CurrentHealth: 0
@@ -1300,8 +1341,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: c384d31e62f298640822407576ad3994, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &8611132081512110952
 MonoBehaviour:
@@ -1463,6 +1503,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ca53bd8eba4d5479f158e4ffa35ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OverheadText: {fileID: 0}
+  OverheadImage: {fileID: 0}
+  Physical: {fileID: 259909519527764114, guid: 16d762dcf06382b4abff7fbdc8838248, type: 3}
+  Magic: {fileID: 1078897577155504698, guid: 9e97f17dc386c924fa2a27551db0bc37, type: 3}
+  Arcane: {fileID: 4395809395129742642, guid: d7d1f1c5b66eb0d41947edc8b990bd98, type: 3}
+  AntiArcane: {fileID: -6431538554212544278, guid: 98faddc6b4ab2e844b789c69c90a98dc, type: 3}
   Name: Tail
   MaxHealth: 10
   CurrentHealth: 0
@@ -1473,8 +1519,7 @@ MonoBehaviour:
   isCore: 0
   AttackList_SO:
   - {fileID: 11400000, guid: e5cfccdf6df06984693d26b38827606b, type: 2}
-  Weaknesses_SO: []
-  Resistances_SO: []
+  Type: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   canHover: 0
 --- !u!114 &9059527010298803560
 MonoBehaviour:
@@ -1698,6 +1743,10 @@ PrefabInstance:
       propertyPath: Name
       value: Dragon Head
       objectReference: {fileID: 0}
+    - target: {fileID: 6272756542666676140, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
+      propertyPath: Type
+      value: 
+      objectReference: {fileID: 11400000, guid: 0a904f37f28cc53499dd16732f0cdcfb, type: 2}
     - target: {fileID: 6272756542666676140, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: isHead
       value: 0

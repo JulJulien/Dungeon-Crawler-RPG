@@ -20,7 +20,6 @@ public class BattleSystem : MonoBehaviour
     public BattleSystem_APPLYEFFECTS APPLYEFFECTS;
     public BattleSystem_PMATTACK PMATTACK;
     public BattleSystem_WON WON;
-
     public GameObject EnemyPrefab;   // Object that will be filled with the Enemy Prefab
     public Button TalkButton;
     public CombatUI combatUI;
@@ -38,6 +37,8 @@ public class BattleSystem : MonoBehaviour
     public int currentTurnIndex = 0;
     public static NPC SelectedPartyMember;   
     public static AttackSO SelectedAttack;
+    public static int AttackTargetCount;
+    static public List<EnemyComponent> AttackTargets = new List<EnemyComponent>();
     public static EnemyComponent SelectedEnemyComponent;
     public Text SelectedPartyMember_Name;
     public Image SelectedPartyMember_Image;
@@ -79,8 +80,7 @@ public class BattleSystem : MonoBehaviour
                 break;
             case BattleState.APPLYEFFECTS:
                 Debug.Log("BattleState.APPLYEFFECTS");
-                var targets = new List<EnemyComponent> { SelectedEnemyComponent };
-                StartCoroutine(APPLYEFFECTS.ApplyEffectsSequence(SelectedAttack, targets));
+                StartCoroutine(APPLYEFFECTS.ApplyEffectsSequence(SelectedAttack, AttackTargets));
                 break;
             case BattleState.ENEMYTURN:
                 Debug.Log("BattleState.ENEMYTURN");

@@ -55,11 +55,11 @@ public class SceneChanger : MonoBehaviour
     }
 
     public void DeactivateEverythingElse(){
-        // In every scene that is not targetSceneName, deactivate all objects
-        Scene[] allScenes = SceneManager.GetAllScenes();
-        foreach (Scene scene in allScenes)
+        // In every scene that is not targetSceneName or Common, deactivate all objects
+        for (int i = 0; i < SceneManager.sceneCount; i++)
         {
-            if (scene.name != targetSceneName)
+            Scene scene = SceneManager.GetSceneAt(i);
+            if (scene.name != targetSceneName && scene.name != "Common")
             {
                 GameObject[] allObjects = scene.GetRootGameObjects();
                 foreach (GameObject obj in allObjects)

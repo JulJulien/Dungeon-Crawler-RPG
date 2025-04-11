@@ -17,7 +17,6 @@ public class Inventory : MonoBehaviour
         }
         
         Instance = this;
-        DontDestroyOnLoad(gameObject);
     }
     #endregion
 

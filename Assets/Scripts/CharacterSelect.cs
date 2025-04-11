@@ -10,6 +10,7 @@ public class CharacterSelect : MonoBehaviour
 {
     PlayerController playerController;
     PartyManager partyManager;
+    [SerializeField] private bool destroyOtherNPCS = true;
     public NPC Girl;
     public NPC Hunter;
     public NPC Man;
@@ -23,16 +24,19 @@ public class CharacterSelect : MonoBehaviour
 
     public void SelectCharacter(NPC playerNPC){
         playerController.TakeControlOfNPC(playerNPC);
-        // destroy all other NPCs
-
-        // if the scene is called ForestExist, destroy all NPCs that are not the playerNPC
-        foreach (NPC npc in FindObjectsOfType<NPC>())
+        
+        // Destroy other NPCs if the flag is set
+        if (destroyOtherNPCS)
         {
-            if (npc != playerNPC)
+            foreach (NPC npc in FindObjectsOfType<NPC>())
             {
-                Destroy(npc.gameObject);
+                if (npc != playerNPC)
+                {
+                    Destroy(npc.gameObject);
+                }
             }
         }
+        
         // destroy the object called "CharacterSelectUI"
         Destroy(GameObject.Find("CharacterSelectUI"));
     }       

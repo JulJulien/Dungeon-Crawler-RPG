@@ -264,6 +264,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7449941672558521177, guid: a905829ced94415478111ce5ac6a10ac, type: 3}
+      propertyPath: dialogueID
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8575408479953764356, guid: a905829ced94415478111ce5ac6a10ac, type: 3}
       propertyPath: m_Interpolate
       value: 2
@@ -1055,9 +1059,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1102918232521980773, guid: b104dd0e901ea5c448d144279b279ef7, type: 3}
+      propertyPath: currentState
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2483985182192989223, guid: b104dd0e901ea5c448d144279b279ef7, type: 3}
       propertyPath: m_Name
       value: Hunter
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137617277682585551, guid: b104dd0e901ea5c448d144279b279ef7, type: 3}
+      propertyPath: dialogueID
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1396,12 +1408,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 858670039425835602, guid: 60887bbb4edbd8a4eaf8e17024094014, type: 3}
+      propertyPath: currentState
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2800151331192122640, guid: 60887bbb4edbd8a4eaf8e17024094014, type: 3}
       propertyPath: m_Name
       value: Girl
       objectReference: {fileID: 0}
     - target: {fileID: 3291427111072300453, guid: 60887bbb4edbd8a4eaf8e17024094014, type: 3}
       propertyPath: m_Interpolate
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453784526399952632, guid: 60887bbb4edbd8a4eaf8e17024094014, type: 3}
+      propertyPath: dialogueID
       value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -1456,6 +1476,14 @@ PrefabInstance:
     - target: {fileID: 1707759962207362460, guid: 56ddb9f1ebfdecc418a542ab27d0af1f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2053614403328679531, guid: 56ddb9f1ebfdecc418a542ab27d0af1f, type: 3}
+      propertyPath: currentState
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3051885697607936705, guid: 56ddb9f1ebfdecc418a542ab27d0af1f, type: 3}
+      propertyPath: dialogueID
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3551473678199574825, guid: 56ddb9f1ebfdecc418a542ab27d0af1f, type: 3}
       propertyPath: m_Name
@@ -26997,17 +27025,17 @@ SceneRoots:
   - {fileID: 1307035923}
   - {fileID: 1956391535}
   - {fileID: 837993560}
-  - {fileID: 772865590}
   - {fileID: 1156183833134588941}
   - {fileID: 3144102680851671983}
   - {fileID: 732730966780189324}
   - {fileID: 3819218509364754763}
   - {fileID: 5294556206301898406}
   - {fileID: 2111213525}
-  - {fileID: 275182174}
+  - {fileID: 772865590}
   - {fileID: 1206278752}
-  - {fileID: 1226257442}
   - {fileID: 646121851}
+  - {fileID: 1226257442}
+  - {fileID: 275182174}
   - {fileID: 835874819}
   - {fileID: 824819795}
   - {fileID: 810169807}

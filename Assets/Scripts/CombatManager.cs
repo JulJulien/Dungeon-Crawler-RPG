@@ -15,7 +15,6 @@ public class GameManager : MonoBehaviour
     private void Awake(){
         if (GameManagerReference == null){
             GameManagerReference = this;
-            DontDestroyOnLoad(gameObject);
         }
         else{
             Destroy(gameObject);

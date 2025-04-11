@@ -46,7 +46,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e0cfa97903683e4eb3c5ef283fc0631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  viewLength: 5
+  overworldBehavior: {fileID: 0}
+  viewRadius: 5
   viewAngle: 90
   rayCount: 100
   obstacleMask:
@@ -217,19 +218,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 7815344671363655423}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: acdd80a610c8ea143b1c307d8d89dfde, type: 3}
+  m_Script: {fileID: 11500000, guid: 8ffb0b6c69e2c7b46be4ad3f517cca5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   PartyLeader: {fileID: 0}
   record: 0
   moveSpeed: 0
   isEnemy: 0
-  currentState: 0
+  _currentState: 1
   AI_Target: {fileID: 0}
   patrolPoints: []
   PatrolIndex: 0
   pos_x: []
   pos_y: []
+  FOV_Active: 0
 --- !u!114 &8603714990457167127
 MonoBehaviour:
   m_ObjectHideFlags: 0

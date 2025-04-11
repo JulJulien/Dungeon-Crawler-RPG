@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
 public class BattleSystem_WON: MonoBehaviour
 {
     public void SetDead(NPC enemy)
@@ -18,7 +19,7 @@ public class BattleSystem_WON: MonoBehaviour
             var overworldBehavior = originalEnemy.GetComponent<OverworldBehavior>();
             if (overworldBehavior != null)
             {
-                overworldBehavior.currentState = OverworldState.DEAD;
+                overworldBehavior._currentState = OverworldState.DEAD;
                 overworldBehavior.SetOverworldState(OverworldState.DEAD);
                 Debug.Log($"Set {enemy.Name} state to DEAD in overworld");
             }

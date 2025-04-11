@@ -4,6 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class FieldOfView : MonoBehaviour
 {
+    public OverworldBehavior overworldBehavior;
     [Header("View Settings")]
     public float viewRadius = 5f;
     [Range(0, 360)]
@@ -18,8 +19,10 @@ public class FieldOfView : MonoBehaviour
     private Vector3 origin;
     private float startingAngle;
 
+
     void Start()
     {
+        overworldBehavior = GetComponentInParent<OverworldBehavior>();
         mesh = new Mesh();
         GetComponent<MeshFilter>().mesh = mesh;
 
@@ -32,23 +35,26 @@ public class FieldOfView : MonoBehaviour
         meshRenderer.sortingOrder = 10;
 
         lastPosition = transform.position; // Initialize last position
+        overworldBehavior.FOV_Active = false;
     }
 
     void LateUpdate()
     {
-        Vector3 currentPosition = transform.position;
-        Vector3 moveDirection = currentPosition - lastPosition;
+        if (overworldBehavior.FOV_Active){
+            Vector3 currentPosition = transform.position;
+            Vector3 moveDirection = currentPosition - lastPosition;
 
-        if (moveDirection.magnitude > 0.01f)
-        {
-            lastMoveDirection = moveDirection.normalized;
+            if (moveDirection.magnitude > 0.01f)
+            {
+                lastMoveDirection = moveDirection.normalized;
+            }
+
+            origin = currentPosition;
+            startingAngle = GetAngleFromVector(lastMoveDirection) - viewAngle / 2f;
+            DrawFieldOfView();
+
+            lastPosition = currentPosition;
         }
-
-        origin = currentPosition;
-        startingAngle = GetAngleFromVector(lastMoveDirection) - viewAngle / 2f;
-        DrawFieldOfView();
-
-        lastPosition = currentPosition;
     }
 
     void DrawFieldOfView()

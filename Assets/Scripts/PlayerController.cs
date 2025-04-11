@@ -52,7 +52,7 @@ public class PlayerController : MonoBehaviour
 
         if (behavior != null){
             Debug.Log("Setting NPC to CONTROLLED state");
-            behavior.currentState = OverworldState.CONTROLLED;
+            behavior._currentState = OverworldState.CONTROLLED;
             behavior.SetOverworldState(OverworldState.CONTROLLED);
         }
         

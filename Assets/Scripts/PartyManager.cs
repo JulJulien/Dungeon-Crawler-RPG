@@ -16,8 +16,6 @@ public class PartyManager : MonoBehaviour
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
-
-        DontDestroyOnLoad(this.gameObject);
     }
 
     private void OnEnable()

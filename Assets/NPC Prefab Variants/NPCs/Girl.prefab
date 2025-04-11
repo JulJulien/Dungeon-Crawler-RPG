@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -4520743732228970051, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: currentState
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -402882525829314641, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: Name

@@ -24,7 +24,6 @@ public class GameFlags : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
             InitializeFlags();
         }
         else

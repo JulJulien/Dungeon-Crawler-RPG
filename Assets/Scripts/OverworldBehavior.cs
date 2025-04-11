@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.AI;
 
 // IDLE will be the default state for all NPCs. As long as it is first in this list of Enums. 
-public enum OverworldState { IDLE,IDLEHOSTILE, CONTROLLED, FOLLOW, HOSTILECHASE, DEAD}
+public enum OverworldState { CONTROLLED, IDLE, IDLEHOSTILE, FOLLOW, PATROL, HOSTILECHASE, DEAD}
 public class OverworldBehavior : MonoBehaviour
 {
     // An NPC will only enter combat if there is an EnemyPrefab attatched in the Enemy.cs file. 
@@ -20,6 +20,8 @@ public class OverworldBehavior : MonoBehaviour
     [ReadOnly] public static string LastSceneName;
     [SerializeField] Transform AI_Target;
     NavMeshAgent agent;
+    public List<GameObject> patrolPoints = new List<GameObject>();
+    public int PatrolIndex;
     int array_size = 80; // amount of positions to record
     public List<float> pos_x;
     public List<float> pos_y;
@@ -37,7 +39,9 @@ public class OverworldBehavior : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         agent.updateRotation = false;
         agent.updateUpAxis = false;
+        PatrolIndex = 0;
     }
+
     // When Player or PartyMember collides with an Enemy, the Enemy will enter combat.
     private void OnTriggerEnter2D(Collider2D collider){
         // Check if the Enemy collided with the Player or a PartyMember
@@ -100,6 +104,9 @@ public class OverworldBehavior : MonoBehaviour
             case OverworldState.FOLLOW:
                 Follow();
                 break;
+            case OverworldState.PATROL:
+                Patrol();
+                break;
             case OverworldState.IDLE:
                 isEnemy = false;
                 break;
@@ -122,6 +129,9 @@ public class OverworldBehavior : MonoBehaviour
         switch(currentState){
             case OverworldState.CONTROLLED:
                 ControlledUpdate();
+                break;
+            case OverworldState.PATROL:
+                PatrolUpdate();
                 break;
             case OverworldState.IDLEHOSTILE:
                 IdleHostileUpdate();
@@ -206,5 +216,27 @@ public class OverworldBehavior : MonoBehaviour
         };
         agent.SetDestination(AI_Target.position);
     }
+
+    public void Patrol(){
+        // go to the first position in the Patrol list
+        AI_Target = patrolPoints[PatrolIndex].transform;
+        agent.SetDestination(AI_Target.position);
+    }
+
+    public void PatrolUpdate(){
+        if (AI_Target == null){
+            Patrol();
+        }
+        if (Vector3.Distance(transform.position, AI_Target.position) < 0.5f){
+            Debug.Log("Position == AI_Target.position");
+            PatrolIndex++;
+            if (PatrolIndex >= patrolPoints.Count){
+                PatrolIndex = 0;
+            }
+            AI_Target = patrolPoints[PatrolIndex].transform;
+            agent.SetDestination(AI_Target.position);
+        }
+    }
+
 }
     

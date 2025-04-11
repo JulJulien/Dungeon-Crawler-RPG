@@ -11,10 +11,12 @@ public class FieldOfView : MonoBehaviour
     public int rayCount = 100;
     public LayerMask obstacleMask;
 
+    private Vector3 lastMoveDirection = Vector3.right;
+    private Vector3 lastPosition;
+
     private Mesh mesh;
     private Vector3 origin;
     private float startingAngle;
-
 
     void Start()
     {
@@ -25,16 +27,28 @@ public class FieldOfView : MonoBehaviour
         meshRenderer.material = new Material(Shader.Find("Sprites/Default"));
         meshRenderer.material.color = new Color(1, 0, 0, 0.3f); // semi-transparent red
 
-        // 👇 SET THE SORTING LAYER AND ORDER
-        meshRenderer.sortingLayerName = "Above"; // <- Your topmost layer
-        meshRenderer.sortingOrder = 10;          // <- Make sure it’s higher than anything else
+        // Set sorting layer and order
+        meshRenderer.sortingLayerName = "Above";
+        meshRenderer.sortingOrder = 10;
+
+        lastPosition = transform.position; // Initialize last position
     }
 
     void LateUpdate()
     {
-        origin = transform.position;
-        startingAngle = GetAngleFromVector(transform.right) - viewAngle / 2f;
+        Vector3 currentPosition = transform.position;
+        Vector3 moveDirection = currentPosition - lastPosition;
+
+        if (moveDirection.magnitude > 0.01f)
+        {
+            lastMoveDirection = moveDirection.normalized;
+        }
+
+        origin = currentPosition;
+        startingAngle = GetAngleFromVector(lastMoveDirection) - viewAngle / 2f;
         DrawFieldOfView();
+
+        lastPosition = currentPosition;
     }
 
     void DrawFieldOfView()

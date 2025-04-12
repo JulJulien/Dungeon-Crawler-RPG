@@ -8,7 +8,5 @@ public class IDLE : MonoBehaviour
 
     public void Idle(){
         OB.isEnemy = false;
-        // remove party member tag
-        gameObject.tag = "";
     }
 }

@@ -176,7 +176,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9006755243105603382, guid: 20fa1527df62e464f965863f55b8b16e, type: 3}
       propertyPath: currentState
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9940,7 +9940,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1550132535043307797, guid: 9816c5e22393bd74bbf711034f6eb7ce, type: 3}
       propertyPath: currentState
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1550132535043307797, guid: 9816c5e22393bd74bbf711034f6eb7ce, type: 3}
       propertyPath: patrolPoints.Array.size
@@ -10065,7 +10065,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9071928203594620691, guid: 24789a95059f2ec41acf1100b603829d, type: 3}
       propertyPath: currentState
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -29170,7 +29170,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7718619876847016864, guid: 645e134ef7f6b4f469971532fb5c3d9a, type: 3}
       propertyPath: currentState
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

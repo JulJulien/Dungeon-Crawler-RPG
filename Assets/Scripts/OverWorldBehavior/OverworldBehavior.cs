@@ -10,6 +10,8 @@ public enum OverworldState { IDLE, CONTROLLED, DIALOGUE, IDLEHOSTILE, FOLLOW, PA
 
 public class OverworldBehavior : MonoBehaviour
 {
+    #region Declarations
+    [Header("State Variables")]
     public CONTROLLED CONTROLLED;
     public FOLLOW FOLLOW;
     public PATROL PATROL;
@@ -18,87 +20,32 @@ public class OverworldBehavior : MonoBehaviour
     public HOSTILECHASE HOSTILECHASE;
     public DEAD DEAD;
 
-    public GameObject PartyLeader;
-    public int record;
+    [Header("Movement Settings")]
     public int moveSpeed;
-    [ReadOnly]public bool isEnemy;
-    [SerializeField] public OverworldState currentState;
+    public List<GameObject> patrolPoints = new List<GameObject>();
+    [ReadOnly] public int PatrolIndex;
+    [ReadOnly] public GameObject PartyLeader;
+    [ReadOnly] public int record;
+    [ReadOnly] public bool isEnemy;
+    [ReadOnly] public OverworldState currentState;
     [ReadOnly] public OverworldState previousState;
     [ReadOnly] public static string LastSceneName;
-    [SerializeField] public Transform AI_Target;
-    public NavMeshAgent agent;
-    public List<GameObject> patrolPoints = new List<GameObject>();
-    public int PatrolIndex;
-    public int array_size = 80; // amount of positions to record
-    public List<float> pos_x;
-    public List<float> pos_y;
-    public float previousX;
-    public float previousY;
-    public float deltaX;
-    public float deltaY;
-    public bool FOV_Active;
-    public Dictionary<OverworldState, List<OverworldState>> validTransitions = new Dictionary<OverworldState, List<OverworldState>>();
-
-
-    // List of valid state transitions.
-    void InitializeValidTransitions(){
-        // Define valid state transitions
-        validTransitions[OverworldState.IDLE] = new List<OverworldState> { 
-            OverworldState.CONTROLLED, 
-            OverworldState.FOLLOW, 
-            OverworldState.PATROL, 
-            OverworldState.IDLEHOSTILE,
-            OverworldState.HOSTILECHASE,
-            OverworldState.DEAD
-        };
-        
-        validTransitions[OverworldState.CONTROLLED] = new List<OverworldState> { 
-            OverworldState.IDLE,
-        };
-            // There should be no transitions from CONTROLLED to any other state.
-        
-        validTransitions[OverworldState.IDLE] = new List<OverworldState> { 
-            OverworldState.CONTROLLED, 
-            OverworldState.FOLLOW, 
-            OverworldState.PATROL, 
-            OverworldState.IDLEHOSTILE,
-            OverworldState.HOSTILECHASE,
-            OverworldState.DEAD
-        };
-
-        validTransitions[OverworldState.FOLLOW] = new List<OverworldState> { 
-            OverworldState.IDLE, 
-            OverworldState.HOSTILECHASE,
-            OverworldState.DEAD
-        };
-        
-        validTransitions[OverworldState.PATROL] = new List<OverworldState> { 
-            OverworldState.IDLE, 
-            OverworldState.IDLEHOSTILE,
-            OverworldState.HOSTILECHASE,
-            OverworldState.DEAD
-        };
-        
-        validTransitions[OverworldState.IDLEHOSTILE] = new List<OverworldState> { 
-            OverworldState.HOSTILECHASE, 
-            OverworldState.IDLE,
-            OverworldState.PATROL,
-            OverworldState.DEAD 
-        };
-        
-        validTransitions[OverworldState.HOSTILECHASE] = new List<OverworldState> { 
-            OverworldState.IDLEHOSTILE, 
-            OverworldState.PATROL,
-            OverworldState.DEAD 
-        };
-
-        validTransitions[OverworldState.DEAD] = new List<OverworldState> { };
-    }
+    [ReadOnly] public Transform AI_Target;
+    [ReadOnly] public NavMeshAgent agent;
+    [ReadOnly] public int array_size = 80; // amount of positions to record
+    [ReadOnly] public List<float> pos_x;
+    [ReadOnly] public List<float> pos_y;
+    [ReadOnly] public float previousX;
+    [ReadOnly] public float previousY;
+    [ReadOnly] public float deltaX;
+    [ReadOnly] public float deltaY;
+    [ReadOnly] public bool FOV_Active;
+    #endregion
 
     void Awake(){
+        // Positions for Controlled State
         pos_x = new List<float>(new float[array_size]);
         pos_y = new List<float>(new float[array_size]);
-        InitializeValidTransitions();
     }
 
     void Start(){
@@ -108,56 +55,41 @@ public class OverworldBehavior : MonoBehaviour
         PatrolIndex = 0;
     }
 
-    // Safe state transition method
-    public bool TrySetState(OverworldState newState)
-    {
-        if (validTransitions[currentState].Contains(newState))
-        {
-            currentState = newState;
-            return true;
-        }
-        Debug.LogWarning($"Invalid state transition from {currentState} to {newState}");
-        return false;
-    }
 
     public void SetOverworldState(OverworldState newState)
     {
-        if (TrySetState(newState)){
-            // Cleanup previous state
-            CleanupState(currentState);
+        // Cleanup previous state
+        CleanupState(currentState);
 
-            // Initialize new state
-            switch (newState)
-            {   
-                case OverworldState.CONTROLLED:
-                    CONTROLLED.Controlled();
-                    break;
-                case OverworldState.FOLLOW:
-                    FOLLOW.Follow();
-                    break;
-                case OverworldState.PATROL:
-                    PATROL.Patrol();
-                    break;
-                case OverworldState.IDLE:
-                    IDLE.Idle();
-                    break;
-                case OverworldState.IDLEHOSTILE:
-                    IDLEHOSTILE.IdleHostile();
-                    break;
-                case OverworldState.HOSTILECHASE:
-                    HOSTILECHASE.HostileChase();
-                    break;
-                case OverworldState.DEAD:
-                    Debug.Log("OverworldBehavior SetOverworldState DEAD");
-                    isEnemy = false;
-                    break;
-            }
-            previousState = currentState;
-            currentState = newState;
+        // Initialize new state
+        switch (newState)
+        {   
+            case OverworldState.CONTROLLED:
+                CONTROLLED.Controlled();
+                break;
+            case OverworldState.FOLLOW:
+                FOLLOW.Follow();
+                break;
+            case OverworldState.PATROL:
+                PATROL.Patrol();
+                break;
+            case OverworldState.IDLE:
+                IDLE.Idle();
+                break;
+            case OverworldState.IDLEHOSTILE:
+                IDLEHOSTILE.IdleHostile();
+                break;
+            case OverworldState.HOSTILECHASE:
+                HOSTILECHASE.HostileChase();
+                break;
+            case OverworldState.DEAD:
+                DEAD.Dead();
+                break;
         }
-        else{
-            Debug.LogWarning($"Invalid state transition from {previousState} to {currentState}");
-        }
+        previousState = currentState;
+        currentState = newState;
+        Debug.Log("OverworldBehavior SetOverworldState: " + newState);
+    
     }
 
     // Movement will be updated every frame.

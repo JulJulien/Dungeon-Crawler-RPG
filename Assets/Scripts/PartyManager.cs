@@ -82,7 +82,7 @@ public class PartyManager : MonoBehaviour
             OverworldBehavior followBehavior = partyMemberParameter.GetComponent<OverworldBehavior>();
             if (followBehavior != null)
             {
-                followBehavior._currentState = OverworldState.FOLLOW;
+                followBehavior.currentState = OverworldState.FOLLOW;
                 followBehavior.SetOverworldState(OverworldState.FOLLOW);
                 Debug.Log($"{partyMemberParameter.Name} is now following the leader.");
             }

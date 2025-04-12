@@ -6,8 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.AI;
 
-// IDLE will be the default state for all NPCs. As long as it is first in this list of Enums. 
-public enum OverworldState { CONTROLLED, IDLE, IDLEHOSTILE, FOLLOW, PATROL, HOSTILECHASE, DEAD}
+public enum OverworldState { IDLE, CONTROLLED, DIALOGUE, IDLEHOSTILE, FOLLOW, PATROL, HOSTILECHASE, DEAD}
 
 public class OverworldBehavior : MonoBehaviour
 {
@@ -23,7 +22,8 @@ public class OverworldBehavior : MonoBehaviour
     public int record;
     public int moveSpeed;
     [ReadOnly]public bool isEnemy;
-    [SerializeField] public OverworldState _currentState;
+    [SerializeField] public OverworldState currentState;
+    [ReadOnly] public OverworldState previousState;
     [ReadOnly] public static string LastSceneName;
     [SerializeField] public Transform AI_Target;
     public NavMeshAgent agent;
@@ -39,19 +39,6 @@ public class OverworldBehavior : MonoBehaviour
     public bool FOV_Active;
     public Dictionary<OverworldState, List<OverworldState>> validTransitions = new Dictionary<OverworldState, List<OverworldState>>();
 
-    public OverworldState CurrentState 
-    { 
-        get => _currentState;
-        private set
-        {
-            if (_currentState != value)
-            {
-                OverworldState previousState = _currentState;
-                _currentState = value;
-                SetOverworldState(value);
-            }
-        }
-    }
 
     // List of valid state transitions.
     void InitializeValidTransitions(){
@@ -65,9 +52,20 @@ public class OverworldBehavior : MonoBehaviour
             OverworldState.DEAD
         };
         
-        validTransitions[OverworldState.CONTROLLED] = new List<OverworldState> { };
+        validTransitions[OverworldState.CONTROLLED] = new List<OverworldState> { 
+            OverworldState.IDLE,
+        };
             // There should be no transitions from CONTROLLED to any other state.
         
+        validTransitions[OverworldState.IDLE] = new List<OverworldState> { 
+            OverworldState.CONTROLLED, 
+            OverworldState.FOLLOW, 
+            OverworldState.PATROL, 
+            OverworldState.IDLEHOSTILE,
+            OverworldState.HOSTILECHASE,
+            OverworldState.DEAD
+        };
+
         validTransitions[OverworldState.FOLLOW] = new List<OverworldState> { 
             OverworldState.IDLE, 
             OverworldState.HOSTILECHASE,
@@ -93,7 +91,7 @@ public class OverworldBehavior : MonoBehaviour
             OverworldState.PATROL,
             OverworldState.DEAD 
         };
-        
+
         validTransitions[OverworldState.DEAD] = new List<OverworldState> { };
     }
 
@@ -113,12 +111,12 @@ public class OverworldBehavior : MonoBehaviour
     // Safe state transition method
     public bool TrySetState(OverworldState newState)
     {
-        if (validTransitions[CurrentState].Contains(newState))
+        if (validTransitions[currentState].Contains(newState))
         {
-            CurrentState = newState;
+            currentState = newState;
             return true;
         }
-        Debug.LogWarning($"Invalid state transition from {CurrentState} to {newState}");
+        Debug.LogWarning($"Invalid state transition from {currentState} to {newState}");
         return false;
     }
 
@@ -126,8 +124,8 @@ public class OverworldBehavior : MonoBehaviour
     {
         if (TrySetState(newState)){
             // Cleanup previous state
-            CleanupState(CurrentState);
-            
+            CleanupState(currentState);
+
             // Initialize new state
             switch (newState)
             {   
@@ -154,21 +152,25 @@ public class OverworldBehavior : MonoBehaviour
                     isEnemy = false;
                     break;
             }
+            previousState = currentState;
+            currentState = newState;
         }
         else{
-            Debug.LogWarning($"Invalid state transition from {CurrentState} to {newState}");
+            Debug.LogWarning($"Invalid state transition from {previousState} to {currentState}");
         }
     }
 
     // Movement will be updated every frame.
     private void Update()
     {
-        switch(CurrentState){
+        switch(currentState){
             case OverworldState.CONTROLLED:
                 CONTROLLED.ControlledUpdate();
                 break;
             case OverworldState.PATROL:
                 PATROL.PatrolUpdate();
+                break;
+            default:
                 break;
         }
     }
@@ -178,42 +180,50 @@ public class OverworldBehavior : MonoBehaviour
         switch (state)
         {
             case OverworldState.CONTROLLED:
+                AI_Target = null;
                 FOV_Active = false;
                 agent.enabled = false;
                 isEnemy = false;
                 break;
             case OverworldState.FOLLOW:
+                AI_Target = null;
                 FOV_Active = false;
                 agent.enabled = false;
                 isEnemy = false;
                 break;
             case OverworldState.IDLE:
+                AI_Target = null;
                 FOV_Active = false;
                 agent.enabled = false;
                 isEnemy = false;
                 break;
             case OverworldState.IDLEHOSTILE:
+                AI_Target = null;
                 FOV_Active = false;
                 agent.enabled = false;
                 isEnemy = false;
                 break;
             case OverworldState.PATROL:
+                AI_Target = null;
                 FOV_Active = false;
                 agent.enabled = false;
                 isEnemy = false;
                 break;
             case OverworldState.HOSTILECHASE:
+                AI_Target = null;
                 FOV_Active = false;
                 agent.enabled = false;
                 isEnemy = false;
                 break;
             case OverworldState.DEAD:
+                AI_Target = null;
                 FOV_Active = false;
                 agent.enabled = false;
                 isEnemy = false;
                 break;
         }
     }
+
 
     // When Player or PartyMember collides with an Enemy, the Enemy will enter combat.
     private void OnTriggerEnter2D(Collider2D collider){

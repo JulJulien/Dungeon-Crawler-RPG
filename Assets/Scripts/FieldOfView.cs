@@ -11,10 +11,8 @@ public class FieldOfView : MonoBehaviour
     public float viewAngle = 90f;
     public int rayCount = 100;
     public LayerMask obstacleMask;
-
     private Vector3 lastMoveDirection = Vector3.right;
     private Vector3 lastPosition;
-
     private Mesh mesh;
     private Vector3 origin;
     private float startingAngle;

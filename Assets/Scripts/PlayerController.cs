@@ -37,7 +37,6 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Update TakeControlOfNPC method
     public void TakeControlOfNPC(NPC npcToControl)
     {
         // Switch control to new NPC
@@ -52,7 +51,7 @@ public class PlayerController : MonoBehaviour
 
         if (behavior != null){
             Debug.Log("Setting NPC to CONTROLLED state");
-            behavior._currentState = OverworldState.CONTROLLED;
+            behavior.currentState = OverworldState.CONTROLLED;
             behavior.SetOverworldState(OverworldState.CONTROLLED);
         }
         

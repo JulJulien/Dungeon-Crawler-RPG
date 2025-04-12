@@ -19,7 +19,7 @@ public class BattleSystem_WON: MonoBehaviour
             var overworldBehavior = originalEnemy.GetComponent<OverworldBehavior>();
             if (overworldBehavior != null)
             {
-                overworldBehavior._currentState = OverworldState.DEAD;
+                overworldBehavior.currentState = OverworldState.DEAD;
                 overworldBehavior.SetOverworldState(OverworldState.DEAD);
                 Debug.Log($"Set {enemy.Name} state to DEAD in overworld");
             }

@@ -185,6 +185,13 @@ GameObject:
   - component: {fileID: -6527928097681782216}
   - component: {fileID: -1800045832350091702}
   - component: {fileID: 1262276740167151831}
+  - component: {fileID: 7641064193334894765}
+  - component: {fileID: 1811424577597579189}
+  - component: {fileID: 6866262261365526065}
+  - component: {fileID: 5713253075472774576}
+  - component: {fileID: 7196540282510501131}
+  - component: {fileID: 1601685184254138982}
+  - component: {fileID: 7843011222133840974}
   m_Layer: 7
   m_Name: NPC Prefab
   m_TagString: Untagged
@@ -221,16 +228,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ffb0b6c69e2c7b46be4ad3f517cca5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  CONTROLLED: {fileID: 7641064193334894765}
+  FOLLOW: {fileID: 1811424577597579189}
+  PATROL: {fileID: 7196540282510501131}
+  IDLE: {fileID: 6866262261365526065}
+  IDLEHOSTILE: {fileID: 5713253075472774576}
+  HOSTILECHASE: {fileID: 1601685184254138982}
+  DEAD: {fileID: 7843011222133840974}
   PartyLeader: {fileID: 0}
   record: 0
   moveSpeed: 0
   isEnemy: 0
   _currentState: 1
   AI_Target: {fileID: 0}
+  agent: {fileID: 0}
   patrolPoints: []
   PatrolIndex: 0
+  array_size: 80
   pos_x: []
   pos_y: []
+  previousX: 0
+  previousY: 0
+  deltaX: 0
+  deltaY: 0
   FOV_Active: 0
 --- !u!114 &8603714990457167127
 MonoBehaviour:
@@ -415,3 +435,94 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &7641064193334894765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7815344671363655423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cd20c1cc1526cf429ee49713ea4ceff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OB: {fileID: -4520743732228970051}
+--- !u!114 &1811424577597579189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7815344671363655423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fff516b0fb53a540ad5708b268638cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OB: {fileID: -4520743732228970051}
+--- !u!114 &6866262261365526065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7815344671363655423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 767b95d787680b64cae31ef55c695a02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OB: {fileID: -4520743732228970051}
+--- !u!114 &5713253075472774576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7815344671363655423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b964b580bc5d804eb6debe9eac19f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OB: {fileID: -4520743732228970051}
+--- !u!114 &7196540282510501131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7815344671363655423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79206ba09ba052447a40b8f565104bce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OB: {fileID: -4520743732228970051}
+--- !u!114 &1601685184254138982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7815344671363655423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc1f2fe601471642a73bedf1d5d6bfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OB: {fileID: -4520743732228970051}
+--- !u!114 &7843011222133840974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7815344671363655423}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 009cb0d28424c484c9663b065a813dc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  overworldBehavior: {fileID: -4520743732228970051}

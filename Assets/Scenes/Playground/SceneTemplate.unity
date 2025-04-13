@@ -122,6 +122,68 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &102539778
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1550798141}
+    m_Modifications:
+    - target: {fileID: 4870359855750551508, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+      propertyPath: m_Name
+      value: PatrolPoint
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999208337949230956, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.1394491
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999208337949230956, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.0163445
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999208337949230956, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.16007438
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999208337949230956, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999208337949230956, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999208337949230956, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999208337949230956, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999208337949230956, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999208337949230956, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999208337949230956, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+--- !u!4 &102539779 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6999208337949230956, guid: a76ee59b1e514d44691991ec46d3477a, type: 3}
+  m_PrefabInstance: {fileID: 102539778}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &165685714
 GameObject:
   m_ObjectHideFlags: 0
@@ -3171,6 +3233,38 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
+--- !u!1 &1550798140
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1550798141}
+  m_Layer: 0
+  m_Name: PatrolPoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1550798141
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1550798140}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.824794, y: 5.9625607, z: -0.09618141}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 102539779}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1587489341
 GameObject:
   m_ObjectHideFlags: 0
@@ -8855,3 +8949,4 @@ SceneRoots:
   - {fileID: 2070928941}
   - {fileID: 521812861}
   - {fileID: 520169378}
+  - {fileID: 1550798141}

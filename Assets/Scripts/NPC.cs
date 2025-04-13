@@ -37,7 +37,7 @@ public class NPC: MonoBehaviour
         NPC[] npcsInScene = FindObjectsOfType<NPC>();
         foreach (NPC npc in npcsInScene)
         {
-            Debug.Log("NPC Awake: " + npc.Name);
+            // Debug.Log("NPC Awake: " + npc.Name);
             if (npc != this && npc.Name == this.Name)
             {
                 Destroy(gameObject);

@@ -147,7 +147,7 @@ public class CSVLoader : MonoBehaviour
             else
             {
                 collection.entries[index].Add(entry);
-                Debug.Log($"Added an additional dialogue entry for index {index} in {collection.csvFileName}.");
+                // Debug.Log($"Added an additional dialogue entry for index {index} in {collection.csvFileName}.");
             }
         }
     }

@@ -37,7 +37,6 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Update TakeControlOfNPC method
     public void TakeControlOfNPC(NPC npcToControl)
     {
         // Switch control to new NPC

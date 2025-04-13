@@ -11,6 +11,8 @@ public enum OverworldState { IDLE, CONTROLLED, DIALOGUE, IDLEHOSTILE, FOLLOW, PA
 public class OverworldBehavior : MonoBehaviour
 {
     #region Declarations
+    public FieldOfView FOV;
+
     [Header("State Variables")]
     public CONTROLLED CONTROLLED;
     public FOLLOW FOLLOW;
@@ -22,11 +24,14 @@ public class OverworldBehavior : MonoBehaviour
 
     [Header("Movement Settings")]
     public int moveSpeed;
+    public float agentPatrolSpeed = 3.5f;
+    public float agentChaseSpeed = 3.5f;
     public List<GameObject> patrolPoints = new List<GameObject>();
     [ReadOnly] public int PatrolIndex;
     [ReadOnly] public GameObject PartyLeader;
     [ReadOnly] public int record;
     [ReadOnly] public bool isEnemy;
+    [ReadOnly] public bool Frozen;
     [ReadOnly] public OverworldState currentState;
     [ReadOnly] public OverworldState previousState;
     [ReadOnly] public static string LastSceneName;
@@ -40,6 +45,8 @@ public class OverworldBehavior : MonoBehaviour
     [ReadOnly] public float deltaX;
     [ReadOnly] public float deltaY;
     [ReadOnly] public bool FOV_Active;
+    [ReadOnly] public float lastStateChangeTime = 0f;
+    [ReadOnly] public float stateChangeCooldown = 1f;
     #endregion
 
     void Awake(){
@@ -56,12 +63,15 @@ public class OverworldBehavior : MonoBehaviour
     }
 
 
+    // Set the State of the NPC
+    // The functios in the State will be called First.
     public void SetOverworldState(OverworldState newState)
     {
         // Cleanup previous state
-        CleanupState(currentState);
+        // Disables everything in the previous state.
+        CleanupState();
 
-        // Initialize new state
+        // Initialize new state once.
         switch (newState)
         {   
             case OverworldState.CONTROLLED:
@@ -69,8 +79,9 @@ public class OverworldBehavior : MonoBehaviour
                 break;
             case OverworldState.FOLLOW:
                 FOLLOW.Follow();
-                break;
+                break;      
             case OverworldState.PATROL:
+                FOV.Patrol_SetFOVValues(FOV.viewAngleEnum, FOV.viewLengthEnum);
                 PATROL.Patrol();
                 break;
             case OverworldState.IDLE:
@@ -80,6 +91,7 @@ public class OverworldBehavior : MonoBehaviour
                 IDLEHOSTILE.IdleHostile();
                 break;
             case OverworldState.HOSTILECHASE:
+                FOV.Chase_SetFOVValues(FOV.chaseViewAngleEnum, FOV.chaseViewLengthEnum);
                 HOSTILECHASE.HostileChase();
                 break;
             case OverworldState.DEAD:
@@ -97,63 +109,36 @@ public class OverworldBehavior : MonoBehaviour
     {
         switch(currentState){
             case OverworldState.CONTROLLED:
+                // Controlled State will be updated every frame. Party Member positions will be recorded.
                 CONTROLLED.ControlledUpdate();
                 break;
             case OverworldState.PATROL:
                 PATROL.PatrolUpdate();
+                if (FOV.SeesPlayer() && Time.time - lastStateChangeTime > stateChangeCooldown)
+                {
+                    lastStateChangeTime = Time.time;
+                    SetOverworldState(OverworldState.HOSTILECHASE);
+                }
+                break;
+            case OverworldState.HOSTILECHASE:
+                HOSTILECHASE.HostileChaseUpdate();
+                if (!FOV.SeesPlayer() && Time.time - lastStateChangeTime > stateChangeCooldown && patrolPoints.Count > 0)
+                {
+                    lastStateChangeTime = Time.time;
+                    SetOverworldState(OverworldState.PATROL);
+                }
                 break;
             default:
                 break;
         }
     }
 
-    private void CleanupState(OverworldState state)
+    private void CleanupState()
     {
-        switch (state)
-        {
-            case OverworldState.CONTROLLED:
-                AI_Target = null;
-                FOV_Active = false;
-                agent.enabled = false;
-                isEnemy = false;
-                break;
-            case OverworldState.FOLLOW:
-                AI_Target = null;
-                FOV_Active = false;
-                agent.enabled = false;
-                isEnemy = false;
-                break;
-            case OverworldState.IDLE:
-                AI_Target = null;
-                FOV_Active = false;
-                agent.enabled = false;
-                isEnemy = false;
-                break;
-            case OverworldState.IDLEHOSTILE:
-                AI_Target = null;
-                FOV_Active = false;
-                agent.enabled = false;
-                isEnemy = false;
-                break;
-            case OverworldState.PATROL:
-                AI_Target = null;
-                FOV_Active = false;
-                agent.enabled = false;
-                isEnemy = false;
-                break;
-            case OverworldState.HOSTILECHASE:
-                AI_Target = null;
-                FOV_Active = false;
-                agent.enabled = false;
-                isEnemy = false;
-                break;
-            case OverworldState.DEAD:
-                AI_Target = null;
-                FOV_Active = false;
-                agent.enabled = false;
-                isEnemy = false;
-                break;
-        }
+        AI_Target = null;
+        FOV_Active = false;
+        agent.enabled = false;
+        isEnemy = false;
     }
 
 

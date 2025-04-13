@@ -8,7 +8,10 @@ public class HOSTILECHASE : MonoBehaviour
 
     public void HostileChase(){
         OB.agent.enabled = true;
-        OB.isEnemy = true;
+        OB.agent.speed = OB.agentChaseSpeed;
+        OB.isEnemy = false;
+        OB.FOV_Active = true;
+
         OB.GetComponent<BoxCollider2D>().isTrigger = true;
         
         if (PlayerController.Instance.playerCharacter != null)
@@ -20,6 +23,19 @@ public class HOSTILECHASE : MonoBehaviour
         else
         {
             Debug.LogWarning("NPC:" + this.gameObject.name + " is Hostile but has no player character to chase");
+        }
+    }
+
+    public void HostileChaseUpdate()
+    {
+        if (PlayerController.Instance.playerCharacter != null)
+        {
+            // Continuously update the destination to the player's current position
+            OB.agent.SetDestination(PlayerController.Instance.playerCharacter.transform.position);
+        }
+        else
+        {
+            Debug.LogWarning("NPC:" + this.gameObject.name + " lost track of player character");
         }
     }
 }

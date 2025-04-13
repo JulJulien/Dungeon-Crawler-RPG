@@ -1,15 +1,26 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class FieldOfView : MonoBehaviour
 {
+    #region Declarations
     public OverworldBehavior overworldBehavior;
-    [Header("View Settings")]
-    public float viewRadius = 5f;
-    [Range(0, 360)]
-    public float viewAngle = 90f;
-    public int rayCount = 100;
+
+    [Header("FOV Enums")]
+    public ViewAngle viewAngleEnum = ViewAngle.Standard;
+    public ViewLength viewLengthEnum = ViewLength.Standard;
+    public ChaseViewAngle chaseViewAngleEnum = ChaseViewAngle.Standard;
+    public ChaseViewLength chaseViewLengthEnum = ChaseViewLength.Standard;
+
+    [Header("FOV Values")]
+    [ReadOnly] public int rayCount = 100;
+    [ReadOnly] public float viewRadius = 5f;
+    [ReadOnly] public float viewAngle = 90f;
+    [ReadOnly] public float chaseViewRadius = 10f;
+    [ReadOnly] public float chaseViewAngle = 90f;
+
     public LayerMask obstacleMask;
     private Vector3 lastMoveDirection = Vector3.right;
     private Vector3 lastPosition;
@@ -17,6 +28,86 @@ public class FieldOfView : MonoBehaviour
     private Vector3 origin;
     private float startingAngle;
 
+    public enum ViewAngle {Narrow, Standard, Wide, HalfCircle, FullCircle}
+    public enum ViewLength {Short, Standard, Long, Far}
+    public enum ChaseViewAngle {Narrow, Standard, Wide, HalfCircle, FullCircle}
+    public enum ChaseViewLength {Short, Standard, Long, Far}
+    #endregion
+    
+    public void Patrol_SetFOVValues(ViewAngle viewAngleEnum, ViewLength viewLengthEnum)
+    {
+        switch (viewAngleEnum)
+        {
+            case ViewAngle.Narrow:
+                viewAngle = 45f;
+                break;
+            case ViewAngle.Standard:
+                viewAngle = 90f;
+                break;
+            case ViewAngle.Wide:
+                viewAngle = 120f;
+                break;
+            case ViewAngle.HalfCircle:
+                viewAngle = 180f;
+                break;
+            case ViewAngle.FullCircle:
+                viewAngle = 360f;
+                break;
+        }   
+        switch (viewLengthEnum) 
+        {
+            case ViewLength.Short:
+                viewRadius = 5f;
+                break;
+            case ViewLength.Standard:
+                viewRadius = 10f;
+                break;
+            case ViewLength.Long:
+                viewRadius = 15f;
+                break;
+            case ViewLength.Far:
+                viewRadius = 20f;
+                break;
+        }       
+    }       
+
+    public void Chase_SetFOVValues(ChaseViewAngle chaseViewAngleEnum, ChaseViewLength chaseViewLengthEnum)
+    {
+        switch (chaseViewAngleEnum)
+        {
+            case ChaseViewAngle.Narrow:
+                viewAngle = 45f;
+                break;
+            case ChaseViewAngle.Standard:
+                viewAngle = 90f;
+                break;
+            case ChaseViewAngle.Wide:
+                viewAngle = 120f;
+                break;  
+            case ChaseViewAngle.HalfCircle:
+                viewAngle = 180f;
+                break;
+            case ChaseViewAngle.FullCircle:
+                viewAngle = 360f;
+                break;
+        }
+        switch (chaseViewLengthEnum)
+        {
+            case ChaseViewLength.Short:
+                viewRadius = 5f;
+                break;
+            case ChaseViewLength.Standard:
+                viewRadius = 10f;
+                break;
+            case ChaseViewLength.Long:
+                viewRadius = 15f;
+                break;
+            case ChaseViewLength.Far:
+                viewRadius = 20f;
+                break;
+        }
+    }
+    
 
     void Start()
     {
@@ -36,9 +127,44 @@ public class FieldOfView : MonoBehaviour
         overworldBehavior.FOV_Active = false;
     }
 
-    void LateUpdate()
+    public bool SeesPlayer()
     {
-        if (overworldBehavior.FOV_Active){
+        string[] tagsToCheck = { "Player", "PartyMember" };
+        Collider2D[] targetsInViewRadius = Physics2D.OverlapCircleAll(transform.position, viewRadius);
+
+        foreach (Collider2D target in targetsInViewRadius)
+        {
+            foreach (string tag in tagsToCheck)
+            {
+                if (target.CompareTag(tag))
+                {
+                    Vector3 directionToTarget = (target.transform.position - transform.position).normalized;
+                    float angleToTarget = Vector3.Angle(lastMoveDirection, directionToTarget);
+
+                    if (angleToTarget < viewAngle / 2f)
+                    {
+                        float distanceToTarget = Vector3.Distance(transform.position, target.transform.position);
+                        RaycastHit2D hit = Physics2D.Raycast(transform.position, directionToTarget, distanceToTarget, obstacleMask);
+
+                        if (hit.collider == null || hit.collider.gameObject == target.gameObject)
+                        {
+                            Debug.Log(gameObject.name + " sees " + tag);
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+
+        Debug.Log(gameObject.name + " does not see any valid tags");
+        return false;
+    }
+
+
+    void Update()
+    {
+        if (overworldBehavior.FOV_Active)
+        {
             Vector3 currentPosition = transform.position;
             Vector3 moveDirection = currentPosition - lastPosition;
 

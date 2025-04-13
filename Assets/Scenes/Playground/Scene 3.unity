@@ -9964,7 +9964,7 @@ PrefabInstance:
       objectReference: {fileID: 1882072196}
     - target: {fileID: 2184215701068266210, guid: 9816c5e22393bd74bbf711034f6eb7ce, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.82
+      value: 10.87
       objectReference: {fileID: 0}
     - target: {fileID: 2184215701068266210, guid: 9816c5e22393bd74bbf711034f6eb7ce, type: 3}
       propertyPath: m_LocalPosition.y
@@ -10005,6 +10005,18 @@ PrefabInstance:
     - target: {fileID: 4086335268770838103, guid: 9816c5e22393bd74bbf711034f6eb7ce, type: 3}
       propertyPath: m_Name
       value: ScythClown
+      objectReference: {fileID: 0}
+    - target: {fileID: 6546980406400242423, guid: 9816c5e22393bd74bbf711034f6eb7ce, type: 3}
+      propertyPath: viewAngleEnum
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6546980406400242423, guid: 9816c5e22393bd74bbf711034f6eb7ce, type: 3}
+      propertyPath: viewLengthEnum
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6546980406400242423, guid: 9816c5e22393bd74bbf711034f6eb7ce, type: 3}
+      propertyPath: chaseViewAngleEnum
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

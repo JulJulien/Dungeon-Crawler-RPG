@@ -228,6 +228,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ffb0b6c69e2c7b46be4ad3f517cca5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  FOV: {fileID: 1016600938725425759}
   CONTROLLED: {fileID: 7641064193334894765}
   FOLLOW: {fileID: 1811424577597579189}
   PATROL: {fileID: 7196540282510501131}
@@ -235,15 +236,17 @@ MonoBehaviour:
   IDLEHOSTILE: {fileID: 5713253075472774576}
   HOSTILECHASE: {fileID: 1601685184254138982}
   DEAD: {fileID: 7843011222133840974}
-  PartyLeader: {fileID: 0}
-  record: 0
   moveSpeed: 0
-  isEnemy: 0
-  _currentState: 1
-  AI_Target: {fileID: 0}
-  agent: {fileID: 0}
   patrolPoints: []
   PatrolIndex: 0
+  PartyLeader: {fileID: 0}
+  record: 0
+  isEnemy: 0
+  Frozen: 0
+  currentState: 0
+  previousState: 0
+  AI_Target: {fileID: 0}
+  agent: {fileID: 0}
   array_size: 80
   pos_x: []
   pos_y: []

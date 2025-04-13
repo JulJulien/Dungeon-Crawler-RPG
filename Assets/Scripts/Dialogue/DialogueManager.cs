@@ -81,6 +81,9 @@ public class DialogueManager : MonoBehaviour
     {
         _isCombatDialogue = isCombatDialogue;
         
+        // Raise dialogue started event
+        GameEvents.RaiseDialogueStarted();
+        
         // Store reference to player-controlled NPC for condition evaluation
         _playerNPC = PlayerController.Instance?.playerCharacter;
         
@@ -359,6 +362,9 @@ public class DialogueManager : MonoBehaviour
 
     private void EndDialogue()
     {
+        // Raise dialogue ended event
+        GameEvents.RaiseDialogueEnded();
+        
         dialoguePanel.SetActive(false);
         _currentEntry = null;
         _currentNPC = null;

@@ -50,4 +50,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Playground/Scene 5.unity
     guid: e5aa6278ff2697e4b998ccf59618f9ba
+  - enabled: 1
+    path: Assets/Scenes/bigTest/bdscene1.unity
+    guid: 77ae91c8369243e4f90e179952954ac6
+  - enabled: 1
+    path: Assets/Scenes/bigTest/bdscene2.unity
+    guid: eef08c7445850c84d984c1d559727952
   m_configObjects: {}

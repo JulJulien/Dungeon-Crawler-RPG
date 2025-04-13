@@ -18,11 +18,6 @@ public class InventoryUI : MonoBehaviour
     [Tooltip("Key to toggle inventory visibility")]
     public KeyCode toggleKey = KeyCode.I;
     
-    // Track game state
-    private bool isOverworld = true;
-    private bool isDialogueActive = false;
-    private bool isBattleActive = false;
-    
     private void Start()
     {
         // Hide inventory panel at start
@@ -30,35 +25,26 @@ public class InventoryUI : MonoBehaviour
         {
             inventoryPanel.SetActive(false);
         }
-        
-        // Subscribe to inventory changes
-        if (Inventory.Instance != null)
-        {
-            Inventory.Instance.onInventoryChanged += UpdateInventoryUI;
-        }
-        else
-        {
-            Debug.LogError("Inventory instance not found!");
-        }
     }
     
     private void OnEnable()
     {
-        // Subscribe to events for dialogue and battle systems if they exist
-        // Example: DialogueManager.OnDialogueStarted += SetDialogueActive;
-        // Example: BattleManager.OnBattleStarted += SetBattleActive;
+        // Subscribe to GameEvents
+        GameEvents.OnInventoryChanged += UpdateInventoryUI;
+        GameEvents.OnDialogueStarted += HandleDialogueStarted;
+        GameEvents.OnDialogueEnded += HandleDialogueEnded;
+        GameEvents.OnCombatStarted += HandleCombatStarted;
+        GameEvents.OnCombatEnded += HandleCombatEnded;
     }
     
     private void OnDisable()
     {
-        // Unsubscribe from events
-        if (Inventory.Instance != null)
-        {
-            Inventory.Instance.onInventoryChanged -= UpdateInventoryUI;
-        }
-        
-        // Example: DialogueManager.OnDialogueStarted -= SetDialogueActive;
-        // Example: BattleManager.OnBattleStarted -= SetBattleActive;
+        // Unsubscribe from GameEvents
+        GameEvents.OnInventoryChanged -= UpdateInventoryUI;
+        GameEvents.OnDialogueStarted -= HandleDialogueStarted;
+        GameEvents.OnDialogueEnded -= HandleDialogueEnded;
+        GameEvents.OnCombatStarted -= HandleCombatStarted;
+        GameEvents.OnCombatEnded -= HandleCombatEnded;
     }
     
     private void Update()
@@ -69,33 +55,37 @@ public class InventoryUI : MonoBehaviour
             ToggleInventory();
         }
     }
-    
-    public void SetDialogueActive(bool active)
+
+    private void HandleDialogueStarted()
     {
-        isDialogueActive = active;
-        
-        // Hide inventory if dialogue becomes active
-        if (active && inventoryPanel != null && inventoryPanel.activeSelf)
+        if (inventoryPanel != null && inventoryPanel.activeSelf)
         {
             inventoryPanel.SetActive(false);
         }
     }
-    
-    public void SetBattleActive(bool active)
+
+    private void HandleDialogueEnded()
     {
-        isBattleActive = active;
-        
-        // Hide inventory if battle becomes active
-        if (active && inventoryPanel != null && inventoryPanel.activeSelf)
+        // No need to automatically show inventory when dialogue ends
+    }
+
+    private void HandleCombatStarted()
+    {
+        if (inventoryPanel != null && inventoryPanel.activeSelf)
         {
             inventoryPanel.SetActive(false);
         }
+    }
+
+    private void HandleCombatEnded()
+    {
+        // No need to automatically show inventory when combat ends
     }
     
     public void ToggleInventory()
     {
-        // Only toggle inventory in overworld (not during dialogue or battle)
-        if (isOverworld && !isDialogueActive && !isBattleActive)
+        // Only toggle inventory when not in dialogue or combat
+        if (!GameEvents.IsInDialogue && !GameEvents.IsInCombat)
         {
             if (inventoryPanel != null)
             {
@@ -112,6 +102,9 @@ public class InventoryUI : MonoBehaviour
     
     public void UpdateInventoryUI()
     {
+        if (!inventoryPanel.activeSelf)
+            return;
+            
         // Update player name
         UpdatePlayerNameText();
         

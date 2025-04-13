@@ -6,7 +6,7 @@ Index,Speaker,Condition,Dialogue,Choices,Notes
 
 2,Girl,PLAYER_IS:Girl,*Reading intently*; Knowledge is power.; I should share what I've learned with others.,Continue studying$END,Girl ambient when player
 2,Girl,!PLAYER_IS:Girl & HAS:Book,*Eyes lighting up*; You found it!; This is exactly what I was looking for!; I'd love to join you on your journey.; We could learn so much together!,Join me$CALL:JoinParty;Keep the book$END,Girl joins with book
-2,Girl,!PLAYER_IS:Girl,*Frantically searching through library shelves*; Oh! Hello there.; I've been looking everywhere for this particular book.; It's supposed to contain ancient knowledge.; Would you help me look for it?,I'll keep an eye out$END,Initial Girl encounter
+2,Girl,!PLAYER_IS:Girl,*Frantically searching through library shelves*; Oh! Hello there.; I've been looking everywhere for this particular book.; It's supposed to contain ancient knowledge.; Would you help me look for it?,I'll keep an eye out$END;NERD$END;LOSER$END;UR BOOK DUM$END;FRICK YOU$END;nah$END,Initial Girl encounter
 2,Girl,,*Reading quietly*; So many books so little time.,Goodbye$END,Default Girl dialogue
 
 3,Man,PLAYER_IS:Man,*Training with sword*; Stay vigilant.; There are both friends and foes among us.,Carry on$END,Man ambient when player

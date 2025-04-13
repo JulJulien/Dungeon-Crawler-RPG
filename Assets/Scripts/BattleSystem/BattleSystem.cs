@@ -59,6 +59,8 @@ public class BattleSystem : MonoBehaviour
         {
             case BattleState.START:
                 Debug.Log("BattleState.START");
+                // Raise combat started event
+                GameEvents.RaiseCombatStarted();
                 START.InstantiateEnemyPrefab();                      // Instantiate the enemy prefab into the battle
                 PartyManagerReference.PartyDescription();     // DebugLog party members & party size
                 START.CreateTurnList();                           // Creates a list of NPCs and EnemyComponents based on their initiative
@@ -98,6 +100,8 @@ public class BattleSystem : MonoBehaviour
             case BattleState.WON:
                 // Won logic
                 Debug.Log("VICTORY");
+                // Raise combat ended event
+                GameEvents.RaiseCombatEnded();
                 WON.SetDead(_currentNPC);
                 // Only mark the enemy as defeated through combat if it wasn't resolved through dialogue
                 if (_currentNPC != null && !GameFlags.Instance.IsNpcResolved(_currentNPC.Name)) {
@@ -108,6 +112,8 @@ public class BattleSystem : MonoBehaviour
                 break;
             case BattleState.LOST:
                 Debug.Log("YOU LOOSE");
+                // Raise combat ended event
+                GameEvents.RaiseCombatEnded();
                 break;
         }
     }    

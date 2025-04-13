@@ -29,10 +29,6 @@ public class Inventory : MonoBehaviour
     // Dictionary to store item colors
     private Dictionary<string, Color> itemColors = new Dictionary<string, Color>();
 
-    // Event to notify UI of inventory changes
-    public delegate void OnInventoryChanged();
-    public event OnInventoryChanged onInventoryChanged;
-
     /// <summary>
     /// Add an item to the inventory
     /// </summary>
@@ -62,8 +58,8 @@ public class Inventory : MonoBehaviour
         
         Debug.Log($"Added {quantity} {itemName}(s) to inventory");
         
-        // Notify UI of inventory change
-        onInventoryChanged?.Invoke();
+        // Notify UI of inventory change through GameEvents
+        GameEvents.RaiseInventoryChanged();
     }
 
     /// <summary>
@@ -88,8 +84,8 @@ public class Inventory : MonoBehaviour
         
         Debug.Log($"Removed {quantity} {itemName}(s) from inventory");
         
-        // Notify UI of inventory change
-        onInventoryChanged?.Invoke();
+        // Notify UI of inventory change through GameEvents
+        GameEvents.RaiseInventoryChanged();
         return true;
     }
 

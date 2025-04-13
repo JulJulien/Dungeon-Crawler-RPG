@@ -104,7 +104,6 @@ GameObject:
   - component: {fileID: 5471728960636425598}
   - component: {fileID: 776887249546588820}
   - component: {fileID: 7044677939545395984}
-  - component: {fileID: 5233897358269660397}
   m_Layer: 0
   m_Name: PlayerObject
   m_TagString: Player
@@ -145,6 +144,7 @@ MonoBehaviour:
   canMove: 0
   moveSpeed: 5
   sprintSpeedMultiplier: 1.5
+  scenes: []
 --- !u!114 &776887249546588820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173,19 +173,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 115bcf191bc467d47911954c3f6c5e01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  destroyOtherNPCS: 1
   Girl: {fileID: 0}
   Hunter: {fileID: 0}
   Man: {fileID: 0}
   Clown: {fileID: 0}
---- !u!114 &5233897358269660397
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5630591198210705926}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc8dc6f8cb418094ca5b29388c1d2ce5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

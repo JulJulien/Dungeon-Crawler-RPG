@@ -10,7 +10,7 @@ public class SceneChanger : MonoBehaviour
 
     [SerializeField] private SceneConnect sceneConnect;
     [SerializeField] private string targetSceneName;
-    [SerializeField] private Transform spawnPoint;
+    [SerializeField] private Transform spawnPoint;   
 
     private void OnEnable()
     {

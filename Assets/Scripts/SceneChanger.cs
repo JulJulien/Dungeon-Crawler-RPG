@@ -7,10 +7,20 @@ using System.Collections.Generic;
 using System;
 public class SceneChanger : MonoBehaviour
 {
+    public enum DoorType{Open, Locked, OneWay};
+    public string Key;
+    public DoorType doorType;
+    private DescriptionBoxManager descriptionBox;
+    private Inventory inventory;
 
     [SerializeField] private SceneConnect sceneConnect;
     [SerializeField] private string targetSceneName;
     [SerializeField] private Transform spawnPoint;   
+
+    void Start(){
+        descriptionBox = FindObjectOfType<DescriptionBoxManager>();
+        inventory = FindObjectOfType<Inventory>();
+    }
 
     private void OnEnable()
     {
@@ -34,23 +44,38 @@ public class SceneChanger : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)       
     {
-        if(other.gameObject.CompareTag("Player")){
-            SceneConnect.ActivateConnection = sceneConnect;
+        switch(doorType){
+            case DoorType.Open:
+                if(other.gameObject.CompareTag("Player")){
+                    SceneConnect.ActivateConnection = sceneConnect;
 
-            // Load scene if not in list, otherwise just activate it
-            if (!PlayerController.Instance.scenes.Contains(targetSceneName))
-            {
-                SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Additive);
-                PlayerController.Instance.scenes.Add(targetSceneName);
-                DeactivateEverythingElse();
-                ReactivateEverything();
-            }
-            else
-            {
-                DeactivateEverythingElse();
-                SceneManager.SetActiveScene(SceneManager.GetSceneByName(targetSceneName));
-                ReactivateEverything();
-            }
+                    // Load scene if not in list, otherwise just activate it
+                    if (!PlayerController.Instance.scenes.Contains(targetSceneName))
+                    {
+                        SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Additive);
+                        PlayerController.Instance.scenes.Add(targetSceneName);
+                        DeactivateEverythingElse();
+                        ReactivateEverything();
+                    }
+                    else
+                    {
+                        DeactivateEverythingElse();
+                        SceneManager.SetActiveScene(SceneManager.GetSceneByName(targetSceneName));
+                        ReactivateEverything();
+                    }
+                }
+                break;
+            case DoorType.Locked:
+                if(inventory.HasItem(Key)){
+                    descriptionBox.ShowDescription("You unlock the door with the "+ Key + ".", gameObject);
+                    doorType = DoorType.Open;
+                }else{
+                    descriptionBox.ShowDescription("The door is locked.", gameObject);
+                }
+                break;
+            case DoorType.OneWay:
+                descriptionBox.ShowDescription("The door does not open from this side.", gameObject);
+                break;
         }
     }
 

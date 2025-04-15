@@ -1,4 +1,4 @@
-Index,Name,Condition,Dialogue,Choice,Notes
+Index,Speaker,Condition,Dialogue,Choices,Notes
 1,Player,,,Hey buddy. How are you?$2;Get out of here you freak!$END,
 2,Needles,,Have you been vaccinated?,Yes$3;No$4,
 3,Needles,,Phizer or Maderna?,Phizer$5;Maderna$6,

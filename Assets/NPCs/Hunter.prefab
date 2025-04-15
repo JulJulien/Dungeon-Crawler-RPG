@@ -62,11 +62,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 2.1
+      value: 1.3333334
       objectReference: {fileID: 0}
     - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 3.4666667
+      value: 2.8666666
       objectReference: {fileID: 0}
     - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: m_SpriteTilingProperty.adaptiveTilingThreshold
@@ -91,7 +91,7 @@ PrefabInstance:
     - target: {fileID: 1262276740167151831, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 2c875d61f693fe24d8ce6c03552f414e, type: 3}
+      objectReference: {fileID: 21300000, guid: 28c9e636b02acab4682beffc5c54bc92, type: 3}
     - target: {fileID: 1262276740167151831, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1

@@ -6,6 +6,11 @@ public class CONTROLLED : MonoBehaviour
 {
     public OverworldBehavior OB;
 
+    public void Awake()
+    {
+        OB = GetComponent<OverworldBehavior>();
+    }
+
     public void ControlledUpdate()
     {
         OB.agent.enabled = false;
@@ -36,8 +41,8 @@ public class CONTROLLED : MonoBehaviour
             if(Follower == PartyManager.Instance.PartyMemberList[0])continue;
             else{
                    // Get the target position of the follower
-                float xTarget = OB.PartyLeader.GetComponent<OverworldBehavior>().pos_x[Follower.GetComponent<NPC>().PartyMemberIndex * 10];
-                float yTarget = OB.PartyLeader.GetComponent<OverworldBehavior>().pos_y[Follower.GetComponent<NPC>().PartyMemberIndex * 10];
+                float xTarget = OB.PartyLeader.GetComponent<OverworldBehavior>().pos_x[Follower.GetComponent<NPC>().PartyMemberIndex * 20];
+                float yTarget = OB.PartyLeader.GetComponent<OverworldBehavior>().pos_y[Follower.GetComponent<NPC>().PartyMemberIndex * 20];
 
                 // Move the follower to the target position
                 Follower.transform.position = new Vector3(xTarget, yTarget, transform.position.z);

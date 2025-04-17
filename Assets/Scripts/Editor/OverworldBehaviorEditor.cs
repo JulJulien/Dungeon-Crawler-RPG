@@ -9,8 +9,6 @@ public class OverworldBehaviorEditor : Editor
 
     public override void OnInspectorGUI()
     {
-        serializedObject.Update();
-
         // Get the target script
         OverworldBehavior behavior = (OverworldBehavior)target;
 
@@ -40,6 +38,7 @@ public class OverworldBehaviorEditor : Editor
             SerializedProperty idleProp = serializedObject.FindProperty("IDLE");
             SerializedProperty idleHostileProp = serializedObject.FindProperty("IDLEHOSTILE");
             SerializedProperty hostileChaseProp = serializedObject.FindProperty("HOSTILECHASE");
+            SerializedProperty dialogueProp = serializedObject.FindProperty("DIALOGUE");
             SerializedProperty deadProp = serializedObject.FindProperty("DEAD");
 
             EditorGUILayout.PropertyField(controlledProp);
@@ -48,29 +47,12 @@ public class OverworldBehaviorEditor : Editor
             EditorGUILayout.PropertyField(idleProp);
             EditorGUILayout.PropertyField(idleHostileProp);
             EditorGUILayout.PropertyField(hostileChaseProp);
+            EditorGUILayout.PropertyField(dialogueProp);
             EditorGUILayout.PropertyField(deadProp);
             EditorGUI.indentLevel--;
         }
 
-        EditorGUILayout.Space();
-
-        // Draw the rest of the properties excluding the state declarations
-        SerializedProperty prop = serializedObject.GetIterator();
-        bool enterChildren = true;
-        while (prop.NextVisible(enterChildren))
-        {
-            enterChildren = false;
-            // Skip the state declaration properties
-            if (prop.name == "CONTROLLED" || prop.name == "FOLLOW" || 
-                prop.name == "PATROL" || prop.name == "IDLE" || 
-                prop.name == "IDLEHOSTILE" || prop.name == "HOSTILECHASE" || 
-                prop.name == "DEAD")
-            {
-                continue;
-            }
-            EditorGUILayout.PropertyField(prop);
-        }
-
-        serializedObject.ApplyModifiedProperties();
+        // Draw the rest of the default inspector
+        DrawDefaultInspector();
     }
 } 

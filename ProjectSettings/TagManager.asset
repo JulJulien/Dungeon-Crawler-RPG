@@ -8,6 +8,7 @@ TagManager:
   - PartyMember
   - NotWalkable
   - PlayerObject
+  - NPC
   layers:
   - Default
   - TransparentFX

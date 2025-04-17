@@ -6,12 +6,14 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.AI;
 
-public enum OverworldState { IDLE, CONTROLLED, DIALOGUE, IDLEHOSTILE, FOLLOW, PATROL, HOSTILECHASE, DEAD}
+public enum OverworldState { IDLE, CONTROLLED, IDLEHOSTILE, FOLLOW, PATROL, HOSTILECHASE, DEAD}
 
 public class OverworldBehavior : MonoBehaviour
 {
     #region Declarations
     public FieldOfView FOV;
+    public NPC NPC;
+    public PlayerController PlayerController;
 
     [Header("State Variables")]
     public CONTROLLED CONTROLLED;
@@ -27,6 +29,7 @@ public class OverworldBehavior : MonoBehaviour
     public float agentPatrolSpeed = 3.5f;
     public float agentChaseSpeed = 3.5f;
     public List<GameObject> patrolPoints = new List<GameObject>();
+    public List<GameObject> FrozenNPCs = new List<GameObject>();
     [ReadOnly] public int PatrolIndex;
     [ReadOnly] public GameObject PartyLeader;
     [ReadOnly] public int record;
@@ -49,10 +52,68 @@ public class OverworldBehavior : MonoBehaviour
     [ReadOnly] public float stateChangeCooldown = 1f;
     #endregion
 
+    private void OnEnable()
+    {
+        // Subscribe to GameEvents
+        GameEvents.OnDialogueStarted += HandleDialogueStarted;
+        GameEvents.OnDialogueEnded += HandleDialogueEnded;
+
+    }
+    
+    private void OnDisable()
+    {
+        // Unsubscribe from GameEvents
+        GameEvents.OnDialogueStarted -= HandleDialogueStarted;
+        GameEvents.OnDialogueEnded -= HandleDialogueEnded;
+    }
+
+    private void HandleDialogueStarted()
+    {
+        PlayerController.canMove = false;
+        
+        // Clear any previous frozen NPCs
+        FrozenNPCs.Clear();
+        
+        // Get all active NPCs
+        OverworldBehavior[] overworldBehaviors = GameObject.FindObjectsOfType<OverworldBehavior>();
+        foreach (OverworldBehavior overworldBehavior in overworldBehaviors)
+        {
+            if (overworldBehavior.agent.enabled)
+            {
+                overworldBehavior.agent.isStopped = true;
+                FrozenNPCs.Add(overworldBehavior.gameObject);
+                Debug.Log("OverworldBehavior HandleDialogueStarted: " + overworldBehavior.gameObject.name);
+            }
+        }
+    }
+
+    private void HandleDialogueEnded()
+    {
+        PlayerController.canMove = true;
+        // get every NPC in the FrozenNPCs list and make them able to move
+        if (FrozenNPCs.Count > 0)
+        {
+            foreach (GameObject npc in FrozenNPCs)
+            {
+                Debug.Log("OverworldBehavior HandleDialogueEnded: " + npc.name);
+                npc.GetComponent<OverworldBehavior>().agent.isStopped = false;
+            }
+            FrozenNPCs.Clear();
+        }
+    }
+
+    
+
     void Awake(){
         // Positions for Controlled State
+        NPC = GetComponent<NPC>();
+        PlayerController = GameObject.Find("PlayerObject").GetComponent<PlayerController>();
         pos_x = new List<float>(new float[array_size]);
         pos_y = new List<float>(new float[array_size]);
+
+        if (currentState == OverworldState.IDLE){
+            NPC.canTalk = true;
+        }
     }
 
     void Start(){
@@ -137,8 +198,15 @@ public class OverworldBehavior : MonoBehaviour
     {
         AI_Target = null;
         FOV_Active = false;
-        agent.enabled = false;
+        
+        // Only disable the agent if we're not in dialogue
+        if (!GameEvents.IsInDialogue)
+        {
+            agent.enabled = false;
+        }
+        
         isEnemy = false;
+        NPC.canTalk = false;
     }
 
 

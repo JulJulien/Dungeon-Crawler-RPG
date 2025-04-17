@@ -6,6 +6,11 @@ public class FOLLOW : MonoBehaviour
 {
     public OverworldBehavior OB;
     
+    public void Awake()
+    {
+        OB = GetComponent<OverworldBehavior>();
+    }
+
     public void Follow(){
         OB.isEnemy = false;
         this.GetComponent<Rigidbody2D>().simulated = false;

@@ -25,7 +25,7 @@ public class NPC: MonoBehaviour
     public Transform interactionTrigger;
     [Tooltip("Optional UI element to show when player is in range")]
     public GameObject interactionPrompt;
-    
+    public bool canTalk;
     private bool playerInRange = false;
     private SpriteRenderer spriteRenderer;
    
@@ -79,7 +79,9 @@ public class NPC: MonoBehaviour
     void Update()
     {
         // Check if the player is in range and pressed the interaction key
-        if (playerInRange && Input.GetKeyDown(KeyCode.E))
+        // If they are in the IDLE state, canTalk will be set to True. 
+        // Once dialouge starts, they will be set to DIALOGUE state.
+        if (playerInRange && canTalk &&Input.GetKeyDown(KeyCode.E))
         {
             // Start the dialogue by ID, passing this NPC reference
             DialogueManager.Instance.StartDialogue(dialogueID, this);

@@ -6,6 +6,11 @@ public class PATROL : MonoBehaviour
 {
     public OverworldBehavior OB;
 
+    public void Awake()
+    {
+        OB = GetComponent<OverworldBehavior>();
+    }
+    
     public void Patrol(){
         // go to the first position in the Patrol list
         OB.isEnemy = false;

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BattleSystem_DIALOUGE: MonoBehaviour
+public class BattleSystem_DIALOGUE: MonoBehaviour
 {
     public BattleSystem BattleSystemReference;
 

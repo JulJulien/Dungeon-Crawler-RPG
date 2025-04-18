@@ -30,6 +30,7 @@ public class OverworldBehavior : MonoBehaviour
     public float agentChaseSpeed = 3.5f;
     public List<GameObject> patrolPoints = new List<GameObject>();
     public List<GameObject> FrozenNPCs = new List<GameObject>();
+    public List<float> FrozenNPCs_Speeds = new List<float>();
     [ReadOnly] public int PatrolIndex;
     [ReadOnly] public GameObject PartyLeader;
     [ReadOnly] public int record;
@@ -80,7 +81,11 @@ public class OverworldBehavior : MonoBehaviour
         {
             if (overworldBehavior.agent.enabled)
             {
-                overworldBehavior.agent.isStopped = true;
+                // Remember the speed of the NPC
+                overworldBehavior.FrozenNPCs_Speeds.Add(overworldBehavior.agent.speed);
+                // Stop the NPC
+                overworldBehavior.agent.velocity = Vector3.zero;
+                // Add the NPC to the list of frozen NPCs
                 FrozenNPCs.Add(overworldBehavior.gameObject);
                 Debug.Log("OverworldBehavior HandleDialogueStarted: " + overworldBehavior.gameObject.name);
             }
@@ -95,15 +100,15 @@ public class OverworldBehavior : MonoBehaviour
         {
             foreach (GameObject npc in FrozenNPCs)
             {
-                Debug.Log("OverworldBehavior HandleDialogueEnded: " + npc.name);
-                npc.GetComponent<OverworldBehavior>().agent.isStopped = false;
+                // Restore the speed of the NPC
+                npc.GetComponent<OverworldBehavior>().agent.speed = npc.GetComponent<OverworldBehavior>().FrozenNPCs_Speeds[npc.GetComponent<OverworldBehavior>().FrozenNPCs_Speeds.Count - 1];
             }
+            // Clear the list of frozen NPCs
             FrozenNPCs.Clear();
         }
     }
 
     
-
     void Awake(){
         // Positions for Controlled State
         NPC = GetComponent<NPC>();
@@ -111,9 +116,7 @@ public class OverworldBehavior : MonoBehaviour
         pos_x = new List<float>(new float[array_size]);
         pos_y = new List<float>(new float[array_size]);
 
-        if (currentState == OverworldState.IDLE){
-            NPC.canTalk = true;
-        }
+        SetOverworldState(currentState);
     }
 
     void Start(){
@@ -198,15 +201,10 @@ public class OverworldBehavior : MonoBehaviour
     {
         AI_Target = null;
         FOV_Active = false;
-        
-        // Only disable the agent if we're not in dialogue
-        if (!GameEvents.IsInDialogue)
-        {
-            agent.enabled = false;
-        }
-        
+        agent.enabled = false;
         isEnemy = false;
         NPC.canTalk = false;
+
     }
 
 

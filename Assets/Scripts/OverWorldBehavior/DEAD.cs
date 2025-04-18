@@ -4,12 +4,17 @@ using UnityEngine;
 
 public class DEAD : MonoBehaviour
 {
-    public OverworldBehavior overworldBehavior;
+    public OverworldBehavior OB;
+
+    public void Awake()
+    {
+        OB = GetComponent<OverworldBehavior>();
+    }
 
     public void Dead(){
-        overworldBehavior.agent.enabled = false;
-        overworldBehavior.FOV_Active = false;
-        overworldBehavior.AI_Target = null;
+        OB.agent.enabled = false;
+        OB.FOV_Active = false;
+        OB.AI_Target = null;
     }
 
 }

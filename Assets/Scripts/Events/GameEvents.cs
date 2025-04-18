@@ -59,7 +59,7 @@ public static class GameEvents
     /// </summary>
     public static void RaiseDialogueEnded()
     {
-        IsInDialogue = false;
+        IsInDialogue = false; 
         OnDialogueEnded?.Invoke();
     }
 

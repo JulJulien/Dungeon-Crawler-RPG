@@ -15,7 +15,7 @@ public class BattleSystem : MonoBehaviour
     public BattleSystem_START START;
     public BattleSystem_READTURNLIST READTURNLIST;
     public BattleSystem_PARTYTURN PARTYTURN;
-    public BattleSystem_DIALOUGE DIALOUGE;
+    public BattleSystem_DIALOGUE DIALOGUE;
     public BattleSystem_ENEMYTURN ENEMYTURN;
     public BattleSystem_APPLYEFFECTS APPLYEFFECTS;
     public BattleSystem_PMATTACK PMATTACK;

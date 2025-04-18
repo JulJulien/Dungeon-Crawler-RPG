@@ -47,9 +47,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   overworldBehavior: {fileID: 0}
+  viewAngleEnum: 1
+  viewLengthEnum: 1
+  chaseViewAngleEnum: 1
+  chaseViewLengthEnum: 1
+  rayCount: 100
   viewRadius: 5
   viewAngle: 90
-  rayCount: 100
+  chaseViewRadius: 10
+  chaseViewAngle: 90
   obstacleMask:
     serializedVersion: 2
     m_Bits: 1
@@ -192,6 +198,7 @@ GameObject:
   - component: {fileID: 7196540282510501131}
   - component: {fileID: 1601685184254138982}
   - component: {fileID: 7843011222133840974}
+  - component: {fileID: 121076868177080647}
   m_Layer: 7
   m_Name: NPC Prefab
   m_TagString: Untagged
@@ -229,7 +236,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FOV: {fileID: 1016600938725425759}
+  NPC: {fileID: 8603714990457167127}
   CONTROLLED: {fileID: 7641064193334894765}
+  DIALOGUE: {fileID: 121076868177080647}
   FOLLOW: {fileID: 1811424577597579189}
   PATROL: {fileID: 7196540282510501131}
   IDLE: {fileID: 6866262261365526065}
@@ -237,6 +246,8 @@ MonoBehaviour:
   HOSTILECHASE: {fileID: 1601685184254138982}
   DEAD: {fileID: 7843011222133840974}
   moveSpeed: 0
+  agentPatrolSpeed: 3.5
+  agentChaseSpeed: 3.5
   patrolPoints: []
   PatrolIndex: 0
   PartyLeader: {fileID: 0}
@@ -255,6 +266,8 @@ MonoBehaviour:
   deltaX: 0
   deltaY: 0
   FOV_Active: 0
+  lastStateChangeTime: 0
+  stateChangeCooldown: 1
 --- !u!114 &8603714990457167127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278,6 +291,7 @@ MonoBehaviour:
   currentSpritePortait: {fileID: 0}
   interactionTrigger: {fileID: 0}
   interactionPrompt: {fileID: 0}
+  canTalk: 0
 --- !u!114 &-402882525829314641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -528,4 +542,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 009cb0d28424c484c9663b065a813dc8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  overworldBehavior: {fileID: -4520743732228970051}
+  OB: {fileID: 0}
+--- !u!114 &121076868177080647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7815344671363655423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d2113b96daec0a4b9bca884afacfaff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OB: {fileID: -4520743732228970051}
+  FrozenNPCs: []

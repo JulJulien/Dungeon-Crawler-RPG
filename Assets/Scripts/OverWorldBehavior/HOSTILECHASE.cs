@@ -6,6 +6,11 @@ public class HOSTILECHASE : MonoBehaviour
 {
     public OverworldBehavior OB;
 
+    public void Awake()
+    {
+        OB = GetComponent<OverworldBehavior>();
+    }
+    
     public void HostileChase(){
         OB.agent.enabled = true;
         OB.agent.speed = OB.agentChaseSpeed;

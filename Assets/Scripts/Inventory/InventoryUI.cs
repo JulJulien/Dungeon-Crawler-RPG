@@ -17,7 +17,7 @@ public class InventoryUI : MonoBehaviour
     
     [Tooltip("Key to toggle inventory visibility")]
     public KeyCode toggleKey = KeyCode.I;
-    
+     
     private void Start()
     {
         // Hide inventory panel at start

@@ -58,6 +58,8 @@ public class OverworldBehavior : MonoBehaviour
         // Subscribe to GameEvents
         GameEvents.OnDialogueStarted += HandleDialogueStarted;
         GameEvents.OnDialogueEnded += HandleDialogueEnded;
+        GameEvents.OnDescriptionStarted += HandleDescriptionStarted;
+        GameEvents.OnDescriptionEnded += HandleDescriptionEnded;
 
     }
     
@@ -66,6 +68,46 @@ public class OverworldBehavior : MonoBehaviour
         // Unsubscribe from GameEvents
         GameEvents.OnDialogueStarted -= HandleDialogueStarted;
         GameEvents.OnDialogueEnded -= HandleDialogueEnded;
+        GameEvents.OnDescriptionStarted -= HandleDescriptionStarted;
+        GameEvents.OnDescriptionEnded -= HandleDescriptionEnded;
+    }
+    
+    private void HandleDescriptionStarted(){
+        PlayerController.canMove = false;
+        // Clear any previous frozen NPCs
+        FrozenNPCs.Clear();
+        
+        // Get all active NPCs
+        OverworldBehavior[] overworldBehaviors = GameObject.FindObjectsOfType<OverworldBehavior>();
+        foreach (OverworldBehavior overworldBehavior in overworldBehaviors)
+        {
+            if (overworldBehavior.agent.enabled)
+            {
+                // Remember the speed of the NPC
+                overworldBehavior.FrozenNPCs_Speeds.Add(overworldBehavior.agent.speed);
+                // Stop the NPC
+                overworldBehavior.agent.velocity = Vector3.zero;
+                // Add the NPC to the list of frozen NPCs
+                FrozenNPCs.Add(overworldBehavior.gameObject);
+                Debug.Log("OverworldBehavior HandleDialogueStarted: " + overworldBehavior.gameObject.name);
+            }
+        }
+    }
+  
+    private void HandleDescriptionEnded()
+    {
+        PlayerController.canMove = true;
+        // get every NPC in the FrozenNPCs list and make them able to move
+        if (FrozenNPCs.Count > 0)
+        {
+            foreach (GameObject npc in FrozenNPCs)
+            {
+                // Restore the speed of the NPC
+                npc.GetComponent<OverworldBehavior>().agent.speed = npc.GetComponent<OverworldBehavior>().FrozenNPCs_Speeds[npc.GetComponent<OverworldBehavior>().FrozenNPCs_Speeds.Count - 1];
+            }
+            // Clear the list of frozen NPCs
+            FrozenNPCs.Clear();
+        }
     }
 
     private void HandleDialogueStarted()
@@ -201,10 +243,12 @@ public class OverworldBehavior : MonoBehaviour
     {
         AI_Target = null;
         FOV_Active = false;
-        agent.enabled = false;
+        if (agent != null)
+        {
+            agent.enabled = false;
+        }
         isEnemy = false;
         NPC.canTalk = false;
-
     }
 
 

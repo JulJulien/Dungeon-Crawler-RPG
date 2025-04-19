@@ -12,7 +12,10 @@ public class ItemPickup : MonoBehaviour
     
     [Tooltip("Pickup range")]
     public float pickupRadius = 0.5f;
-    
+
+    [Tooltip("Description of the item to add to inventory")]
+    public string pickupDescription = "Description";
+
     [Tooltip("Optional visual effect when item is highlighted")]
     public GameObject highlightEffect;
     
@@ -22,9 +25,13 @@ public class ItemPickup : MonoBehaviour
     private bool playerInRange = false;
     private bool canPickup = true;
     private SpriteRenderer spriteRenderer;
+    public DescriptionBoxManager descriptionManager;
+
 
     private void Start()
     {
+        descriptionManager = FindObjectOfType<DescriptionBoxManager>();
+
         // Ensure we have a circle collider with appropriate size
         CircleCollider2D collider = GetComponent<CircleCollider2D>();
         if (collider == null)
@@ -116,6 +123,18 @@ public class ItemPickup : MonoBehaviour
             
             // Add item with color
             Inventory.Instance.AddItem(itemName, quantity, color);
+
+            if (pickupDescription != "")      
+            {
+                // Show description
+                descriptionManager.ShowDescription(pickupDescription, gameObject);
+            }
+            else
+            {
+                // Show default description
+                descriptionManager.ShowDescription("You found " + quantity + " " + itemName + ".", gameObject);
+            }
+
             
             // Optional: Play pickup sound or animation here
             

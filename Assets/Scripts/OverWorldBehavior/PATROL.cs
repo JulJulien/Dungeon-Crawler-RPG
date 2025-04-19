@@ -32,7 +32,7 @@ public class PATROL : MonoBehaviour
     }
 
     public void PatrolUpdate(){
-        if (OB.AI_Target != null && OB.patrolPoints.Count > 0)
+        if (OB.AI_Target != null && OB.patrolPoints.Count > 0 && OB.patrolPoints[OB.PatrolIndex] != null)
         {
             // Move to the next point in the patrol list
             if (Vector3.Distance(transform.position, OB.AI_Target.position) < 0.5f)

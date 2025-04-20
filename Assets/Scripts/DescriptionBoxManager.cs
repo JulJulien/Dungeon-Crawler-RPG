@@ -8,7 +8,6 @@ public class DescriptionBoxManager : MonoBehaviour
     public TextMeshProUGUI descriptionText;
     public GameObject continueText;
     public GameObject descriptionBox;
-
     private string[] descriptionSegments;
     private int currentSegment = 0;
     private bool isDisplayingDescription = false;
@@ -33,6 +32,7 @@ public class DescriptionBoxManager : MonoBehaviour
 
     public void ShowDescription(string description, GameObject asset)
     {
+        GameEvents.RaiseDescriptionStarted();
         // Split the description into segments by semicolon
         descriptionSegments = description.Split(';');
         currentSegment = 0;
@@ -73,6 +73,7 @@ public class DescriptionBoxManager : MonoBehaviour
         currentSegment = 0;
         currentAsset = null;
         descriptionText.text = "";
+        GameEvents.RaiseDescriptionEnded();
     }
 }
   

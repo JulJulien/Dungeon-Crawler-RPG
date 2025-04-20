@@ -26,6 +26,10 @@ public static class GameEvents
     /// </summary>
     public static event Action OnCombatEnded;
 
+    public static event Action OnDescriptionStarted;
+
+    public static event Action OnDescriptionEnded;
+
     /// <summary>
     /// Event triggered when the inventory contents change.
     /// </summary>
@@ -42,6 +46,8 @@ public static class GameEvents
     /// Indicates whether the game is currently in a combat state.
     /// </summary>
     public static bool IsInCombat { get; private set; }
+
+    public static bool IsInDescription { get; private set; }
     #endregion
 
     #region Event Raising Methods
@@ -81,6 +87,18 @@ public static class GameEvents
         OnCombatEnded?.Invoke();
     }
 
+    public static void RaiseDescriptionStarted()
+    {
+        IsInDescription = true;
+        OnDescriptionStarted?.Invoke();
+    }
+
+    public static void RaiseDescriptionEnded()
+    {
+        IsInDescription = false;
+        OnDescriptionEnded?.Invoke();
+    }
+    
     /// <summary>
     /// Raises the OnInventoryChanged event.
     /// </summary>

@@ -198,7 +198,6 @@ GameObject:
   - component: {fileID: 7196540282510501131}
   - component: {fileID: 1601685184254138982}
   - component: {fileID: 7843011222133840974}
-  - component: {fileID: 121076868177080647}
   m_Layer: 7
   m_Name: NPC Prefab
   m_TagString: Untagged
@@ -237,8 +236,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FOV: {fileID: 1016600938725425759}
   NPC: {fileID: 8603714990457167127}
+  PlayerController: {fileID: 0}
   CONTROLLED: {fileID: 7641064193334894765}
-  DIALOGUE: {fileID: 121076868177080647}
   FOLLOW: {fileID: 1811424577597579189}
   PATROL: {fileID: 7196540282510501131}
   IDLE: {fileID: 6866262261365526065}
@@ -249,6 +248,8 @@ MonoBehaviour:
   agentPatrolSpeed: 3.5
   agentChaseSpeed: 3.5
   patrolPoints: []
+  FrozenNPCs: []
+  FrozenNPCs_Speeds: []
   PatrolIndex: 0
   PartyLeader: {fileID: 0}
   record: 0
@@ -543,17 +544,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   OB: {fileID: 0}
---- !u!114 &121076868177080647
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7815344671363655423}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d2113b96daec0a4b9bca884afacfaff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OB: {fileID: -4520743732228970051}
-  FrozenNPCs: []

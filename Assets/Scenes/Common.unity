@@ -191,6 +191,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00fe8a59c23ae474ea6de9f9c739864e, type: 3}
+--- !u!1 &148187369 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5908512592649059841, guid: 4e5a03633c785d74b936641c94942519, type: 3}
+  m_PrefabInstance: {fileID: 1246313986}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &169066086
 GameObject:
   m_ObjectHideFlags: 0
@@ -441,6 +446,14 @@ PrefabInstance:
     - target: {fileID: 3532253043336767719, guid: 4e5a03633c785d74b936641c94942519, type: 3}
       propertyPath: m_Name
       value: DescriptionBoxManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 5437663363468521769, guid: 4e5a03633c785d74b936641c94942519, type: 3}
+      propertyPath: descriptionBox
+      value: 
+      objectReference: {fileID: 148187369}
+    - target: {fileID: 5908512592649059841, guid: 4e5a03633c785d74b936641c94942519, type: 3}
+      propertyPath: m_Name
+      value: DescriptionBox
       objectReference: {fileID: 0}
     - target: {fileID: 6050855000813617815, guid: 4e5a03633c785d74b936641c94942519, type: 3}
       propertyPath: m_LocalPosition.x

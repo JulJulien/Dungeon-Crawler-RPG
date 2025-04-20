@@ -27,7 +27,7 @@ public class CharacterSelect : MonoBehaviour
 
         if (spawnPoint == null)
         {
-            Debug.LogError("SpawnNode not found in scene! Please add a SpawnNode GameObject.");
+            Debug.LogWarning("SpawnNode not found in scene! Please add a SpawnNode GameObject.");
             return;
         }
 

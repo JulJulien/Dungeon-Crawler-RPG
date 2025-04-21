@@ -609,6 +609,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CharacterSelect
       objectReference: {fileID: 0}
+    - target: {fileID: 4244761062819231774, guid: 5288321e87d7c144b813859791deacb8, type: 3}
+      propertyPath: destroyOtherNPCs
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

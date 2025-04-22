@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5952672240604476784
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 592603871342747157, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_Color.a
+      value: 0.39607844
+      objectReference: {fileID: 0}
+    - target: {fileID: 592603871342747157, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_Color.b
+      value: 0.41073158
+      objectReference: {fileID: 0}
+    - target: {fileID: 592603871342747157, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_Color.g
+      value: 0.033018887
+      objectReference: {fileID: 0}
+    - target: {fileID: 592603871342747157, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1936871391015259365, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: itemName
+      value: Library Key
+      objectReference: {fileID: 0}
+    - target: {fileID: 1936871391015259365, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: pickupDescription
+      value: You found a key.; It must be connected related to this library.
+      objectReference: {fileID: 0}
+    - target: {fileID: 3336278138289295888, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 21.505
+      objectReference: {fileID: 0}
+    - target: {fileID: 3336278138289295888, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 26.494
+      objectReference: {fileID: 0}
+    - target: {fileID: 3336278138289295888, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3336278138289295888, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3336278138289295888, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3336278138289295888, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3336278138289295888, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3336278138289295888, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3336278138289295888, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3336278138289295888, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3608007928244622174, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_Color.b
+      value: 0.4796684
+      objectReference: {fileID: 0}
+    - target: {fileID: 3608007928244622174, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_Color.g
+      value: 0.4796684
+      objectReference: {fileID: 0}
+    - target: {fileID: 3608007928244622174, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_Color.r
+      value: 0.49685526
+      objectReference: {fileID: 0}
+    - target: {fileID: 4919553568833048628, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_Name
+      value: Library Key
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160894959227099243, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7dbcbfb1c77c3a24e9464f7d9dd70298, type: 3}

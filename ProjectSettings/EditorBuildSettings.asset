@@ -62,4 +62,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Final/Library 1.unity
     guid: 9142cc1cbb91fed4697948c9b43e5837
+  - enabled: 1
+    path: Assets/Scenes/Final/Library 2.unity
+    guid: 17c378245aaac6649bec2066eb9c99e0
   m_configObjects: {}

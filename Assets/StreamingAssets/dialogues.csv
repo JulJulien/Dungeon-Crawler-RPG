@@ -3,18 +3,29 @@ Index,Speaker,Condition,Dialogue,Choices,Notes
 1,Hunter,!PLAYER_IS:Hunter & JOINED:Guard,*Drawing bow at a distant target*; These woods are dangerous.; I've been tracking a Guard who's been causing trouble.; I'd join you...; but I see he's already with you...,Never mind$END,Hunter when Guard is in party
 1,Hunter,!PLAYER_IS:Hunter & !JOINED:Guard,*Drawing bow at a distant target*; These woods are dangerous.; I've been tracking a Guard who's been causing trouble.; With my archery skills; I could help keep you safe.,Join me$CALL:JoinParty;Not now$END,Hunter joins if no Guard
 1,Hunter,,*Drawing bow at a distant target*; These woods are dangerous.; Many threats lurk in the shadows.,Take care$END,Default Hunter dialogue
-
+,,,,,
 2,Girl,PLAYER_IS:Girl,*Reading intently*; Knowledge is power.; I should share what I've learned with others.,Continue studying$END,Girl ambient when player
 2,Girl,!PLAYER_IS:Girl & HAS:Book,*Eyes lighting up*; You found it!; This is exactly what I was looking for!; I'd love to join you on your journey.; We could learn so much together!,Join me$CALL:JoinParty;Keep the book$END,Girl joins with book
 2,Girl,!PLAYER_IS:Girl,*Frantically searching through library shelves*; Oh! Hello there.; I've been looking everywhere for this particular book.; It's supposed to contain ancient knowledge.; Would you help me look for it?,I'll keep an eye out$END;NERD$END;LOSER$END;UR BOOK DUM$END;FRICK YOU$END;nah$END,Initial Girl encounter
-2,Girl,,*Reading quietly*; So many books so little time.,Goodbye$END,Default Girl dialogue
-
+2,Girl,,Oh hello.,Goodbye$END,Default Girl dialogue
+,,,,,
 3,Man,PLAYER_IS:Man,*Training with sword*; Stay vigilant.; There are both friends and foes among us.,Carry on$END,Man ambient when player
 3,Man,!PLAYER_IS:Man & DEFEATED:Knives,*Examining his sword*; I saw your fight with Knives.; Sometimes violence is necessary.; You seem like a capable warrior.,Join me$CALL:JoinParty;Not interested$END,Man after Knives defeated
 3,Man,!PLAYER_IS:Man & RESOLVED:Knives,*Sheathing his sword*; Impressive how you handled Knives peacefully.; It takes strength to show mercy.; I'd be honored to join your cause.,Join me$CALL:JoinParty;Not interested$END,Man after Knives resolved
 3,Man,,*Training with determination*; A warrior must always be prepared.,Farewell$END,Default Man dialogue
-
+,,,,,
 4,Clown,PLAYER_IS:Clown,*Performing tricks*; The show must go on!; Even in these troubled times we need laughter.,Keep entertaining$END,Clown ambient when player
 4,Clown,!PLAYER_IS:Clown & HAS:Key,*Stops juggling*; Is that...? The key to my prison!; You're a lifesaver!; With this I can finally leave this place.; Let me join you - I promise to keep things entertaining!,Join me$CALL:JoinParty;Keep practicing$END,Clown joins with key
 4,Clown,!PLAYER_IS:Clown,*Juggling colorful balls*; Ohoho! Welcome to my little show!; I'd love to join your merry band...; But I'm locked in here.; If only someone had the key to free me...,Good luck$END,Initial Clown encounter
 4,Clown,,*Juggling absently*; The life of a performer is never dull.,See you later$END,Default Clown dialogue
+,,,,,
+5,Crow,,Don’t mind me.; I'm just here for the fountain.,The fountain?$501; Are you some kind of doctor?$502; What is this place?$503; Join me?$504,
+501,Crow,,Yes! That fountain in the middle of the room.; The water will heal anyone that drinks from it.; If you are in danger you can always return here to restore yourself.,Are you some kind of doctor?$502; What is this place?$503; ; Join me?$504; Goodbye$505,
+502,Crow,,"Haha! No.; I'm actually quite the opposite of a doctor.; Understand?; If you enter this dungeon, you better know how to fight.",The fountain?$501; What is this place?$503; Join me?$504; Goodbye$505,
+503,Crow,,No one knows what this place is exactly.; But it's crawling with creatures and hunters.; Some folks come here in search for treasures and artifacts.; Others come looking for fights.;,The fountain?$501; Are you some kind of doctor?$502; Join me?$504; Goodbye$505,
+504,Crow,,Thanks but I will have to pass up that offer.; People drop like flies here.; It's best to work alone.,The fountain?$501; Are you some kind of doctor?$502; What is this place?$503; Goodbye$505,
+505,Crow,,Wait!; Before you go; can I offer you some advice?,Yes$506; Goodbye$511,
+506,Crow,,You should know a few things about fighting around here.; Every creature has its weakness.; Some creatures are weak to physical attacks like a sword.; Normal beings like you and I are weak to Arcane attacks such as spells.; Arcane creatures are typically marked with red.; If you see an Arcane creature try to use an AntiArcane attack on.; This weapon might come in handy.,Thanks for the advice!$507; I have no idea what that means.$508,Give player an Antiarcane Attack
+507,Crow,,You are welcome.; Be careful out there.; These dungeons run deep.; Don't expect them to run too deep thought.; This is only a tech demo after all.,,
+508,Crow,,hmmm.; Think of it like paper rock scissors.; Red beats Grey. Green beats Red. Grey beats Green.; Don’t sweat it. It is not important.,Goodbye$511,
+511,Crow,,Goodbye.; And goodluck to you on your journey.; I will be on my way soon.; Hopefully I'll see you around.;,,

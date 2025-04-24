@@ -71,4 +71,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Final/Dungeon 1.unity
     guid: a3a3b5a84504a4c47971871f6147a9b6
+  - enabled: 1
+    path: Assets/Scenes/Final/Dungeon 2.unity
+    guid: e9377f0c536f45541af09d5e07f14ccf
   m_configObjects: {}

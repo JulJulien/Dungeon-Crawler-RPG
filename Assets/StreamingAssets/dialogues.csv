@@ -1,5 +1,5 @@
 Index,Speaker,Condition,Dialogue,Choices,Notes
-1,Hunter,,OH MY GOD? ARE YOU INVITING ME TO JOIN THE PARTY?!?!; YOU MUST BE THE MAIN CHARACTER!!!; I'M SO EXCITED; I'M SO EXCITED TO JOIN; I'M SO EXCITED TO JOIN THE MAIN CHARACTERS PARTY!!!!; psh.,Damn ok$END,,
+1,Hunter,,OH MY GOD? ARE YOU INVITING ME TO JOIN THE PARTY?!?!; YOU MUST BE THE MAIN CHARACTER!!!; I'M SO EXCITED; I'M SO EXCITED TO JOIN; I'M SO EXCITED TO JOIN THE MAIN CHARACTER'S PARTY!!!!; psh.,Damn ok$END,,
 ,,,,,
 2,Mage,, Oh hello there.; You're not here to fight me are you?,No$END; What are you doing here?  ,
 201,,,,,
@@ -11,10 +11,10 @@ Index,Speaker,Condition,Dialogue,Choices,Notes
 207,,,,,
 208,,,,,
 
-3,Man,PLAYER_IS:Man,*Training with sword*; Stay vigilant.; There are both friends and foes among us.,Carry on$END,Man ambient when player
-3,Man,!PLAYER_IS:Man & DEFEATED:Knives,*Examining his sword*; I saw your fight with Knives.; Sometimes violence is necessary.; You seem like a capable warrior.,Join me$CALL:JoinParty;Not interested$END,Man after Knives defeated
-3,Man,!PLAYER_IS:Man & RESOLVED:Knives,*Sheathing his sword*; Impressive how you handled Knives peacefully.; It takes strength to show mercy.; I'd be honored to join your cause.,Join me$CALL:JoinParty;Not interested$END,Man after Knives resolved
-3,Man,,*Training with determination*; A warrior must always be prepared.,Farewell$END,Default Man dialogue
+3,Warrior,PLAYER_IS:Man,*Training with sword*; Stay vigilant.; There are both friends and foes among us.,Carry on$END,Man ambient when player
+3,Warrior,!PLAYER_IS:Man & DEFEATED:Knives,*Examining his sword*; I saw your fight with Knives.; Sometimes violence is necessary.; You seem like a capable warrior.,Join me$CALL:JoinParty;Not interested$END,Man after Knives defeated
+3,Warrior,!PLAYER_IS:Man & RESOLVED:Knives,*Sheathing his sword*; Impressive how you handled Knives peacefully.; It takes strength to show mercy.; I'd be honored to join your cause.,Join me$CALL:JoinParty;Not interested$END,Man after Knives resolved
+3,Warrior,,*Training with determination*; A warrior must always be prepared.,Farewell$END,Default Man dialogue
 ,,,,,
 4,Clown,PLAYER_IS:Clown,*Performing tricks*; The show must go on!; Even in these troubled times we need laughter.,Keep entertaining$END,Clown ambient when player
 4,Clown,!PLAYER_IS:Clown & HAS:Key,*Stops juggling*; Is that...? The key to my prison!; You're a lifesaver!; With this I can finally leave this place.; Let me join you - I promise to keep things entertaining!,Join me$CALL:JoinParty;Keep practicing$END,Clown joins with key

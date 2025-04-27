@@ -42,31 +42,32 @@ public class SceneChanger : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter2D(Collision2D other)       
+    private void OnTriggerEnter2D(Collider2D other)
     {
+        if (!other.CompareTag("Player")) return;
+        
+        Debug.Log($"Door triggered by player. Door type: {doorType}");
+        
         switch(doorType){
             case DoorType.Open:
-                if(other.gameObject.CompareTag("Player")){
-                    SceneConnect.ActivateConnection = sceneConnect;
-
-                    // Load scene if not in list, otherwise just activate it
-                    if (!PlayerController.Instance.scenes.Contains(targetSceneName))
-                    {
-                        SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Additive);
-                        PlayerController.Instance.scenes.Add(targetSceneName);
-                        DeactivateEverythingElse();
-                        ReactivateEverything();
-                    }
-                    else
-                    {
-                        DeactivateEverythingElse();
-                        SceneManager.SetActiveScene(SceneManager.GetSceneByName(targetSceneName));
-                        ReactivateEverything();
-                    }
+                SceneConnect.ActivateConnection = sceneConnect;
+                // Load scene if not in list, otherwise just activate it
+                if (!PlayerController.Instance.scenes.Contains(targetSceneName))
+                {
+                    SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Additive);
+                    PlayerController.Instance.scenes.Add(targetSceneName);
+                    DeactivateEverythingElse();
+                    ReactivateEverything();
+                }
+                else
+                {
+                    DeactivateEverythingElse();
+                    SceneManager.SetActiveScene(SceneManager.GetSceneByName(targetSceneName));
+                    ReactivateEverything();
                 }
                 break;
             case DoorType.Locked:
-                if(inventory.HasItem(Key)){
+                if(inventory != null && inventory.HasItem(Key)){
                     descriptionBox.ShowDescription("You unlock the door with the "+ Key + ".", gameObject);
                     doorType = DoorType.Open;
                 }else{

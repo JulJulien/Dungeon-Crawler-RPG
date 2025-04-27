@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -402882525829314641, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: Name
-      value: Girl
+      value: Mage
       objectReference: {fileID: 0}
     - target: {fileID: 1262276740167151831, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: m_Size.x
@@ -142,7 +142,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: Name
-      value: Girl
+      value: Mage
       objectReference: {fileID: 0}
     - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: Type
@@ -158,7 +158,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: dialogueID
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: currentSpritePortait

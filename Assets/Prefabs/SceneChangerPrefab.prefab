@@ -77,16 +77,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd72b5ea5f85145459de26125488ede9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  description: 
+  Key: 
+  doorType: 0
   sceneConnect: {fileID: 0}
   targetSceneName: 
   spawnPoint: {fileID: 7363998666165115522}
-  doorType: 0
-  requiredKey: 
-  isEntryPoint: 1
-  lockedMessage: The door is locked.
-  oneWayMessage: The door doesn't open from this side.
-  unlockMessage: You used the {0} to unlock the door.
 --- !u!61 &546675481024777730
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -116,7 +111,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}

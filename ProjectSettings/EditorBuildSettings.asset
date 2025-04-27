@@ -74,4 +74,34 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Final/Dungeon 2.unity
     guid: e9377f0c536f45541af09d5e07f14ccf
+  - enabled: 1
+    path: Assets/Scenes/Final/Dungeon 2.5.unity
+    guid: 8495eb7d565fd6847b3a73597746f5c7
+  - enabled: 1
+    path: Assets/Scenes/Final/Archive 1.unity
+    guid: 2791213c9639e6748b47d0961e9b749c
+  - enabled: 1
+    path: Assets/Scenes/Final/Archive 2.unity
+    guid: b88680949dd4d024195c17bb1fb81133
+  - enabled: 1
+    path: Assets/Scenes/Final/Basement.unity
+    guid: ccceb4a76c8f60d4a9426fb211a0b5ff
+  - enabled: 1
+    path: Assets/Scenes/Final/Beholder Room.unity
+    guid: dc5c75fcccb0f5e4bbe13de09f6fa4d9
+  - enabled: 1
+    path: Assets/Scenes/Final/Dungeon 3.unity
+    guid: c3c7d02181c24a849b1fa3862687a00e
+  - enabled: 1
+    path: Assets/Scenes/Final/Dungeon 4.unity
+    guid: a57471f343afaff46905d37162119972
+  - enabled: 1
+    path: Assets/Scenes/Final/Jail Room.unity
+    guid: c47fd92c54a1b82449440b6e8f133a72
+  - enabled: 1
+    path: Assets/Scenes/Final/Minotaur Room.unity
+    guid: 937fdbf16be270a47a2a038c168cde68
+  - enabled: 1
+    path: Assets/Scenes/Final/Elevator Room.unity
+    guid: 7690f5b17ff1977409de55548b5ad25e
   m_configObjects: {}

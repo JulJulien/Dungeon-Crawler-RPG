@@ -140,6 +140,18 @@ PrefabInstance:
       propertyPath: dialogueID
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: currentSpritePortait
+      value: 
+      objectReference: {fileID: 21300000, guid: df9a5de923aac08478154dfc66de3bf5, type: 3}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: AvailableAttacks.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: AvailableAttacks.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 85f7481f06ae09a4a9fe869d63ff46f5, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -9,8 +9,8 @@ using UnityEditor;
 // This file is attatched to each enemy component as a Component.
 public class ButtonEnemyComponent : MonoBehaviour
 {
-    public Image BodyPartImage;
-    public Button BodyPartButton;
+    // public Image BodyPartImage;
+    // public Button BodyPartButton;
     private Color defaultColor;
     private BattleSystem BattleSystemReference;
 

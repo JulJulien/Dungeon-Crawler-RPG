@@ -145,6 +145,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: dialogueID
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: currentSpritePortait
       value: 
       objectReference: {fileID: 21300000, guid: f6a79b363236d2649b987c7891197c4e, type: 3}

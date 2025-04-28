@@ -4,7 +4,7 @@ Index,Speaker,Condition,Dialogue,Choices,Notes
 2,Mage,, Oh hello there.; You're not here to fight me are you?,No$END; What are you doing here?  ,
 3,Clown,HAS:Jail Cell Key,Please help me! I've been locked in here for days.; Can you use that key to free me?,Free Clow$CALL:JoinParty; Don't Free Clow$END,
 3,Clown,!HAS:Jail Cell Key,Please help me! I've been locked in here for days.; If only you had a key to free me...,Don't Free Clow$END,
-
+4,Warrior, ,Can I join your party?   ,Yes$CALL:JoinParty; No$END,
 ,,,,,
 
 5,Crow,,Don't mind me.; I'm just here for the fountain.,The fountain?$501; Are you some kind of doctor?$502; What is this place?$503; Join me?$504,
@@ -17,6 +17,8 @@ Index,Speaker,Condition,Dialogue,Choices,Notes
 507,Crow,,You are welcome.; Be careful out there.; These dungeons run deep.; Don't expect them to run too deep though.; This is only a tech demo after all.,Noted$END,
 508,Crow,,hmmm.; Think of it like paper rock scissors.; Red beats Grey. Green beats Red. Grey beats Green.; Don't sweat it. It is not important.,Goodbye$511,
 511,Crow,,Farwell and goodluck to you on your journey.; I will be on my own way soon.,,
+6, Huntress,,Can I join your party?   ,Yes$CALL:JoinParty; No$END,
+
 10,Skeleton,   , Can I join your party?   ,Yes$CALL:JoinParty; No$END,
 11,Skeleton Warrior,   , Can I join your party?   ,Yes$CALL:JoinParty; No$END,
 12,Four Arms, , Can I join your party? ,Yes$CALL:JoinParty; No$END,

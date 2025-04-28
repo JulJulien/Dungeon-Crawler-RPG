@@ -2,24 +2,9 @@ Index,Speaker,Condition,Dialogue,Choices,Notes
 1,Hunter,,OH MY GOD? ARE YOU INVITING ME TO JOIN THE PARTY?!?!; YOU MUST BE THE MAIN CHARACTER!!!; I'M SO EXCITED; I'M SO EXCITED TO JOIN; I'M SO EXCITED TO JOIN THE MAIN CHARACTER'S PARTY!!!!; psh.,Damn ok$END,,
 ,,,,,
 2,Mage,, Oh hello there.; You're not here to fight me are you?,No$END; What are you doing here?  ,
-201,,,,,
-202,,,,,
-203,,,,,
-204,,,,,
-205,,,,,
-206,,,,,
-207,,,,,
-208,,,,,
+3,Clown,HAS:Jail Cell Key,Please help me! I've been locked in here for days.; Can you use that key to free me?,Free Clow$CALL:JoinParty; Don't Free Clow$END,
+3,Clown,!HAS:Jail Cell Key,Please help me! I've been locked in here for days.; If only you had a key to free me...,Don't Free Clow$END,
 
-3,Warrior,PLAYER_IS:Man,*Training with sword*; Stay vigilant.; There are both friends and foes among us.,Carry on$END,Man ambient when player
-3,Warrior,!PLAYER_IS:Man & DEFEATED:Knives,*Examining his sword*; I saw your fight with Knives.; Sometimes violence is necessary.; You seem like a capable warrior.,Join me$CALL:JoinParty;Not interested$END,Man after Knives defeated
-3,Warrior,!PLAYER_IS:Man & RESOLVED:Knives,*Sheathing his sword*; Impressive how you handled Knives peacefully.; It takes strength to show mercy.; I'd be honored to join your cause.,Join me$CALL:JoinParty;Not interested$END,Man after Knives resolved
-3,Warrior,,*Training with determination*; A warrior must always be prepared.,Farewell$END,Default Man dialogue
-,,,,,
-4,Clown,PLAYER_IS:Clown,*Performing tricks*; The show must go on!; Even in these troubled times we need laughter.,Keep entertaining$END,Clown ambient when player
-4,Clown,!PLAYER_IS:Clown & HAS:Key,*Stops juggling*; Is that...? The key to my prison!; You're a lifesaver!; With this I can finally leave this place.; Let me join you - I promise to keep things entertaining!,Join me$CALL:JoinParty;Keep practicing$END,Clown joins with key
-4,Clown,!PLAYER_IS:Clown,*Juggling colorful balls*; Ohoho! Welcome to my little show!; I'd love to join your merry band...; But I'm locked in here.; If only someone had the key to free me...,Good luck$END,Initial Clown encounter
-4,Clown,,*Juggling absently*; The life of a performer is never dull.,See you later$END,Default Clown dialogue
 ,,,,,
 
 5,Crow,,Don't mind me.; I'm just here for the fountain.,The fountain?$501; Are you some kind of doctor?$502; What is this place?$503; Join me?$504,
@@ -32,4 +17,9 @@ Index,Speaker,Condition,Dialogue,Choices,Notes
 507,Crow,,You are welcome.; Be careful out there.; These dungeons run deep.; Don't expect them to run too deep though.; This is only a tech demo after all.,Noted$END,
 508,Crow,,hmmm.; Think of it like paper rock scissors.; Red beats Grey. Green beats Red. Grey beats Green.; Don't sweat it. It is not important.,Goodbye$511,
 511,Crow,,Farwell and goodluck to you on your journey.; I will be on my own way soon.,,
- 
+10,Skeleton,   , Can I join your party?   ,Yes$CALL:JoinParty; No$END,
+11,Skeleton Warrior,   , Can I join your party?   ,Yes$CALL:JoinParty; No$END,
+12,Four Arms, , Can I join your party? ,Yes$CALL:JoinParty; No$END,
+13,Golem, , Can I join your party? ,Yes$CALL:JoinParty; No$END,
+14,Minotaur, , Can I join your party? ,Yes$CALL:JoinParty; No$END,
+15,Beholder, , Can I join your party? ,Yes$CALL:JoinParty; No$END,

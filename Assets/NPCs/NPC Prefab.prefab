@@ -259,7 +259,7 @@ MonoBehaviour:
   previousState: 0
   AI_Target: {fileID: 0}
   agent: {fileID: 0}
-  array_size: 80
+  array_size: 200
   pos_x: []
   pos_y: []
   previousX: 0

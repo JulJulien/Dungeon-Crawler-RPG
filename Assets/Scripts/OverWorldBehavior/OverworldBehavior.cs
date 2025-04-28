@@ -41,7 +41,7 @@ public class OverworldBehavior : MonoBehaviour
     [ReadOnly] public static string LastSceneName;
     [ReadOnly] public Transform AI_Target;
     [ReadOnly] public NavMeshAgent agent;
-    [ReadOnly] public int array_size = 80; // amount of positions to record
+    public int array_size = 200; // amount of positions to record
     [ReadOnly] public List<float> pos_x;
     [ReadOnly] public List<float> pos_y;
     [ReadOnly] public float previousX;

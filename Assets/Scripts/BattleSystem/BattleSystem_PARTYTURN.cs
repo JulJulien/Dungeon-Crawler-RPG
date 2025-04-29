@@ -45,6 +45,7 @@ public class BattleSystem_PARTYTURN: MonoBehaviour
         for (int i = attackCount; i < BattleSystemReference.combatUI.attackButtons.Length; i++)
         {
             BattleSystemReference.combatUI.attackButtons[i].GetComponent<AttackButton>().attack = null; // Optional: prevent outdated attacks
+            BattleSystemReference.combatUI.attackButtons[i].GetComponent<AttackButton>().SetAttackButtonUI(null);
         }
 
         BattleSystemReference.combatUI.Panel_PartyMemberChoices.SetActive(true);

@@ -15,11 +15,16 @@ public class OverworldBehaviorEditor : Editor
         // Add State Controls at the top
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("State Controls", EditorStyles.boldLabel);
-        selectedState = (OverworldState)EditorGUILayout.EnumPopup("Select State", selectedState);
+        
+        // Get the current state from the serialized object
+        SerializedProperty currentStateProp = serializedObject.FindProperty("currentState");
+        EditorGUILayout.PropertyField(currentStateProp, new GUIContent("Current State"));
         
         if (GUILayout.Button("Apply State Change"))
         {
-            behavior.SetOverworldState(selectedState);
+            // Apply the state change and mark the object as dirty
+            behavior.SetOverworldState(behavior.currentState);
+            EditorUtility.SetDirty(behavior);
         }
 
         // Add a separator
@@ -38,7 +43,6 @@ public class OverworldBehaviorEditor : Editor
             SerializedProperty idleProp = serializedObject.FindProperty("IDLE");
             SerializedProperty idleHostileProp = serializedObject.FindProperty("IDLEHOSTILE");
             SerializedProperty hostileChaseProp = serializedObject.FindProperty("HOSTILECHASE");
-            SerializedProperty dialogueProp = serializedObject.FindProperty("DIALOGUE");
             SerializedProperty deadProp = serializedObject.FindProperty("DEAD");
 
             EditorGUILayout.PropertyField(controlledProp);
@@ -47,10 +51,12 @@ public class OverworldBehaviorEditor : Editor
             EditorGUILayout.PropertyField(idleProp);
             EditorGUILayout.PropertyField(idleHostileProp);
             EditorGUILayout.PropertyField(hostileChaseProp);
-            EditorGUILayout.PropertyField(dialogueProp);
             EditorGUILayout.PropertyField(deadProp);
             EditorGUI.indentLevel--;
         }
+
+        // Apply any changes made to the serialized object
+        serializedObject.ApplyModifiedProperties();
 
         // Draw the rest of the default inspector
         DrawDefaultInspector();

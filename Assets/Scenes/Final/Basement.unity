@@ -20491,7 +20491,7 @@ MonoBehaviour:
   m_BuildHeightMesh: 0
   m_MinRegionArea: 0
   m_HideEditorLogs: 0
-  m_NavMeshData: {fileID: 23800000, guid: 53e976a42e9d1b74cbac50f6c8452e94, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: ae7f4a7930e92df42a5fbb351aca5348, type: 2}
 --- !u!4 &2016862832
 Transform:
   m_ObjectHideFlags: 0

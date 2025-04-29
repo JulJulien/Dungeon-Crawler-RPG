@@ -44797,9 +44797,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2048452068747404845, guid: f61d8cb86903bb74d9347f98994ecc94, type: 3}
+      propertyPath: isEnemy
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2048452068747404845, guid: f61d8cb86903bb74d9347f98994ecc94, type: 3}
+      propertyPath: currentState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2048452068747404845, guid: f61d8cb86903bb74d9347f98994ecc94, type: 3}
+      propertyPath: previousState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3556481791276493167, guid: f61d8cb86903bb74d9347f98994ecc94, type: 3}
       propertyPath: m_Name
       value: Skeleton
+      objectReference: {fileID: 0}
+    - target: {fileID: 3556481791276493167, guid: f61d8cb86903bb74d9347f98994ecc94, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8666795067116324264, guid: f61d8cb86903bb74d9347f98994ecc94, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56357,9 +56377,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1022648605366393245, guid: 49cc903de832a8f429904eb74e1c08e7, type: 3}
+      propertyPath: isEnemy
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022648605366393245, guid: 49cc903de832a8f429904eb74e1c08e7, type: 3}
+      propertyPath: currentState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022648605366393245, guid: 49cc903de832a8f429904eb74e1c08e7, type: 3}
+      propertyPath: previousState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2524149291482470111, guid: 49cc903de832a8f429904eb74e1c08e7, type: 3}
       propertyPath: m_Name
       value: Skeleton Axes
+      objectReference: {fileID: 0}
+    - target: {fileID: 2524149291482470111, guid: 49cc903de832a8f429904eb74e1c08e7, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 7645450810731559448, guid: 49cc903de832a8f429904eb74e1c08e7, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56616,7 +56656,7 @@ MonoBehaviour:
   m_BuildHeightMesh: 0
   m_MinRegionArea: 0
   m_HideEditorLogs: 0
-  m_NavMeshData: {fileID: 23800000, guid: 53e976a42e9d1b74cbac50f6c8452e94, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 9976b56160d99104992bcc7d6036b8ea, type: 2}
 --- !u!4 &1870401911
 Transform:
   m_ObjectHideFlags: 0

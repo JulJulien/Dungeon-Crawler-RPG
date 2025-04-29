@@ -35,8 +35,8 @@ public class OverworldBehavior : MonoBehaviour
     [ReadOnly] public GameObject PartyLeader;
     [ReadOnly] public int record;
     [ReadOnly] public bool isEnemy;
-    [ReadOnly] public bool Frozen;
-    [ReadOnly] public OverworldState currentState;
+    public bool Frozen;
+    public OverworldState currentState;
     [ReadOnly] public OverworldState previousState;
     [ReadOnly] public static string LastSceneName;
     [ReadOnly] public Transform AI_Target;
@@ -51,6 +51,8 @@ public class OverworldBehavior : MonoBehaviour
     [ReadOnly] public bool FOV_Active;
     [ReadOnly] public float lastStateChangeTime = 0f;
     [ReadOnly] public float stateChangeCooldown = 1f;
+    [ReadOnly] public float lastCombatTriggerTime = 0f;
+    public float combatTriggerCooldown = 1f;  // Cooldown time in seconds
     #endregion
 
     private void OnEnable()
@@ -263,6 +265,13 @@ public class OverworldBehavior : MonoBehaviour
             Debug.Log("OverworldBehavior OnTriggerEnter2D");
             if (collider.CompareTag("Player") || collider.CompareTag("PartyMember"))
             {
+                // Check if we're still in cooldown
+                if (Time.time - lastCombatTriggerTime < combatTriggerCooldown)
+                {
+                    Debug.Log("Combat trigger is in cooldown");
+                    return;
+                }
+
                 Debug.Log("OverworldBehavior OnTriggerEnter2D Player");
                 Enemy enemy = GetComponent<Enemy>();
                 if (enemy.EnemyCombatPrefab != null)
@@ -278,6 +287,7 @@ public class OverworldBehavior : MonoBehaviour
                     Debug.Log("Player has entered " + enemyPrefab.name + " trigger... Loading CombatUI");
 
                     LastSceneName = SceneManager.GetActiveScene().name;
+                    lastCombatTriggerTime = Time.time;  // Update the last trigger time
                     StartCoroutine(LoadCombatScene());
                 }
                 else{Debug.LogWarning("Missing Enemy Prefab");}

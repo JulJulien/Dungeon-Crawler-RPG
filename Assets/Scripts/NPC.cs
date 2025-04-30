@@ -33,30 +33,38 @@ public class NPC: MonoBehaviour
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         Debug.Log("NPC Awake");
-        // Check if this NPC already exists in the scene
-        NPC[] npcsInScene = FindObjectsOfType<NPC>();
-        foreach (NPC npc in npcsInScene)
-        {
-            // Debug.Log("NPC Awake: " + npc.Name);
-            if (npc != this && npc.Name == this.Name)
-            {
-                Destroy(gameObject);
-                Debug.Log("NPC Awake: Destroyed duplicate NPC");
-                Debug.Log("NPC Awake: " + this.Name);
-                return;
-            }
-        }
+        
+        // Get the OverworldBehavior component to check if this is an enemy
+        var overworldBehavior = GetComponent<OverworldBehavior>();
+        bool isEnemy = overworldBehavior != null && overworldBehavior.isEnemy;
 
-        // Check if this NPC already exists in the party
-        if (PartyManager.Instance != null)
-        {   
-            //Destroys Duplicate NPCs
-            foreach (NPC member in PartyManager.Instance.PartyMemberList)
+        // Only check for duplicates if this is not an enemy
+        if (!isEnemy)
+        {
+            // Check if this NPC already exists in the scene
+            NPC[] npcsInScene = FindObjectsOfType<NPC>();
+            foreach (NPC npc in npcsInScene)
             {
-                if (member != null && member.Name == this.Name)
+                if (npc != this && npc.Name == this.Name)
                 {
                     Destroy(gameObject);
+                    Debug.Log("NPC Awake: Destroyed duplicate NPC");
+                    Debug.Log("NPC Awake: " + this.Name);
                     return;
+                }
+            }
+
+            // Check if this NPC already exists in the party
+            if (PartyManager.Instance != null)
+            {   
+                //Destroys Duplicate NPCs
+                foreach (NPC member in PartyManager.Instance.PartyMemberList)
+                {
+                    if (member != null && member.Name == this.Name)
+                    {
+                        Destroy(gameObject);
+                        return;
+                    }
                 }
             }
         }

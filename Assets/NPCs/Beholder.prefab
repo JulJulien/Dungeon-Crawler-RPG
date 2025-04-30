@@ -118,7 +118,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7815344671363655423, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: m_Name
-      value: Beholder Variant
+      value: Beholder
       objectReference: {fileID: 0}
     - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: Name
@@ -130,6 +130,10 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 0a904f37f28cc53499dd16732f0cdcfb, type: 2}
     - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
       propertyPath: Health
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: MaxHealth
       value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}

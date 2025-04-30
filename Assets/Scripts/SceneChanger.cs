@@ -113,6 +113,35 @@ public class SceneChanger : MonoBehaviour
             var playerNPC = playerObject.transform.GetChild(1);
             playerObject.transform.position = spawnPoint.position;
             playerNPC.transform.position = spawnPoint.position;
+
+            // Get the player's OverworldBehavior component
+            var playerBehavior = playerNPC.GetComponent<OverworldBehavior>();
+            if (playerBehavior != null) {
+                // Update all position arrays for the player
+                for (var i = 0; i < playerBehavior.array_size; i++) {
+                    playerBehavior.pos_x[i] = spawnPoint.position.x;
+                    playerBehavior.pos_y[i] = spawnPoint.position.y;
+                }
+                playerBehavior.previousX = spawnPoint.position.x;
+                playerBehavior.previousY = spawnPoint.position.y;
+            }
+
+            // Update position arrays for all party members
+            foreach (NPC partyMember in PartyManager.Instance.PartyMemberList) {
+                var behavior = partyMember.GetComponent<OverworldBehavior>();
+                if (behavior != null) {
+                    // Update all position arrays for each party member
+                    for (var i = 0; i < behavior.array_size; i++) {
+                        behavior.pos_x[i] = spawnPoint.position.x;
+                        behavior.pos_y[i] = spawnPoint.position.y;
+                    }
+                    behavior.previousX = spawnPoint.position.x;
+                    behavior.previousY = spawnPoint.position.y;
+                    
+                    // Move the party member to the spawn point
+                    partyMember.transform.position = spawnPoint.position;
+                }
+            }
         }
     }
 }

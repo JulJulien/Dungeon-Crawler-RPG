@@ -47,6 +47,18 @@ public class BattleSystem_ENEMYTURN: MonoBehaviour
         // Wait for both animations to complete
         yield return StartCoroutine(BattleSystemReference.combatUI.ShakeAndFlickerPartyMemberButton(target, attack.baseDamage));
 
+        // If the party member's health reaches 0, set them to DEAD state
+        if (target.Health <= 0)
+        {
+            var overworldBehavior = target.GetComponent<OverworldBehavior>();
+            if (overworldBehavior != null)
+            {
+                overworldBehavior.currentState = OverworldState.DEAD;
+                overworldBehavior.SetOverworldState(OverworldState.DEAD);
+                Debug.Log($"Set {target.Name} state to DEAD due to battle defeat");
+            }
+        }
+
         // Only increment turn index after the entire sequence is complete
         BattleSystemReference.currentTurnIndex = (BattleSystemReference.currentTurnIndex + 1) % BattleSystemReference.TurnOrderList.Count;
         BattleSystemReference.SetState(BattleState.READTURNLIST);

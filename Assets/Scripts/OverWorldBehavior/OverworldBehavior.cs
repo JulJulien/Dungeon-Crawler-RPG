@@ -64,6 +64,13 @@ public class OverworldBehavior : MonoBehaviour
         GameEvents.OnDescriptionEnded += HandleDescriptionEnded;
         GameEvents.OnCombatStarted += HandleCombatStarted;
         GameEvents.OnCombatEnded += HandleCombatEnded;
+
+        // Reinitialize the current state when the scene is loaded
+        if (currentState != OverworldState.DEAD) // Don't reinitialize if dead
+        {
+            SetOverworldState(currentState);
+            Debug.Log($"Reinitialized {currentState} state for {gameObject.name}");
+        }
     }
     
     private void OnDisable()
@@ -235,6 +242,7 @@ public class OverworldBehavior : MonoBehaviour
             case OverworldState.PATROL:
                 FOV.Patrol_SetFOVValues(FOV.viewAngleEnum, FOV.viewLengthEnum);
                 PATROL.Patrol();
+                FOV.UpdateFOVColor(newState);
                 break;
             case OverworldState.IDLE:
                 IDLE.Idle();
@@ -245,6 +253,7 @@ public class OverworldBehavior : MonoBehaviour
             case OverworldState.HOSTILECHASE:
                 FOV.Chase_SetFOVValues(FOV.chaseViewAngleEnum, FOV.chaseViewLengthEnum);
                 HOSTILECHASE.HostileChase();
+                FOV.UpdateFOVColor(newState);
                 break;
             case OverworldState.DEAD:
                 DEAD.Dead();
@@ -307,7 +316,7 @@ public class OverworldBehavior : MonoBehaviour
              // An NPC will only enter combat if there is an EnemyPrefab attatched in the Enemy.cs file. 
             // and if the NPC's isEnemy checkbox is set to true in the inspector.
             Debug.Log("OverworldBehavior OnTriggerEnter2D");
-            if (collider.CompareTag("Player") || collider.CompareTag("PartyMember"))
+            if ((collider.CompareTag("Player") || collider.CompareTag("PartyMember")) && collider is BoxCollider2D)
             {
                 // Check if we're still in cooldown
                 if (Time.time - lastCombatTriggerTime < combatTriggerCooldown)

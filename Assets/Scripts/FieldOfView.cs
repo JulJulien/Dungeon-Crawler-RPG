@@ -117,14 +117,33 @@ public class FieldOfView : MonoBehaviour
 
         var meshRenderer = GetComponent<MeshRenderer>();
         meshRenderer.material = new Material(Shader.Find("Sprites/Default"));
-        meshRenderer.material.color = new Color(1, 0, 0, 0.3f); // semi-transparent red
-
+        
         // Set sorting layer and order
         meshRenderer.sortingLayerName = "Above";
         meshRenderer.sortingOrder = 10;
 
         lastPosition = transform.position; // Initialize last position
-        overworldBehavior.FOV_Active = false;
+        
+        // Initialize FOV based on the current state
+        if (overworldBehavior != null)
+        {
+            if (overworldBehavior.currentState == OverworldState.PATROL)
+            {
+                Patrol_SetFOVValues(viewAngleEnum, viewLengthEnum);
+                overworldBehavior.FOV_Active = true;
+                meshRenderer.material.color = new Color(1, 1, 1, 0.02f); // Very transparent white for patrol
+            }
+            else if (overworldBehavior.currentState == OverworldState.HOSTILECHASE)
+            {
+                Chase_SetFOVValues(chaseViewAngleEnum, chaseViewLengthEnum);
+                overworldBehavior.FOV_Active = true;
+                meshRenderer.material.color = new Color(1, 0, 0, 0.1f); // Slightly red for hostile chase
+            }
+            else
+            {
+                overworldBehavior.FOV_Active = false;
+            }
+        }
     }
 
     public bool SeesPlayer()
@@ -230,5 +249,25 @@ public class FieldOfView : MonoBehaviour
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         if (angle < 0) angle += 360;
         return angle;
+    }
+
+    public void UpdateFOVColor(OverworldState state)
+    {
+        var meshRenderer = GetComponent<MeshRenderer>();
+        if (meshRenderer != null)
+        {
+            switch (state)
+            {
+                case OverworldState.PATROL:
+                    meshRenderer.material.color = new Color(1, 1, 1, 0.02f); // Very transparent white
+                    break;
+                case OverworldState.HOSTILECHASE:
+                    meshRenderer.material.color = new Color(1, 0, 0, 0.1f); // Slightly red
+                    break;
+                default:
+                    meshRenderer.material.color = new Color(1, 1, 1, 0f); // Fully transparent
+                    break;
+            }
+        }
     }
 }

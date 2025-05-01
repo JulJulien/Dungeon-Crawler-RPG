@@ -5,3 +5,9 @@ Index,Speaker,Condition,Dialogue,Choices,Notes
 4,Needles,,Now is the time buddy...,,Continues combat
 5,Needles,,Excellent.; Don't go getting too many vaccines now.; Excessive vaccination is dangerous you know.,Join me$CALL:JoinParty;You're SUS$END,Win condition met
 6,Needles,,WRONG ANSWER!!!,,Continues combat
+
+10,Skeleton,,You dare enter my domain? Prepare to be crushed!,Fight!$END;Ask for peaceful resolution$1001,
+1001,Skeleton,,I'll let you go if you can answer this: What does a skeleton weigh?,A skele-ton$1002;24 pounds$1003;10 kilograms$1003;A lot$1003,
+1002,Skeleton,,Hahaha! You got it! I like your style. Mind if I join you?,Yes$CALL:JoinParty;No$END,
+1003,Skeleton,,Wrong! Now you must face my wrath!,
+

@@ -10151,6 +10151,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Beholder Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 8643511797837270814, guid: f6f8443231ebfe343aca481cff1e4f79, type: 3}
+      propertyPath: currentState
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8952916259326135529, guid: f6f8443231ebfe343aca481cff1e4f79, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.3430262

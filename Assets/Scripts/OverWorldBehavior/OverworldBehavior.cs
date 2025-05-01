@@ -40,7 +40,7 @@ public class OverworldBehavior : MonoBehaviour
     [ReadOnly] public OverworldState previousState;
     [ReadOnly] public static string LastSceneName;
     [ReadOnly] public Transform AI_Target;
-    [ReadOnly] public NavMeshAgent agent;
+    public NavMeshAgent agent;
     public int array_size = 200; // amount of positions to record
     [ReadOnly] public List<float> pos_x;
     [ReadOnly] public List<float> pos_y;
@@ -62,7 +62,8 @@ public class OverworldBehavior : MonoBehaviour
         GameEvents.OnDialogueEnded += HandleDialogueEnded;
         GameEvents.OnDescriptionStarted += HandleDescriptionStarted;
         GameEvents.OnDescriptionEnded += HandleDescriptionEnded;
-
+        GameEvents.OnCombatStarted += HandleCombatStarted;
+        GameEvents.OnCombatEnded += HandleCombatEnded;
     }
     
     private void OnDisable()
@@ -72,6 +73,8 @@ public class OverworldBehavior : MonoBehaviour
         GameEvents.OnDialogueEnded -= HandleDialogueEnded;
         GameEvents.OnDescriptionStarted -= HandleDescriptionStarted;
         GameEvents.OnDescriptionEnded -= HandleDescriptionEnded;
+        GameEvents.OnCombatStarted -= HandleCombatStarted;
+        GameEvents.OnCombatEnded -= HandleCombatEnded;
     }
     
     private void HandleDescriptionStarted(){
@@ -152,7 +155,48 @@ public class OverworldBehavior : MonoBehaviour
         }
     }
 
-    
+    private void HandleCombatStarted()
+    {
+        // Freeze all NPCs
+        OverworldBehavior[] overworldBehaviors = GameObject.FindObjectsOfType<OverworldBehavior>();
+        foreach (OverworldBehavior overworldBehavior in overworldBehaviors)
+        {
+            if (overworldBehavior.agent.enabled)
+            {
+                overworldBehavior.agent.isStopped = true;
+                overworldBehavior.Frozen = true;
+                Debug.Log("NPC frozen: " + overworldBehavior.gameObject.name);
+            }
+        }
+        // Freeze player
+        if (PlayerController.Instance != null)
+        {
+            PlayerController.Instance.canMove = false;
+            Debug.Log("Player frozen");
+        }
+    }
+
+    private void HandleCombatEnded()
+    {
+        // Unfreeze all NPCs
+        OverworldBehavior[] overworldBehaviors = GameObject.FindObjectsOfType<OverworldBehavior>();
+        foreach (OverworldBehavior overworldBehavior in overworldBehaviors)
+        {
+            if (overworldBehavior.agent.enabled)
+            {
+                overworldBehavior.agent.isStopped = false;
+                overworldBehavior.Frozen = false;
+                Debug.Log("NPC unfrozen: " + overworldBehavior.gameObject.name);
+            }
+        }
+        // Unfreeze player
+        if (PlayerController.Instance != null)
+        {
+            PlayerController.Instance.canMove = true;
+            Debug.Log("Player unfrozen");
+        }
+    }
+
     void Awake(){
         // Positions for Controlled State
         NPC = GetComponent<NPC>();

@@ -174,8 +174,6 @@ public class FieldOfView : MonoBehaviour
                 }
             }
         }
-
-        Debug.Log(gameObject.name + " does not see any valid tags");
         return false;
     }
 

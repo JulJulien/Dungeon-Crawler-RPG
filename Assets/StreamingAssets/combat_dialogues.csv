@@ -8,6 +8,6 @@ Index,Speaker,Condition,Dialogue,Choices,Notes
 
 10,Skeleton,,You dare enter my domain? Prepare to be crushed!,Fight!$END;Ask for peaceful resolution$1001,
 1001,Skeleton,,I'll let you go if you can answer this: What does a skeleton weigh?,A skele-ton$1002;24 pounds$1003;10 kilograms$1003;A lot$1003,
-1002,Skeleton,,Hahaha! You got it! I like your style. Mind if I join you?,Yes$CALL:JoinParty;No$END,
-1003,Skeleton,,Wrong! Now you must face my wrath!,
+1002,Skeleton,,Hahaha! You got it! I like your style. Mind if I join you?,Yes$CALL:JoinParty;No $END,Skeleton joins the party
+1003,Skeleton,,Wrong! Now you must face my wrath!,,
 

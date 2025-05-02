@@ -107,23 +107,25 @@ public class BattleSystem_ENEMYTURN: MonoBehaviour
         StartCoroutine(DamagePartyMember(target, attack));
         Not_SelectableEnemyComponents();
         
-        // Check if all party members are defeated
+        BattleSystemReference.currentEnemyComponentTurn.ResetComponentNameText();
+    }
+
+    public bool CheckIfAllPartyMembersDefeated(){
         if (BattleSystemReference.PartyMemberList.All(member => member.Health <= 0))
         {
-            BattleSystemReference.combatUI.DescriptionText.text = "All party members defeated.";
             Debug.Log("All party members defeated.");
-            BattleSystemReference.SetState(BattleState.LOST);
-            yield break;
+            return true;
         }
-        BattleSystemReference.currentEnemyComponentTurn.ResetComponentNameText();
+        return false;
     }
 
     public void Not_SelectableEnemyComponents(){
         // for each bodypart in EnemyComponet make its button not pressable.
-        foreach (var enemyComponent in BattleSystemReference.EnemyComponentManager.AllComponents){
+        foreach (var enemyComponent in BattleSystemReference.EnemyComponentManager.AllComponents)
+        {
             enemyComponent.canHover = false;
             enemyComponent.GetComponent<Button>().interactable = false;
         };
-
     }
 }
+

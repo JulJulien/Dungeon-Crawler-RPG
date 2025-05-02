@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5955717297517540575
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_Size.x
+      value: 1.7753096
+      objectReference: {fileID: 0}
+    - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_Size.y
+      value: 3.2040944
+      objectReference: {fileID: 0}
+    - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.07753086
+      objectReference: {fileID: 0}
+    - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_Offset.y
+      value: -1.1020472
+      objectReference: {fileID: 0}
+    - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 1.62
+      objectReference: {fileID: 0}
+    - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 1.64
+      objectReference: {fileID: 0}
+    - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 5.4
+      objectReference: {fileID: 0}
+    - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 5.4666667
+      objectReference: {fileID: 0}
+    - target: {fileID: -6527928097681782216, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_SpriteTilingProperty.adaptiveTilingThreshold
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -402882525829314641, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: Name
+      value: Minotaur
+      objectReference: {fileID: 0}
+    - target: {fileID: -402882525829314641, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: EnemyCombatPrefab
+      value: 
+      objectReference: {fileID: 5894339516132015666, guid: 29b44f04a2dfef5438dce93010438dd7, type: 3}
+    - target: {fileID: 1262276740167151831, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_Size.x
+      value: 1.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 1262276740167151831, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_Size.y
+      value: 1.64
+      objectReference: {fileID: 0}
+    - target: {fileID: 1262276740167151831, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: c66d4b8684014c644a98404df47a1435, type: 3}
+    - target: {fileID: 1262276740167151831, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4647734104062277088, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5372757313153280586, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.649
+      objectReference: {fileID: 0}
+    - target: {fileID: 5372757313153280586, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5372757313153280586, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5372757313153280586, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5372757313153280586, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5372757313153280586, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5372757313153280586, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5372757313153280586, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5372757313153280586, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5372757313153280586, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7815344671363655423, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: m_Name
+      value: Minotaur
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: Name
+      value: Minotaur
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: Type
+      value: 
+      objectReference: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: MaxHealth
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: dialogueID
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: currentSpritePortait
+      value: 
+      objectReference: {fileID: 21300000, guid: b8a6e0489477c6e4aa8e68049e8cb670, type: 3}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: AvailableAttacks.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: AvailableAttacks.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 5a0bc62fdef8b064e97577c8f810e83f, type: 2}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: AvailableAttacks.Array.data[1]
+      value: 
+      objectReference: {fileID: 11400000, guid: 5c78d52adf125dc478c373aa3c834c05, type: 2}
+    - target: {fileID: 8603714990457167127, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}
+      propertyPath: AvailableAttacks.Array.data[2]
+      value: 
+      objectReference: {fileID: 11400000, guid: 2b3aca130fe71d84c97136e02bfaaf47, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3e704f7b06592ca44985fbb5f1a8832e, type: 3}

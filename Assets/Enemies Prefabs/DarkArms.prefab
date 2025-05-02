@@ -112,8 +112,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &3803473609125587116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -290,8 +288,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &6667769307749672090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -467,8 +463,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &8587857354249226615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -645,8 +639,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &5559387847608064858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -823,8 +815,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &7768317196124407263
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1001,8 +991,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &1108248108012493927
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1179,8 +1167,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &3749925254111363807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1357,8 +1343,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &8668374424431134069
 MonoBehaviour:
   m_ObjectHideFlags: 0

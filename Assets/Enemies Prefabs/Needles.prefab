@@ -111,8 +111,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &7406181933777119980
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289,8 +287,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &2195805414874109213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -467,8 +463,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &2071492266582196757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -644,8 +638,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 6592774072598215201}
-  BodyPartButton: {fileID: 3845295659840394943}
 --- !u!114 &3845295659840394943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -822,8 +814,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &2225671120194038518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1000,8 +990,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae7fc3a4f6adb54285d63bf4b328ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BodyPartImage: {fileID: 0}
-  BodyPartButton: {fileID: 0}
 --- !u!114 &8960586622090673128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1320,7 +1308,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_PresetInfoIsWorld
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7810994005077930525, guid: 215f8966316b8d24ebd68ba5e8725fad, type: 3}
       propertyPath: m_ReferenceResolution.y

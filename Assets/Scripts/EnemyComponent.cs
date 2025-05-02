@@ -8,18 +8,18 @@ using TMPro;
 public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     private BattleSystem battleSystem;  // Changed to private and camelCase
-    public GameObject OverheadText;
-    public GameObject OverheadImage;
+    [ReadOnly] public GameObject OverheadText;
+    [ReadOnly] public GameObject OverheadImage;
     private Image componentImage;
     private Button componentButton;
     private Color VisibleColor;
     private Color InvisibleColor;
     private Coroutine blinkCoroutine;  // Store reference to coroutine
     private CombatUI combatUI;
-    public Sprite Physical;
-    public Sprite Magic;
-    public Sprite Arcane;
-    public Sprite AntiArcane;
+    [ReadOnly] public Sprite Physical;
+    [ReadOnly] public Sprite Magic;
+    [ReadOnly] public Sprite Arcane;
+    [ReadOnly] public Sprite AntiArcane;
 
 
     
@@ -48,7 +48,7 @@ public class EnemyComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public bool isCore;
     public List<AttackSO> AttackList_SO;
     public DamageTypeSO Type;
-    public bool canHover = false;
+    [ReadOnly] public bool canHover = false;
     public bool IsDefeated => CurrentHealth <= 0;
 
     public void OnPointerEnter(PointerEventData eventData)

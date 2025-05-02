@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
 using System;
+
 public class SceneChanger : MonoBehaviour
 {
     public enum DoorType{Open, Locked, OneWay};
@@ -24,17 +25,18 @@ public class SceneChanger : MonoBehaviour
 
     private void OnEnable()
     {
+        // Reset fade panel to fully transparent
+        if (FadeEffect.Instance != null)
+        {
+            StartCoroutine(FadeEffect.Instance.Clear());
+        }
+
         if (sceneConnect == SceneConnect.ActivateConnection){
             Debug.Log("sceneConnect: " + SceneConnect.ActivateConnection);
             TransformPlayer();
         }else{Debug.Log("SceneChanger: No connection found");};
 
         if(PlayerController.Instance != null){
-            // if this scene is not in the list, add it
-            if(!PlayerController.Instance.scenes.Contains(SceneManager.GetActiveScene().name)){
-                PlayerController.Instance.scenes.Add(SceneManager.GetActiveScene().name);
-            }
-
             // if this scene is not in the list, add it
             if(!PlayerController.Instance.scenes.Contains(SceneManager.GetActiveScene().name)){
                 PlayerController.Instance.scenes.Add(SceneManager.GetActiveScene().name);
@@ -50,21 +52,7 @@ public class SceneChanger : MonoBehaviour
         
         switch(doorType){
             case DoorType.Open:
-                SceneConnect.ActivateConnection = sceneConnect;
-                // Load scene if not in list, otherwise just activate it
-                if (!PlayerController.Instance.scenes.Contains(targetSceneName))
-                {
-                    SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Additive);
-                    PlayerController.Instance.scenes.Add(targetSceneName);
-                    DeactivateEverythingElse();
-                    ReactivateEverything();
-                }
-                else
-                {
-                    DeactivateEverythingElse();
-                    SceneManager.SetActiveScene(SceneManager.GetSceneByName(targetSceneName));
-                    ReactivateEverything();
-                }
+                StartCoroutine(TransitionScene());
                 break;
             case DoorType.Locked:
                 if(inventory != null && inventory.HasItem(Key)){
@@ -77,6 +65,38 @@ public class SceneChanger : MonoBehaviour
             case DoorType.OneWay:
                 descriptionBox.ShowDescription("The door does not open from this side.", gameObject);
                 break;
+        }
+    }
+
+    private IEnumerator TransitionScene()
+    {
+        // Fade to black
+        if (FadeEffect.Instance != null)
+        {
+            yield return FadeEffect.Instance.FadeToBlack();
+        }
+
+        SceneConnect.ActivateConnection = sceneConnect;
+        
+        // Load scene if not in list, otherwise just activate it
+        if (!PlayerController.Instance.scenes.Contains(targetSceneName))
+        {
+            SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Additive);
+            PlayerController.Instance.scenes.Add(targetSceneName);
+            DeactivateEverythingElse();
+            ReactivateEverything();
+        }
+        else
+        {
+            DeactivateEverythingElse();
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName(targetSceneName));
+            ReactivateEverything();
+        }
+
+        // Fade from black
+        if (FadeEffect.Instance != null)
+        {
+            yield return FadeEffect.Instance.Clear();
         }
     }
 
@@ -113,6 +133,35 @@ public class SceneChanger : MonoBehaviour
             var playerNPC = playerObject.transform.GetChild(1);
             playerObject.transform.position = spawnPoint.position;
             playerNPC.transform.position = spawnPoint.position;
+
+            // Get the player's OverworldBehavior component
+            var playerBehavior = playerNPC.GetComponent<OverworldBehavior>();
+            if (playerBehavior != null) {
+                // Update all position arrays for the player
+                for (var i = 0; i < playerBehavior.array_size; i++) {
+                    playerBehavior.pos_x[i] = spawnPoint.position.x;
+                    playerBehavior.pos_y[i] = spawnPoint.position.y;
+                }
+                playerBehavior.previousX = spawnPoint.position.x;
+                playerBehavior.previousY = spawnPoint.position.y;
+            }
+
+            // Update position arrays for all party members
+            foreach (NPC partyMember in PartyManager.Instance.PartyMemberList) {
+                var behavior = partyMember.GetComponent<OverworldBehavior>();
+                if (behavior != null) {
+                    // Update all position arrays for each party member
+                    for (var i = 0; i < behavior.array_size; i++) {
+                        behavior.pos_x[i] = spawnPoint.position.x;
+                        behavior.pos_y[i] = spawnPoint.position.y;
+                    }
+                    behavior.previousX = spawnPoint.position.x;
+                    behavior.previousY = spawnPoint.position.y;
+                    
+                    // Move the party member to the spawn point
+                    partyMember.transform.position = spawnPoint.position;
+                }
+            }
         }
     }
 }

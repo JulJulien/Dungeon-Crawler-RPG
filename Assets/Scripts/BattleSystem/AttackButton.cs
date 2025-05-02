@@ -22,18 +22,36 @@ public class AttackButton: MonoBehaviour{
         }
     }
     public void OnAttackButtonClick(){
-        BattleSystem.SelectedAttack = attack;
-        Debug.Log($"SelectedAttack = {attack}");
+        if (attack != null)
+        {
+            BattleSystem.SelectedAttack = attack;
+            Debug.Log($"SelectedAttack = {attack}");
 
-        BattleSystem.AttackTargetCount = attack.nTargets;
-        Debug.Log("AttackButton: AttackTargetCount = " + BattleSystem.AttackTargetCount);
+            BattleSystem.AttackTargetCount = attack.nTargets;
+            Debug.Log("AttackButton: AttackTargetCount = " + BattleSystem.AttackTargetCount);
 
-        BattleSystemReference.PMATTACK.SelectEnemyComponent();
+            BattleSystemReference.PMATTACK.SelectEnemyComponent();
+        }
     }
 
     // OnClick Event calls the AttackButton
     public void SetAttackButtonUI(AttackSO attack)
     {
+        if (attackButtonUI == null)
+        {
+            Debug.LogError("AttackButtonUI is null in SetAttackButtonUI!");
+            return;
+        }
+
+        if (attack == null)
+        {
+            // Clear all UI elements when attack is null
+            attackButtonUI.Numeral.sprite = null;
+            attackButtonUI.AttackName.text = "";
+            attackButtonUI.DamageTypeIcon.sprite = null;
+            return;
+        }
+
         Debug.Log("AttackSO: " + attack);
         Debug.Log("AttackButtonUI: OnEnable");
 
@@ -68,7 +86,6 @@ public class AttackButton: MonoBehaviour{
                 Debug.Log("AttackButtonUI: DamageTypeIcon.sprite = " + attackButtonUI.DamageTypeIcon.sprite);
                 break;
         }
-            
     }
 }
     

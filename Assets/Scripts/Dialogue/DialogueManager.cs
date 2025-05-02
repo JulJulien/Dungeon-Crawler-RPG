@@ -424,12 +424,14 @@ public class DialogueManager : MonoBehaviour
                 if (!pm.PartyMemberList.Contains(_currentNPC))
                 {
                     pm.AddSpecificPartyMember(_currentNPC);
+                    Debug.Log($"Added {_currentNPC.Name} to party");
                 }
                 
                 // Mark the NPC as resolved through dialogue rather than combat
                 if (GameFlags.Instance != null && _currentNPC != null)
                 {
                     GameFlags.Instance.MarkNpcAsResolved(_currentNPC.Name);
+                    Debug.Log($"Marked {_currentNPC.Name} as resolved");
                 }
                 
                 // If in battle, sets the state to WON

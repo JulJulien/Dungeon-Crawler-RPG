@@ -47,6 +47,18 @@ public class BattleSystem_ENEMYTURN: MonoBehaviour
         // Wait for both animations to complete
         yield return StartCoroutine(BattleSystemReference.combatUI.ShakeAndFlickerPartyMemberButton(target, attack.baseDamage));
 
+        // If the party member's health reaches 0, set them to DEAD state
+        if (target.Health <= 0)
+        {
+            var overworldBehavior = target.GetComponent<OverworldBehavior>();
+            if (overworldBehavior != null)
+            {
+                overworldBehavior.currentState = OverworldState.DEAD;
+                overworldBehavior.SetOverworldState(OverworldState.DEAD);
+                Debug.Log($"Set {target.Name} state to DEAD due to battle defeat");
+            }
+        }
+
         // Only increment turn index after the entire sequence is complete
         BattleSystemReference.currentTurnIndex = (BattleSystemReference.currentTurnIndex + 1) % BattleSystemReference.TurnOrderList.Count;
         BattleSystemReference.SetState(BattleState.READTURNLIST);
@@ -95,23 +107,25 @@ public class BattleSystem_ENEMYTURN: MonoBehaviour
         StartCoroutine(DamagePartyMember(target, attack));
         Not_SelectableEnemyComponents();
         
-        // Check if all party members are defeated
+        BattleSystemReference.currentEnemyComponentTurn.ResetComponentNameText();
+    }
+
+    public bool CheckIfAllPartyMembersDefeated(){
         if (BattleSystemReference.PartyMemberList.All(member => member.Health <= 0))
         {
-            BattleSystemReference.combatUI.DescriptionText.text = "All party members defeated.";
             Debug.Log("All party members defeated.");
-            BattleSystemReference.SetState(BattleState.LOST);
-            yield break;
+            return true;
         }
-        BattleSystemReference.currentEnemyComponentTurn.ResetComponentNameText();
+        return false;
     }
 
     public void Not_SelectableEnemyComponents(){
         // for each bodypart in EnemyComponet make its button not pressable.
-        foreach (var enemyComponent in BattleSystemReference.EnemyComponentManager.AllComponents){
+        foreach (var enemyComponent in BattleSystemReference.EnemyComponentManager.AllComponents)
+        {
             enemyComponent.canHover = false;
             enemyComponent.GetComponent<Button>().interactable = false;
         };
-
     }
 }
+

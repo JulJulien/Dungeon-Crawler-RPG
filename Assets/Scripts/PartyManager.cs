@@ -102,12 +102,32 @@ public class PartyManager : MonoBehaviour
         }
     }
 
-    /* public void DeactivePartyMemberObjects(){
-        foreach (NPC NPC in PartyMemberList)
+    public void RemovePartyMember(NPC partyMemberToRemove)
+    {
+        if (!PartyMemberList.Contains(partyMemberToRemove))
         {
-            NPC.gameObject.SetActive(false);
+            Debug.LogWarning($"{partyMemberToRemove.Name} is not in the party!");
+            return;
         }
+
+        // Get the index of the member to remove
+        int removedIndex = partyMemberToRemove.PartyMemberIndex;
+        
+        // Remove the party member from the list
+        PartyMemberList.Remove(partyMemberToRemove);
+        
+        // Update indices for remaining members
+        for (int i = removedIndex; i < PartyMemberList.Count; i++)
+        {
+            PartyMemberList[i].PartyMemberIndex = i;
+            Debug.Log($"Updated {PartyMemberList[i].Name}'s index to {i}");
+        }
+
+        // Update party size
+        UpdatePartyCount();
+        
+        Debug.Log($"Removed {partyMemberToRemove.Name} from the party. New party size: {PartySize}");
     }
-    */
+
 }
 

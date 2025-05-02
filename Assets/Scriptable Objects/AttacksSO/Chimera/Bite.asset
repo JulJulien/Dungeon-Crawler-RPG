@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faf6803da3ef57a4cb2f8234d62f5c38, type: 3}
   m_Name: Bite
   m_EditorClassIdentifier: 
-  attackName: 
+  attackName: Bite
   damageType: {fileID: 11400000, guid: e43adee24be826b46a7cd63e806728af, type: 2}
   baseDamage: 30
   additionalDamage: 0

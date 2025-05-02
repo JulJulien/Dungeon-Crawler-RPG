@@ -258,8 +258,8 @@ MonoBehaviour:
   currentState: 0
   previousState: 0
   AI_Target: {fileID: 0}
-  agent: {fileID: 0}
-  array_size: 80
+  agent: {fileID: 522179586525893540}
+  array_size: 200
   pos_x: []
   pos_y: []
   previousX: 0
@@ -269,6 +269,8 @@ MonoBehaviour:
   FOV_Active: 0
   lastStateChangeTime: 0
   stateChangeCooldown: 1
+  lastCombatTriggerTime: 0
+  combatTriggerCooldown: 1
 --- !u!114 &8603714990457167127
 MonoBehaviour:
   m_ObjectHideFlags: 0

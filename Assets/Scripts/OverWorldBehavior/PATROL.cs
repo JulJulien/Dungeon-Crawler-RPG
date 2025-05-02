@@ -13,7 +13,7 @@ public class PATROL : MonoBehaviour
     
     public void Patrol(){
         // go to the first position in the Patrol list
-        OB.isEnemy = false;
+        OB.isEnemy = true;
         OB.agent.enabled = true;
         OB.agent.speed = OB.agentPatrolSpeed;
         OB.FOV_Active = true; 

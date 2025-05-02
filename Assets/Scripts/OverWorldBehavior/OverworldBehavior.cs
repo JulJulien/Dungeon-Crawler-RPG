@@ -35,13 +35,13 @@ public class OverworldBehavior : MonoBehaviour
     [ReadOnly] public GameObject PartyLeader;
     [ReadOnly] public int record;
     [ReadOnly] public bool isEnemy;
-    [ReadOnly] public bool Frozen;
-    [ReadOnly] public OverworldState currentState;
+    public bool Frozen;
+    public OverworldState currentState;
     [ReadOnly] public OverworldState previousState;
     [ReadOnly] public static string LastSceneName;
     [ReadOnly] public Transform AI_Target;
-    [ReadOnly] public NavMeshAgent agent;
-    [ReadOnly] public int array_size = 80; // amount of positions to record
+    public NavMeshAgent agent;
+    public int array_size = 200; // amount of positions to record
     [ReadOnly] public List<float> pos_x;
     [ReadOnly] public List<float> pos_y;
     [ReadOnly] public float previousX;
@@ -51,6 +51,8 @@ public class OverworldBehavior : MonoBehaviour
     [ReadOnly] public bool FOV_Active;
     [ReadOnly] public float lastStateChangeTime = 0f;
     [ReadOnly] public float stateChangeCooldown = 1f;
+    [ReadOnly] public float lastCombatTriggerTime = 0f;
+    public float combatTriggerCooldown = 1f;  // Cooldown time in seconds
     #endregion
 
     private void OnEnable()
@@ -60,7 +62,15 @@ public class OverworldBehavior : MonoBehaviour
         GameEvents.OnDialogueEnded += HandleDialogueEnded;
         GameEvents.OnDescriptionStarted += HandleDescriptionStarted;
         GameEvents.OnDescriptionEnded += HandleDescriptionEnded;
+        GameEvents.OnCombatStarted += HandleCombatStarted;
+        GameEvents.OnCombatEnded += HandleCombatEnded;
 
+        // Reinitialize the current state when the scene is loaded
+        if (currentState != OverworldState.DEAD) // Don't reinitialize if dead
+        {
+            SetOverworldState(currentState);
+            Debug.Log($"Reinitialized {currentState} state for {gameObject.name}");
+        }
     }
     
     private void OnDisable()
@@ -70,6 +80,8 @@ public class OverworldBehavior : MonoBehaviour
         GameEvents.OnDialogueEnded -= HandleDialogueEnded;
         GameEvents.OnDescriptionStarted -= HandleDescriptionStarted;
         GameEvents.OnDescriptionEnded -= HandleDescriptionEnded;
+        GameEvents.OnCombatStarted -= HandleCombatStarted;
+        GameEvents.OnCombatEnded -= HandleCombatEnded;
     }
     
     private void HandleDescriptionStarted(){
@@ -150,7 +162,48 @@ public class OverworldBehavior : MonoBehaviour
         }
     }
 
-    
+    private void HandleCombatStarted()
+    {
+        // Freeze all NPCs
+        OverworldBehavior[] overworldBehaviors = GameObject.FindObjectsOfType<OverworldBehavior>();
+        foreach (OverworldBehavior overworldBehavior in overworldBehaviors)
+        {
+            if (overworldBehavior.agent.enabled)
+            {
+                overworldBehavior.agent.isStopped = true;
+                overworldBehavior.Frozen = true;
+                Debug.Log("NPC frozen: " + overworldBehavior.gameObject.name);
+            }
+        }
+        // Freeze player
+        if (PlayerController.Instance != null)
+        {
+            PlayerController.Instance.canMove = false;
+            Debug.Log("Player frozen");
+        }
+    }
+
+    private void HandleCombatEnded()
+    {
+        // Unfreeze all NPCs
+        OverworldBehavior[] overworldBehaviors = GameObject.FindObjectsOfType<OverworldBehavior>();
+        foreach (OverworldBehavior overworldBehavior in overworldBehaviors)
+        {
+            if (overworldBehavior.agent.enabled)
+            {
+                overworldBehavior.agent.isStopped = false;
+                overworldBehavior.Frozen = false;
+                Debug.Log("NPC unfrozen: " + overworldBehavior.gameObject.name);
+            }
+        }
+        // Unfreeze player
+        if (PlayerController.Instance != null)
+        {
+            PlayerController.Instance.canMove = true;
+            Debug.Log("Player unfrozen");
+        }
+    }
+
     void Awake(){
         // Positions for Controlled State
         NPC = GetComponent<NPC>();
@@ -189,6 +242,7 @@ public class OverworldBehavior : MonoBehaviour
             case OverworldState.PATROL:
                 FOV.Patrol_SetFOVValues(FOV.viewAngleEnum, FOV.viewLengthEnum);
                 PATROL.Patrol();
+                FOV.UpdateFOVColor(newState);
                 break;
             case OverworldState.IDLE:
                 IDLE.Idle();
@@ -199,6 +253,7 @@ public class OverworldBehavior : MonoBehaviour
             case OverworldState.HOSTILECHASE:
                 FOV.Chase_SetFOVValues(FOV.chaseViewAngleEnum, FOV.chaseViewLengthEnum);
                 HOSTILECHASE.HostileChase();
+                FOV.UpdateFOVColor(newState);
                 break;
             case OverworldState.DEAD:
                 DEAD.Dead();
@@ -261,8 +316,15 @@ public class OverworldBehavior : MonoBehaviour
              // An NPC will only enter combat if there is an EnemyPrefab attatched in the Enemy.cs file. 
             // and if the NPC's isEnemy checkbox is set to true in the inspector.
             Debug.Log("OverworldBehavior OnTriggerEnter2D");
-            if (collider.CompareTag("Player") || collider.CompareTag("PartyMember"))
+            if ((collider.CompareTag("Player") || collider.CompareTag("PartyMember")) && collider is BoxCollider2D)
             {
+                // Check if we're still in cooldown
+                if (Time.time - lastCombatTriggerTime < combatTriggerCooldown)
+                {
+                    Debug.Log("Combat trigger is in cooldown");
+                    return;
+                }
+
                 Debug.Log("OverworldBehavior OnTriggerEnter2D Player");
                 Enemy enemy = GetComponent<Enemy>();
                 if (enemy.EnemyCombatPrefab != null)
@@ -278,6 +340,7 @@ public class OverworldBehavior : MonoBehaviour
                     Debug.Log("Player has entered " + enemyPrefab.name + " trigger... Loading CombatUI");
 
                     LastSceneName = SceneManager.GetActiveScene().name;
+                    lastCombatTriggerTime = Time.time;  // Update the last trigger time
                     StartCoroutine(LoadCombatScene());
                 }
                 else{Debug.LogWarning("Missing Enemy Prefab");}

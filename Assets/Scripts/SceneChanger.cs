@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
 using System;
+
 public class SceneChanger : MonoBehaviour
 {
     public enum DoorType{Open, Locked, OneWay};
@@ -24,17 +25,18 @@ public class SceneChanger : MonoBehaviour
 
     private void OnEnable()
     {
+        // Reset fade panel to fully transparent
+        if (FadeEffect.Instance != null)
+        {
+            StartCoroutine(FadeEffect.Instance.Clear());
+        }
+
         if (sceneConnect == SceneConnect.ActivateConnection){
             Debug.Log("sceneConnect: " + SceneConnect.ActivateConnection);
             TransformPlayer();
         }else{Debug.Log("SceneChanger: No connection found");};
 
         if(PlayerController.Instance != null){
-            // if this scene is not in the list, add it
-            if(!PlayerController.Instance.scenes.Contains(SceneManager.GetActiveScene().name)){
-                PlayerController.Instance.scenes.Add(SceneManager.GetActiveScene().name);
-            }
-
             // if this scene is not in the list, add it
             if(!PlayerController.Instance.scenes.Contains(SceneManager.GetActiveScene().name)){
                 PlayerController.Instance.scenes.Add(SceneManager.GetActiveScene().name);
@@ -50,21 +52,7 @@ public class SceneChanger : MonoBehaviour
         
         switch(doorType){
             case DoorType.Open:
-                SceneConnect.ActivateConnection = sceneConnect;
-                // Load scene if not in list, otherwise just activate it
-                if (!PlayerController.Instance.scenes.Contains(targetSceneName))
-                {
-                    SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Additive);
-                    PlayerController.Instance.scenes.Add(targetSceneName);
-                    DeactivateEverythingElse();
-                    ReactivateEverything();
-                }
-                else
-                {
-                    DeactivateEverythingElse();
-                    SceneManager.SetActiveScene(SceneManager.GetSceneByName(targetSceneName));
-                    ReactivateEverything();
-                }
+                StartCoroutine(TransitionScene());
                 break;
             case DoorType.Locked:
                 if(inventory != null && inventory.HasItem(Key)){
@@ -77,6 +65,38 @@ public class SceneChanger : MonoBehaviour
             case DoorType.OneWay:
                 descriptionBox.ShowDescription("The door does not open from this side.", gameObject);
                 break;
+        }
+    }
+
+    private IEnumerator TransitionScene()
+    {
+        // Fade to black
+        if (FadeEffect.Instance != null)
+        {
+            yield return FadeEffect.Instance.FadeToBlack();
+        }
+
+        SceneConnect.ActivateConnection = sceneConnect;
+        
+        // Load scene if not in list, otherwise just activate it
+        if (!PlayerController.Instance.scenes.Contains(targetSceneName))
+        {
+            SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Additive);
+            PlayerController.Instance.scenes.Add(targetSceneName);
+            DeactivateEverythingElse();
+            ReactivateEverything();
+        }
+        else
+        {
+            DeactivateEverythingElse();
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName(targetSceneName));
+            ReactivateEverything();
+        }
+
+        // Fade from black
+        if (FadeEffect.Instance != null)
+        {
+            yield return FadeEffect.Instance.Clear();
         }
     }
 

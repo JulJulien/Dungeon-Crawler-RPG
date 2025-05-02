@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 public class BattleSystem_READTURNLIST: MonoBehaviour  
@@ -96,5 +97,13 @@ public class BattleSystem_READTURNLIST: MonoBehaviour
             enemyComponent.GetComponent<Button>().interactable = false;
         };
 
+    }
+
+    public void CheckIfAllPartyMembersDefeated(){
+        if (BattleSystemReference.PartyMemberList.All(member => member.Health <= 0))
+        {
+            Debug.Log("All party members defeated, ending battle");
+            BattleSystemReference.SetState(BattleState.LOST);
+        }
     }
 }

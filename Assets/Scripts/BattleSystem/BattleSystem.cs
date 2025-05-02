@@ -71,8 +71,9 @@ public class BattleSystem : MonoBehaviour
                 Debug.Log("BattleState.EDITTURNLIST");
                 break;
             case BattleState.READTURNLIST:
-                READTURNLIST.Not_SelectableEnemyComponents();
                 Debug.Log("BattleState.READTURNLIST");
+                READTURNLIST.CheckIfAllPartyMembersDefeated();
+                READTURNLIST.Not_SelectableEnemyComponents();
                 READTURNLIST.ReadTurnList();                             // Reads the turn list and SetsState to PartyTurn or EnemyTurn
                 break;
             case BattleState.PARTYTURN:
@@ -96,10 +97,6 @@ public class BattleSystem : MonoBehaviour
                     combatUI.DescriptionText.text = $"{EnemyReference.Name} Turn";
                 }
                 StartCoroutine(DelayedEnemyAttack());
-                if (ENEMYTURN.CheckIfAllPartyMembersDefeated())
-                {
-                    SetState(BattleState.LOST);
-                }
                 break;
             case BattleState.PMATTACK:
                 Debug.Log("BattleState.PMATTACK");
@@ -110,14 +107,9 @@ public class BattleSystem : MonoBehaviour
                 break;
             case BattleState.WON:
                 Debug.Log("VICTORY");
-                // Raise combat ended event
-                GameEvents.RaiseCombatEnded();
-                
                 // Check if the NPC joined the party
                 if (_currentNPC != null && PartyManager.Instance.PartyMemberList.Contains(_currentNPC)) {
                     Debug.Log($"{_currentNPC.Name} has joined the party and is set to follow.");
-                    // Set the NPC to follow logic here
-                    // Example: _currentNPC.SetToFollow();
                 } else {
                     WON.SetDead(_currentNPC);
                     // Only mark the enemy as defeated through combat if it wasn't resolved through dialogue
@@ -125,15 +117,21 @@ public class BattleSystem : MonoBehaviour
                         GameFlags.Instance.MarkEnemyAsDefeated(_currentNPC.Name);
                     }
                 }
-                
+                // Raise combat ended event
+                GameEvents.RaiseCombatEnded();               
                 // Unload the scene
                 SceneManager.UnloadSceneAsync("CombatUI");
                 break;
             case BattleState.LOST:
                 Debug.Log("YOU LOOSE");
                 combatUI.DescriptionText.text = "All party members defeated.";
+                // set the player to dead
+                var playerNPC = PlayerController.Instance.GetComponentInChildren<NPC>();
+                playerNPC.GetComponent<OverworldBehavior>().SetOverworldState(OverworldState.DEAD);
                 // Raise combat ended event
                 GameEvents.RaiseCombatEnded();
+                // Unload the scene
+                SceneManager.UnloadSceneAsync("CombatUI");
                 break;
         }
     }    
